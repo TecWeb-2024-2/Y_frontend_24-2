@@ -165,9 +165,16 @@ Esta casilla luego de ser utilizada por la pieza se consume y se convierte en un
 
 ## Diseño Web 💻
 <!-- Insertamos la imagen colores.png -->
+![ER-Model](assets/Colores.png)
 
 ## Colores de alerta
 <!-- Insertamos la imagen alertas.png -->
+![ER-Model](assets/Alertas.png)
+
+## Tipografía
+<!-- Insertamos la imagen Tipografía.png -->
+![ER-Model](assets/Tipografía.png)
+
 
 ## Vistas principales
 <!-- Insertamos la imagen vistas.png -->
