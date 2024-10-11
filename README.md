@@ -178,4 +178,6 @@ Esta casilla luego de ser utilizada por la pieza se consume y se convierte en un
 
 ## Vistas principales
 <!-- Insertamos la imagen vistas.png -->
+![ER-Model](assets/Landing.png)
+![ER-Model](assets/Aboutus.png)
 
