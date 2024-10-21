@@ -16,7 +16,7 @@ const Navbar = () => {
         <li className="link-item"><a className="page-link" href="#">Nosotros</a></li>
         <li className="link-item"><a className="page-link" href="#">Documentación</a></li>
         <li className="link-item"><a className="page-link" href="/mainpage">Página principal</a></li>
-        <li className="link-item"><a className="page-link" href="#">Registrarse</a></li>
+        <li className="link-item"><a className="page-link" href="/register">Registrarse</a></li>
         <li className="link-item"><a className="page-link" href="/login">Iniciar sesión</a></li>
       </ul>
 
