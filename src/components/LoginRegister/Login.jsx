@@ -1,11 +1,19 @@
+import { useEffect, useState } from "react";
 import React from "react";
 import './Login.css'
 import { FaUser, FaLock } from "react-icons/fa";
 
 
 const Login = () => {
+
+    const [action, setAction] = useState('');
+
+    const registerLink = () => {
+      setAction('Active')
+    }
+
     return (
-      <div className="wrapper">
+      <div className={`wrapper${action}`} id="login">
         <div className="form-box login">
           <form action="">
           <h1>Login</h1>
@@ -28,7 +36,8 @@ const Login = () => {
             <button type="submit">Login</button>
 
             <div className="register-link">
-              <p>Don't have an account? <a href="#">Register</a></p>
+              <p>Don't have an account? 
+              <a href="#" onClick={registerLink} >Register</a></p>
             </div>
           </form>
         </div>

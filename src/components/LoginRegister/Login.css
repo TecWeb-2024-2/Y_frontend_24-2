@@ -7,21 +7,20 @@
   box-sizing: border-box;
 }
 
-body {
-  font-family: "Poppins", sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
+
+#login {
+  background: rgb(109, 226, 101);
 }
 
+/* Diferencia con Login */ 
 .wrapper {
   position: relative;
   width: 420px;
   height: 450px;
-  background: seagreen;
   border-radius: 10px;
-  color: #fff
+  color: #fff;
+  display: flex;
+  align-items: center;
 }
 
 .wrapper .form-box {
@@ -29,6 +28,9 @@ body {
   padding: 40px;
 }
 
+.wrapper .form-box.register {
+    position: absolute;
+}
 
 form h1 {
   font-size: 36px;
