@@ -7,11 +7,15 @@
   box-sizing: border-box;
 }
 
-#register {
-  background: rgb(1, 160, 203);
+
+#login {
+  background: rgb(109, 226, 101);
 }
 
-/* Diferencia con Login */ 
+#register {
+    background: rgb(1, 160, 203);
+}
+
 .wrapper {
   position: relative;
   width: 420px;

@@ -1,15 +1,16 @@
 import { useEffect, useState } from "react";
 import React from "react";
-import './Login.css'
+import './LoginRegister.css'
 import { FaUser, FaLock } from "react-icons/fa";
-
+import { useNavigate } from "react-router-dom";
 
 const Login = () => {
-
+    const navigate = useNavigate();           // Manejamos de mejor manera la navegación
     const [action, setAction] = useState('');
 
-    const registerLink = () => {
-      setAction('Active')
+    const registerLink = (e) => {
+      e.preventDefault();
+      navigate('/register');                     // Navegamos a la ruta de login programáticamente
     }
 
     return (
