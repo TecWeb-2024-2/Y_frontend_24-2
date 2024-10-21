@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import MainPage from './pages/MainPage/MainPage';
 import Login from './components/LoginRegister/Login';
 import Register from './components/LoginRegister/Register';
+import GamePage from './pages/GamePage/GamePage';
 
 
 function Router(){
@@ -13,6 +14,7 @@ function Router(){
         <Route path={'/mainpage'} element={ <MainPage /> } />
         <Route path={'/login'} element={ <Login /> } />
         <Route path={'/register'} element={ <Register /> } />
+        <Route path={'/game'} element={ <GamePage /> } />
       </Routes>
     </BrowserRouter>
   )
