@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import './MainPage.css'
 
 const MainPage = () => {
@@ -8,7 +9,10 @@ const MainPage = () => {
       <div className='buttons'>
         <button className='button'>Salas de juego</button>
         <button className='button'>Registrarse</button>
-        <button className='button'>Iniciar sesión</button>
+        <Link to='/login'><button className='button'>
+            Iniciar sesión
+          </button>
+        </Link>
       </div>
     </div>
   );
