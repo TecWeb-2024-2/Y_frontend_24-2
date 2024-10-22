@@ -3,6 +3,7 @@ import MainPage from './pages/MainPage/MainPage';
 import Login from './components/LoginRegister/Login';
 import Register from './components/LoginRegister/Register';
 import GamePage from './pages/GamePage/GamePage';
+import RoomPage from './pages/RoomPage/RoomPage';
 
 
 function Router(){
@@ -15,6 +16,7 @@ function Router(){
         <Route path={'/login'} element={ <Login /> } />
         <Route path={'/register'} element={ <Register /> } />
         <Route path={'/game'} element={ <GamePage /> } />
+        <Route path={'/room'} element={ <RoomPage /> } />
       </Routes>
     </BrowserRouter>
   )
