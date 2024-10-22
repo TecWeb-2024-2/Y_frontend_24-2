@@ -1,22 +1,16 @@
-import { useEffect, useState } from "react";
-import React from "react";
+import { useState } from "react";
 import './LoginRegister.css';
 import { FaUser, FaLock, FaEnvelope } from "react-icons/fa";
-import { useNavigate } from "react-router-dom";
 
-const Register = () => {
-    const navigate = useNavigate();           // Manejamos de mejor manera la navegación
-    const [action, setAction] = useState('');
+const RegisterModal = ({ isOpen, closeModal, openLoginModal }) => {
+  if (!isOpen) return null; // No renderiza el modal si no está abierto
 
-    const loginLink = (e) => {
-      e.preventDefault();
-      navigate('/login');                     // Navegamos a la ruta de login programáticamente
-    }
-
-    return (
-      <div className={`wrapper ${action}`} id="register">
+  return (
+    <div className="modal-overlay">
+      <div className={`wrapper`} id="register">
+        <button className="close-button" onClick={closeModal}>X</button>
         <div className="form-box register">
-          <form action="">
+          <form>
             <h1>Registration</h1>
             <div className="input-box">
               <input type="text" placeholder="Username" required />
@@ -44,13 +38,14 @@ const Register = () => {
 
             <div className="register-link">
               <p>Already have an account? 
-                <a href="#" onClick={loginLink}>Login</a>
+                <a onClick={openLoginModal}>Login</a>
               </p>
             </div>
           </form>
         </div>
       </div>
-    );
-}
+    </div>
+  );
+};
 
-export default Register;
+export default RegisterModal;
