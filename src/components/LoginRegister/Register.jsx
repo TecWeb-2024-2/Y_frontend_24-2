@@ -29,7 +29,7 @@ const RegisterModal = ({ isOpen, closeModal, openLoginModal }) => {
 
             <div className="remember-forgot">
               <label>
-                <input type="checkbox" />
+                <input type="checkbox" required/>
                 I agree to the terms and conditions
               </label>
             </div>
