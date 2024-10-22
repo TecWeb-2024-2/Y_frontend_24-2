@@ -14,13 +14,16 @@ const MainPage = () => {
       <h1 style={{ maxWidth: '10em' }}>¿Preparado para un intenso combate?</h1>
 
       <div className='buttons'>
-        <button className='button'>Salas de juego</button>
-        { !userConnected && (
+        { !userConnected ? (
           <>
             <button className='button' onClick={openRegisterModal}>Registrarse</button>
             <button className='button' onClick={openLoginModal}>Iniciar sesión</button>
           </>
-        )}
+          ) :
+          <>
+            <button className='button'>Salas de juego</button>
+          </>
+        }
       </div>
     </div>
   );
