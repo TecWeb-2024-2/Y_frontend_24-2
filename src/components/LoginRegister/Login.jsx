@@ -1,49 +1,38 @@
-import { useEffect, useState } from "react";
-import React from "react";
-import './LoginRegister.css'
+import './LoginRegister.css';
 import { FaUser, FaLock } from "react-icons/fa";
-import { useNavigate } from "react-router-dom";
 
-const Login = () => {
-    const navigate = useNavigate();           // Manejamos de mejor manera la navegación
-    const [action, setAction] = useState('');
+const LoginModal = ({ isOpen, closeModal, openRegisterModal }) => {
+  if (!isOpen) return null;
 
-    const registerLink = (e) => {
-      e.preventDefault();
-      navigate('/register');                     // Navegamos a la ruta de login programáticamente
-    }
-
-    return (
-      <div className={`wrapper${action}`} id="login">
+  return (
+    <div className="modal-overlay">
+      <div className={`wrapper`} id="login">
+        <button className="close-button" onClick={closeModal}>X</button>
         <div className="form-box login">
-          <form action="">
-          <h1>Login</h1>
+          <form>
+            <h1>Login</h1>
             <div className="input-box">
-              <input type="text" placeholder="Username" required/>
-              <FaUser className="icon"/>
+              <input type="text" placeholder="Username" required />
+              <FaUser className="icon" />
             </div>
 
             <div className="input-box">
-              <input type="password" placeholder="Password" required></input>
-              <FaLock className="icon"/>
+              <input type="password" placeholder="Password" required />
+              <FaLock className="icon" />
             </div>
 
-            <div className="remember-forgot">
-              <label><input type="checkbox">
-              </input>Remember me</label> <a href="#">Forgot password?</a>
-            </div>
-
-                
             <button type="submit">Login</button>
 
             <div className="register-link">
               <p>Don't have an account? 
-              <a href="#" onClick={registerLink} >Register</a></p>
+                <a onClick={openRegisterModal}>Register</a>
+              </p>
             </div>
           </form>
         </div>
       </div>
-    );
-}
+    </div>
+  );
+};
 
-export default Login;
+export default LoginModal;
