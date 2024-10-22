@@ -1,4 +1,8 @@
 
 #rooms {
-    background-color: #c2cbd0;
+  background-color: #c2cbd0;
+}
+
+.rooms_box {
+  width: 100%;
 }
