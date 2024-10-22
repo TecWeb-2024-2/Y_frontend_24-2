@@ -4,6 +4,7 @@ import { useContext } from 'react';
 
 const MainPage = () => {
   const {
+    userConnected,
     openRegisterModal,
     openLoginModal,
   } = useContext(SessionContext)
@@ -14,8 +15,12 @@ const MainPage = () => {
 
       <div className='buttons'>
         <button className='button'>Salas de juego</button>
-        <button className='button' onClick={openRegisterModal}>Registrarse</button>
-        <button className='button' onClick={openLoginModal}>Iniciar sesión</button>
+        { !userConnected && (
+          <>
+            <button className='button' onClick={openRegisterModal}>Registrarse</button>
+            <button className='button' onClick={openLoginModal}>Iniciar sesión</button>
+          </>
+        )}
       </div>
     </div>
   );
