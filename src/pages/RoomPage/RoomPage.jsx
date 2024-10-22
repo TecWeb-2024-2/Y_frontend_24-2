@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import './RoomPage.css'
 
 const RoomPage = () => {
@@ -13,7 +14,9 @@ const RoomPage = () => {
           <td>Usuario 2 Info</td>
         </tr>
       </table>
-      <button className="startgame_button">Iniciar partida</button>
+      <Link to='/game' className="startgame_button">
+        Iniciar partida
+      </Link>
     </div>
   );
 }

@@ -40,6 +40,8 @@
 }
 
 .startgame_button {
+  text-decoration: none;
+  color: black;
   width: 40%;
   font-size: .8em;
   padding: 1rem;
