@@ -61,6 +61,7 @@
   background-image: linear-gradient( to right, var(--color-base) 0%, var(--color-base) 50%, var(--color-on) 50%, var(--color-on) 100% );
   background-size: 200% auto;
   
+  border: none;
   color: black;
   text-decoration: none;
   font-size: 1.5em;
