@@ -76,8 +76,8 @@
 
 .image_section {
   max-width: 35%;
-  display: flex; /* Utiliza flexbox */
-  justify-content: flex-end; /* Alinea la imagen a la derecha */
+  display: flex; 
+  justify-content: flex-end;
 }
 
 .logo_image {
