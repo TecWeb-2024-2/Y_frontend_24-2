@@ -85,7 +85,6 @@
   height: auto;
 }
 
-
 .four_squares {
   display: flex;
   justify-content: space-between; 
@@ -131,3 +130,116 @@
 .square:nth-child(even) h1 {
   color: #e1e1e1;  
 }
+
+/* Media Queries para Responsividad */
+
+/* Para tablets (768px - 1024px) */
+@media (max-width: 1024px) and (min-width: 768px) {
+  .mainpage_content {
+    flex-direction: row; /* Mantiene el texto y la imagen uno al lado del otro */
+    text-align: center;
+    align-items: flex-start; /* Alinea ambos elementos (texto e imagen) en la parte superior */
+  }
+
+  .text_section {
+    max-width: 100%;
+    margin-top: 0; /* Elimina cualquier margen superior */
+    align-self: flex-start; /* Alinea el título hacia arriba en su contenedor */
+  }
+
+  .text_section p {
+    font-size: 2em;
+    margin-top: 1em;
+    color: #011220;
+    text-align: left;
+  }
+
+  .buttons {
+    flex-direction: row;
+    gap: 1em;
+  }
+
+  .button {
+      width: 9em;
+      height: 3em;
+      font-size: 2rem;
+  }
+
+  .image_section {
+    min-width: 20%;
+    max-width: 30%;
+    display: flex;
+    justify-content: flex-end;
+    align-self: flex-start;
+  }
+
+  .four_squares {
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 5em;
+  }
+
+  .square {
+    flex: 1 1 45%;
+    margin-bottom: 2.5em;
+    min-width: 250px; 
+    max-width: 450px;
+  }
+}
+
+/* Para móviles (menos de 768px) */
+@media (max-width: 768px) {
+  .mainpage_content {
+    flex-direction: row;
+    text-align: center;
+    width: 90vw;
+    margin-left: 1em;
+  }
+  .text_section {
+    width: 100vw;
+  }
+
+  .text_section h1 {
+    font-size: 4em; 
+    width: 5em;
+  }
+
+  .text_section p {
+    font-size: 3em; 
+    min-width: 600px;
+    width: 100%;
+  }
+
+  .image_section {
+    max-width: 30%;
+    display: flex;
+    justify-content: flex-end;
+    align-self: flex-start;
+  }
+
+  .buttons {
+    flex-direction: column; 
+    gap: 1em;
+  }
+
+  .button {
+    width: 20em;
+    height: 3em;
+    font-size: 2rem;
+  }
+
+  .four_squares {
+    display: flex;
+    flex-direction: column; 
+    margin-top: 5em;
+    width: 100vw;
+  }
+
+  .square {
+    width: 15em; 
+    margin-bottom: 1em;
+    min-width: 34em; 
+    font-size: 1.5em;
+  }
+}
+
