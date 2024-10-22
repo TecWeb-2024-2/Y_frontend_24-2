@@ -17,7 +17,7 @@
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  max-width: 1200px;
+  max-width: 1400px;
 }
 
 .text_section {
@@ -75,13 +75,16 @@
 }
 
 .image_section {
-  max-width: 40%;
+  max-width: 35%;
+  display: flex; /* Utiliza flexbox */
+  justify-content: flex-end; /* Alinea la imagen a la derecha */
 }
 
 .logo_image {
   width: 100%;
   height: auto;
 }
+
 
 .four_squares {
   display: flex;
