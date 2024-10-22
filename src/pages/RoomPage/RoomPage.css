@@ -1,0 +1,5 @@
+
+.room_div {
+  display: flex;
+  flex-direction: column;
+}
