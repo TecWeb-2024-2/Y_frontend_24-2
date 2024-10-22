@@ -1,6 +1,7 @@
 import { SessionContext } from '../../App';
+import RoomModal from '../../components/Rooms/RoomModal';
 import './MainPage.css'
-import { useContext } from 'react';
+import { useContext, useState } from 'react';
 
 const MainPage = () => {
   const {
@@ -9,23 +10,36 @@ const MainPage = () => {
     openLoginModal,
   } = useContext(SessionContext)
 
-  return (
-    <div className='mainpage_div'>
-      <h1 style={{ maxWidth: '10em' }}>¿Preparado para un intenso combate?</h1>
+  const [isRoomOpen, setRoomOpen] = useState(false);
 
-      <div className='buttons'>
-        { !userConnected ? (
-          <>
-            <button className='button' onClick={openRegisterModal}>Registrarse</button>
-            <button className='button' onClick={openLoginModal}>Iniciar sesión</button>
-          </>
-          ) :
-          <>
-            <button className='button'>Salas de juego</button>
-          </>
-        }
+
+  const openRoomModal = () => {
+    setRoomOpen(true);
+  };
+
+  const closeRoomModal = () => setRoomOpen(false);
+
+  return (
+    <>
+      <div className='mainpage_div'>
+        <h1 style={{ maxWidth: '10em' }}>¿Preparado para un intenso combate?</h1>
+
+        <div className='buttons'>
+          { !userConnected ? (
+            <>
+              <button className='button' onClick={openRegisterModal}>Registrarse</button>
+              <button className='button' onClick={openLoginModal}>Iniciar sesión</button>
+            </>
+            ) :
+            <>
+              <button className='button' onClick={openRoomModal}>Salas de juego</button>
+            </>
+          }
+        </div>
       </div>
-    </div>
+
+      <RoomModal isOpen={isRoomOpen} closeModal={closeRoomModal} />
+    </>
   );
 }
 
