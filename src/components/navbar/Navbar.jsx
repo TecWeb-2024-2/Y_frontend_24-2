@@ -7,6 +7,8 @@ import { SessionContext } from "../../App";
 
 const Navbar = () => {
   const {
+    userConnected,
+    setUserConnected,
     isRegisterOpen,
     openRegisterModal,
     closeRegisterModal,
@@ -27,8 +29,16 @@ const Navbar = () => {
         <li className="link-item"><a className="page-link" href="#">Nosotros</a></li>
         <li className="link-item"><a className="page-link" href="#">Documentación</a></li>
         <li className="link-item"><a className="page-link" href="/mainpage">Página principal</a></li>
-        <li className="link-item"><button onClick={openRegisterModal} className="page-link">Registrarse</button></li>
-        <li className="link-item"><button onClick={openLoginModal} className="page-link">Iniciar sesión</button></li>
+        { !userConnected ? (
+          <>
+            <li className="link-item"><button onClick={openRegisterModal} className="page-link">Registrarse</button></li>
+            <li className="link-item"><button onClick={openLoginModal} className="page-link">Iniciar sesión</button></li>
+          </>
+          ) : 
+          <>
+            <li className="link-item"><a onClick={() => setUserConnected(false)} className="page-link">Desconectarse</a></li>
+          </>
+        }
       </ul>
 
       <div>
