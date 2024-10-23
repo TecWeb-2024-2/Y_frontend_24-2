@@ -27,7 +27,13 @@ const Navbar = () => {
 
       <ul className="links">
         <li className="link-item"><a className="page-link" href="#">Nosotros</a></li>
-        <li className="link-item"><a className="page-link" href="#">Documentación</a></li>
+        <li className="link-item dropdown">
+          <a className="page-link">Documentación</a>
+          <div className="dropdown_content">
+            <a className="page-link" href="#">Reglas</a>
+            <a className="page-link" href="#">Página</a>
+          </div>
+        </li>
         <li className="link-item"><a className="page-link" href="/mainpage">Página principal</a></li>
         { !userConnected ? (
           <>

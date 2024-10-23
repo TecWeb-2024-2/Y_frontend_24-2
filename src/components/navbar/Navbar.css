@@ -79,4 +79,30 @@
 .page-link:active {
   transform: scale(.7);
 }
-  
+
+.dropdown {
+  display: block;
+  align-content: center;
+}
+.dropdown:hover .dropdown_content {
+  display: block;
+}
+.dropdown .dropdown_content {
+  display: none;
+  position: absolute;
+  width: 12em;
+  height: 4em;
+  z-index: 1;
+}
+
+
+/* Media Queries para Responsividad */
+/* Para tablets (768px - 1024px) */
+@media (max-width: 1024px) and (min-width: 768px) {
+
+}
+
+/* Para móviles (menos de 768px) */
+@media (max-width: 767px) {
+
+}
