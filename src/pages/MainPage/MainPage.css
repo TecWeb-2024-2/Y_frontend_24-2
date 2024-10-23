@@ -1,5 +1,14 @@
+/* 
+.container-mainpage {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  height: 70vh;
 
-.mainpage_div {
+  font-size: 2rem;
+} */
+
+.initial-block {
   display: flex;
   justify-content: space-evenly;
   align-items: center;
