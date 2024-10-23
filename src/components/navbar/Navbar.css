@@ -79,4 +79,81 @@
 .page-link:active {
   transform: scale(.7);
 }
+
+.dropdown {
+  display: block;
+  align-content: center;
+}
+.dropdown:hover .dropdown_content {
+  display: block;
+}
+.dropdown .dropdown_content {
+  display: none;
+  position: absolute;
+  width: 12em;
+  height: 4em;
+  z-index: 1;
+}
+
+.dropdown_menu {
+  display: none;
+}
+
+
+/* Media Queries para Responsividad */
+
+/* Ajuste navbar */
+@media (max-width: 650px) {
+  .title {
+    display: none;
+  }
+}
+
+/* Para móviles (menos de 768px) */
+@media (max-width: 767px) {
+
+}
+
+/* Para tablets y móviles */
+@media (max-width: 1023px) {
+  .links {
+    display: none;
+  }
+
+  .dropdown_menu {
+    display: flex;
+    justify-content: end;
+    align-content: center;
+    width: 100%;
+    margin-right: 1rem;
+  }
+  .dropdown_menu .dropdown_menu_content {
+    display: block;
+    position: relative;
+    height: 4em;
+    width: 70%;
+    z-index: 1;
+  }
   
+  .menu_button {
+    padding: 2em;
+    align-self: center;
+    background-color: inherit;
+    background-image: url('https://cdn.icon-icons.com/icons2/2582/PNG/512/menu_icon_153999.png');
+    background-position: center;
+    background-size: contain;
+    transform: rotateY(180deg);
+    border: none;
+  }
+  .menu_button:hover {
+    background-color: #c2cbd0;
+  }
+  .selected {
+    background-color: #c2cbd0;
+  }
+}
+
+/* Para tablets (768px - 1023px) */
+@media (max-width: 1023px) and (min-width: 768px) {
+
+}
