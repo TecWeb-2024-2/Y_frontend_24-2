@@ -1,8 +1,356 @@
 
 const RulesPage = () => {
   return (
-    <>
-    </>
+    <div>
+
+      <h1>Reglas</h1>
+
+      {/* General */}
+      <h2>Características generales</h2>
+      <h3>Flujo de partida</h3>
+      <p>
+      El juego se desarrollará en un tablero de 8x8, con las piezas bases del 
+      Ajedrez clásico, con la diferencia de que las casillas afectarán en el 
+      desarrollo y el desempeño de una partida. Cada pieza tiene atributos únicos 
+      como puntos de vida (HP), puntos de ataque (DMG) y puntos de defensa (DFS), 
+      lo que permite que los enfrentamientos y ataque entre piezas no se resuelvan 
+      instantáneamente.<br />
+      Al estar en el rango de ataque al inicio del turno, el jugador que posee el 
+      turno puede decidir si iniciar el combate o no, en donde si decide iniciar 
+      el combate los jugadores entrarán en un sistema de combate por turnos, el cual, 
+      solo involucra una pieza contra contra. En este combate, la pieza atacante iniciará 
+      con ventaja sobre la pieza atacada, pero esto no significa que su victoria este 
+      asegurada, puesto que a diferencia de el Ajedrez clásico, los enfrentamientos no 
+      se resuelven instantáneamente, y aunque la pieza atacante tenga la ventaja, la 
+      otra pieza perfectamente puede poseer mejores atributos u otros factores decisivos 
+      que causen que esta salga victoriosa y elimine a la pieza atacante.<br />
+      Ahondando más en el sistema de combate por turnos, este sistema involucra el 
+      combate entre unicamente dos piezas del tablero como se mencionó anteriormente, 
+      en donde estas piezas pueden ser de un mismo tipo o diferente, ya sea un peón, 
+      torre, alfíl, entre otras. En el combate las piezas pueden únicamente atacar, 
+      aumentar sus puntos de defensa, dismunuir los puntos de denfensa de la pieza enemiga 
+      y lanzar una habilidad única correspondiente al tipo de pieza, pero esta última 
+      solo puede ser lanzada una vez por pieza durante toda la sesión.<br />
+      Además, en relación al tablero, este contiene diferentes tipos de casillas. Estas 
+      casillas atribuyen ciertas características a la primera pieza que se pare sobre ella.<br />
+      Finalmente, es importante mencionar el como finalizará una partida. Una partida 
+      se dará por finalizada cuando la pieza Rey de alguno de los dos jugadores sea 
+      eliminada, es decir, a diferencia de el Ajedrez clásico en donde basta con realizar 
+      un jaque mate para terminar el juego, en AkingDrez la pieza Rey se comporta igual 
+      que todas las demás, lo que quiere decir, que para eliminarla se debe iniciar un 
+      combate contra esta y ganarle. Cabe recalcar, que para iniciar un combate basta con 
+      que una pieza se encuentre en el rango de ataque de otra al inicio de un turno. 
+      Además, cuando se ingrese a un combate este únicamente finalizará cuando una pieza 
+      pierda todos sus puntos de vida, o con la única excepción de que una pieza en el 
+      combate sea un peón y utilice su habilidad única para escapar del combate.<br />
+      </p>
+      <h3>Características</h3>
+      <p>
+        El rango de movimiento, rango de ataque y la regla de transformación
+        de los peones al llegar a la casilla inicial del oponente, se mantienen 
+        sin cambios con respecto al Ajedrez casual, por lo que no se indagará 
+        sobre ello en las características siguientes. <br />
+        Además, en el juego existe la mecánica para acertar golpes críticos 
+        y fallar ataques. Estos golpes críticos equivalen a un aumento del 70% 
+        de los puntos de ataque actual de la pieza, y la probabilidad de fallar 
+        ataques equivale a un 30%. <br />
+      </p>
+
+      {/* Piezas */}
+      <h2>Características de las piezas</h2>
+      <ul>
+
+        {/* Peon */}
+        <li>
+          <h3>Peón</h3>
+          <p>
+            Es la pieza más débil del juego, pero también a la que más provecho 
+            se le puede sacar.
+          </p>
+          <ul>
+            <li><h4>Puntos de vida:</h4> 15</li>
+            <li><h4>Puntos de defensa:</h4> 5</li>
+            <li><h4>Puntos de ataque:</h4> 5</li>
+            <li><h4>Habilidad única:</h4> Escape furtivo</li>
+            <ul>
+              <li>
+                <h5>Descripción:</h5>
+                <p>
+                El peón escapa del combate, moviéndose a la siguiente casilla 
+                disponible dentro del perímetro en 1 unidad. Prioriza las casillas 
+                en dirección al campo enemigo. Si una casilla está ocupada, busca 
+                en la siguiente disponible. Si las 8 casillas alrededor están ocupadas, 
+                el peón no puede activar la habilidad.
+                </p>
+              </li>
+            </ul>
+          </ul>
+        </li>
+
+        {/* Alfil */}
+        <li>
+          <h3>Alfíl</h3>
+          <p>
+          Es la pieza con más daño del juego, pero no cuenta con mucha puntos de vida 
+          y puntos de defensa.
+          </p>
+          <ul>
+            <li><h4>Puntos de vida:</h4> 30</li>
+            <li><h4>Puntos de defensa:</h4> 5</li>
+            <li><h4>Puntos de ataque:</h4> 40</li>
+            <li><h4>Habilidad única:</h4> Filo imparable</li>
+            <ul>
+              <li>
+                <h5>Descripción:</h5>
+                <p>
+                El alfíl con su gran velocidad y destreza ataca con su lanza a la pieza 
+                oponente directo en un punto vital, acertándole un golpe crítico potenciado 
+                equivalente a un aumento del 100% de sus puntos de ataque actuales.
+                </p>
+              </li>
+            </ul>
+          </ul>
+        </li>
+
+        {/* Caballo */}
+        <li>
+          <h3>Caballo</h3>
+          <p>
+          Es la pieza más ágil del juego, además de contar con un gran daño y movilidad.
+          </p>
+          <ul>
+            <li><h4>Puntos de vida:</h4> 50</li>
+            <li><h4>Puntos de defensa:</h4> 30</li>
+            <li><h4>Puntos de ataque:</h4> 25</li>
+            <li><h4>Habilidad única:</h4> Carga con alabarda</li>
+            <ul>
+              <li>
+                <h5>Descripción:</h5>
+                <p>
+                El jinete carga con su alabarda y con una gran embestida ataca a la 
+                pieza oponente, ignorando el 50% de su defensa en el <strong>turno actual</strong>. 
+                Además reduce en un 30% su defensa de <strong>forma permanente</strong> durante 
+                el resto del juego.
+                </p>
+              </li>
+            </ul>
+          </ul>
+        </li>
+
+        {/* Rey */}
+        <li>
+          <h3>Rey</h3>
+          <p>
+          Es la pieza más importante del juego, siendo el estratega y líder de todas las piezas. 
+          Cuenta con estadísticas balanceadas y apoyo moral para sus aliados.
+          </p>
+          <ul>
+            <li><h4>Puntos de vida:</h4> 70</li>
+            <li><h4>Puntos de defensa:</h4> 50</li>
+            <li><h4>Puntos de ataque:</h4> 30</li>
+            <li><h4>Habilidad única:</h4> Grito de batalla</li>
+            <ul>
+              <li>
+                <h5>Descripción:</h5>
+                <p>
+                El rey realiza un grito alentador de batalla, el cual otorga un aumento en las 
+                estadísticas de las piezas que se encuentren alrededor de este en el perímetro 
+                de 1 casilla. Se aumenta los puntos de vida, puntos de defensa y puntos ataque en 
+                un 30% de las <strong>estadísticas base</strong> de la pieza aliada durante el resto del juego.
+                </p>
+              </li>
+            </ul>
+          </ul>
+        </li>
+
+        {/* Reina */}
+        <li>
+          <h3>Reina</h3>
+          <p>
+          Es la pieza protectora del rey, y al igual que el mítico ajedrez, impone con solo mirarla.
+          </p>
+          <ul>
+            <li><h4>Puntos de vida:</h4> 80</li>
+            <li><h4>Puntos de defensa:</h4> 40</li>
+            <li><h4>Puntos de ataque:</h4> 35</li>
+            <li><h4>Habilidad única:</h4> Dominancia bruta</li>
+            <ul>
+              <li>
+                <h5>Descripción:</h5>
+                <p>
+                La reina se aprovecha del momento de vulnerabilidad de la pieza oponente, 
+                que es cuando este tiene menos puntos de vida, y lo amenaza por convertirlo en su 
+                aliado. Este tiene una probabilidd de <strong>((Puntos de vida máximos del 
+                  enemigo - Puntos de vida actual del enemigo) / Puntos de vida máximos del 
+                  enemigo) * 100</strong> de ser dominado.
+                </p>
+              </li>
+            </ul>
+          </ul>
+        </li>
+
+        {/* Torre */}
+        <li>
+          <h3>Torre</h3>
+          <p>
+          Es la pieza con mayor puntos de vida y puntos de defensa del juego, ninguna pieza 
+          puede traspasar sus grandes muros e imponente defensa.
+          </p>
+          <ul>
+            <li><h4>Puntos de vida:</h4> 100</li>
+            <li><h4>Puntos de defensa:</h4> 80</li>
+            <li><h4>Puntos de ataque:</h4> 5</li>
+            <li><h4>Habilidad única:</h4> Torre de Babel</li>
+            <ul>
+              <li>
+                <h5>Descripción:</h5>
+                <p>
+                Los puntos de vida y puntos de defensa de la torre aumentan en un 70% de sus 
+                estadísticas base durante 3 turnos del combate actual. Además, se aumenta los 
+                puntos de defensa de las piezas que se encuentren alrededor de esta en el 
+                perímetro de 1 casilla en un 30% de la defensa base de la pieza aliada durante 
+                los siguientes 3 turnos del jugador de la partida actual.
+                </p>
+              </li>
+            </ul>
+          </ul>
+        </li>
+
+      </ul>
+
+      {/* Casillas */}
+      <h2>Caraterísticas de las casillas</h2>
+      <p>
+      Las casillas en AKingDrez a diferencia de el Ajedrez clásico pueden tener diferentes 
+      carácterísticas y cualidades, pudiendo estas aumentar los puntos de vida, puntos de 
+      defensa y puntos de daño de una pieza, pero nunca disminuir algun atributo.<br />
+      Estas casillas aparecerán en las coordenadas correspondientes solo si no existe 
+      ninguna pieza antes en esta.<br />
+      Para describir este tipo de casillas únicas usaremos un sistema de coordenadas 
+      alfanuméricas, identificando primero una letra (columna) y un número (fila):<br />
+
+      <ul>
+        <li>Columnas (verticales): Se identifican con letras, desde la a hasta la h.</li>
+        <li>Fila (horizontales): Se identifican con números, desde el 1 al 8.</li>
+      </ul>
+      </p>
+
+      {/* Casillas de vida */}
+      <ul>
+        <li>
+          <h3>Casilllas de vida:</h3>
+          <p>
+          La pieza que se encuentra en la casilla recupera puntos de vida equivalente 
+          al 20% de su vida base, si ya tiene sus puntos de vida máximos, esta 
+          casilla no causa efecto.<br />
+          Esta casilla luego de ser utilizada por la pieza se consume y se convierte 
+          en una casilla común.<br />
+          </p>
+          <ul>
+            <li>
+              <h4>Aparición:</h4>
+              <p>
+              Estas casillas aparecerán en los turnos múltiples de 8, es decir, 
+              el turno 8, turno 16, etc.
+              </p>
+            </li>
+            <li><h4>Coordenadas:</h4> (d4, e5)</li>
+          </ul>
+        </li>
+      </ul>
+
+      {/* Casillas de defensa */}
+      <ul>
+        <li>
+          <h3>Casilllas de defensa:</h3>
+          <p>
+          La pieza que se encuentra en la casilla aumenta un 20% sus puntos 
+          de defensa base.<br />
+          Esta casilla luego de ser utilizada por la pieza se consume y se 
+          convierte en una casilla común.<br />
+          </p>
+          <ul>
+            <li>
+              <h4>Aparición:</h4>
+              <p>
+              Estas casillas aparecerán en los turnos múltiples de 8, 
+              es decir, el turno 8, turno 16, etc.
+              </p>
+            </li>
+            <li><h4>Coordenadas:</h4> (d5, e4)</li>
+          </ul>
+        </li>
+      </ul>
+
+      {/* Casillas de ataque */}
+      <ul>
+        <li>
+          <h3>Casilllas de ataque:</h3>
+          <p>
+          La pieza que se encuentra en la casilla aumenta 
+          un 20% sus puntos de ataque base.<br />
+          Esta casilla luego de ser utilizada por la pieza se consume y 
+          se convierte en una casilla común.<br />
+          </p>
+          <ul>
+            <li>
+              <h4>Aparición:</h4>
+              <p>
+              Estas casillas aparecerán en los turnos múltiples de 8, 
+              es decir, el turno 8, turno 16, etc.
+              </p>
+            </li>
+            <li><h4>Coordenadas:</h4> (b4, g5)</li>
+          </ul>
+        </li>
+      </ul>
+
+      {/* Fórmulas */}
+      <h2>Fórmulas</h2>
+      <ul>
+        <li>
+          <h3>Consumo de vida:</h3>
+          <p>
+          Daño recibido = Daño del atacante * 
+          (1 - (Puntos de defensa del defensor / (Puntos de defensa 
+          del defensor + 100)))
+          </p>
+        </li>
+        <li>
+          <h3>Dominación del enemigo (habilidad única de la reina):</h3>
+          <p>
+          Probabilidad de dominación (%) = ((Vida máxima del 
+          enemigo - Vida actual del enemigo) / Vida máxima del enemigo) * 100
+          </p>
+        </li>
+      </ul>
+
+      {/* Habilidades */}
+      <h2>Habilidades disponibles en combate</h2>
+      <ul>
+        <li>
+          <h3>Ataque básico:</h3> (Puntos de ataque pieza)
+        </li>
+        <li>
+          <h3>Resiliencia:</h3>
+          <p>
+          Aumenta un 15% la defensa actual de la pieza durante 2 turnos del 
+          combate actual. Solo se puede utilizar una vez por combate.
+          </p>
+        </li>
+        <li>
+          <h3>Quebranta hombres:</h3>
+          <p>
+          Disminuye un 15% la defensa actual de la pieza oponente durante 
+          2 turnos del combate actual. Solo se puede utilizar una vez por combate.
+          </p>
+        </li>
+        <li>
+          <h3>Habilidad única:</h3> (Habilidad única de la pieza)
+        </li>
+      </ul>
+
+    </div>
   );
 }
 
