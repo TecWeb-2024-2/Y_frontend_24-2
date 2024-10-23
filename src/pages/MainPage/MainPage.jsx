@@ -21,20 +21,22 @@ const MainPage = () => {
 
   return (
     <>
-      <div className='mainpage_div'>
-        <h1 style={{ maxWidth: '10em' }}>¿Preparado para un intenso combate?</h1>
+      <div className='container-mainpage'>
+        <div className='initial-block'>
+          <h1 style={{ maxWidth: '10em' }}>¿Preparado para un intenso combate?</h1>
 
-        <div className='buttons'>
-          { !userConnected ? (
-            <>
-              <button className='button' onClick={openRegisterModal}>Registrarse</button>
-              <button className='button' onClick={openLoginModal}>Iniciar sesión</button>
-            </>
-            ) :
-            <>
-              <button className='button' onClick={openRoomModal}>Salas de juego</button>
-            </>
-          }
+          <div className='buttons'>
+            { !userConnected ? (
+              <>
+                <button className='button' onClick={openRegisterModal}>Registrarse</button>
+                <button className='button' onClick={openLoginModal}>Iniciar sesión</button>
+              </>
+              ) :
+              <>
+                <button className='button' onClick={openRoomModal}>Salas de juego</button>
+              </>
+            }
+          </div>
         </div>
       </div>
 
