@@ -228,12 +228,11 @@ const RulesPage = () => {
       ninguna pieza antes en esta.<br />
       Para describir este tipo de casillas únicas usaremos un sistema de coordenadas 
       alfanuméricas, identificando primero una letra (columna) y un número (fila):<br />
-
+      </p>
       <ul>
         <li>Columnas (verticales): Se identifican con letras, desde la a hasta la h.</li>
         <li>Fila (horizontales): Se identifican con números, desde el 1 al 8.</li>
       </ul>
-      </p>
 
       {/* Casillas de vida */}
       <ul>
