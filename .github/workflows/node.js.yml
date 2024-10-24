@@ -1,16 +1,16 @@
 name: Deploy website
 
 on: 
-    push:
-        branches: ["develop"]
-    
+  push:
+    branches: ["develop"]
+
 jobs: 
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Repository Checkout
         uses: actions/checkout@v4
-      
+
       - name: Setup NodeJS
         uses: actions/setup-node@v4
         with: 
@@ -31,5 +31,5 @@ jobs:
         run: |
           netlify deploy --prod \
             --dir dist \
-            --site ${{ "a0a5e88d-9960-4170-848c-485a97319878" }} \
-            --auth ${{ "nfp_eaPXmR5u3tLkH32GygABrg8hDoG8EbbZ31bd" }}
+            --site a0a5e88d-9960-4170-848c-485a97319878 \
+            --auth nfp_eaPXmR5u3tLkH32GygABrg8hDoG8EbbZ31bd
