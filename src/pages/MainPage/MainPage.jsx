@@ -2,6 +2,8 @@ import { SessionContext } from '../../App';
 import RoomModal from '../../components/Rooms/RoomModal';
 import './MainPage.css'
 import { useContext, useState } from 'react';
+import FlipCard from '../../components/FlipCard/FlipCard';
+import pieces_description from '../../PiecesDescription';
 
 const MainPage = () => {
   const {
@@ -11,7 +13,6 @@ const MainPage = () => {
   } = useContext(SessionContext)
 
   const [isRoomOpen, setRoomOpen] = useState(false);
-
 
   const openRoomModal = () => {
     setRoomOpen(true);
@@ -38,6 +39,23 @@ const MainPage = () => {
             }
           </div>
         </div>
+
+        <div className='principal-block'>
+          <aside>
+            <h2>Barra lateral izquierda</h2>
+            <h1>¿Eres nuevo?</h1>
+            <h2>¡¡Presta atención a nuestros consejos!!</h2>
+          </aside>
+
+          {/* <h1> ¡¡Conoce a tus piezas!! </h1> */}
+
+          <div className='grid-card'>
+            {pieces_description.map((piece, index) => (
+              <FlipCard key={index} piece={piece} /> 
+              ))}
+          </div>
+        </div>
+
       </div>
 
       <RoomModal isOpen={isRoomOpen} closeModal={closeRoomModal} />
