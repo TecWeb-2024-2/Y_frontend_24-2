@@ -4,8 +4,9 @@ import Login from './components/LoginRegister/Login';
 import Register from './components/LoginRegister/Register';
 import GamePage from './pages/GamePage/GamePage';
 import RoomPage from './pages/RoomPage/RoomPage';
-import RulesPage from './pages/RulesPage/RulesPage';
+import RulesPage from './pages/Documentation/RulesPage/RulesPage';
 import AboutUsPage from './pages/AboutUsPage/AboutUsPage';
+import GuidePage from './pages/Documentation/GuidePage/GuidePage';
 
 
 function Router(){
@@ -20,6 +21,7 @@ function Router(){
         <Route path={'/game'} element={ <GamePage /> } />
         <Route path={'/room'} element={ <RoomPage /> } />
         <Route path={'/rules'} element={ <RulesPage /> } />
+        <Route path={'/guide'} element={ <GuidePage /> } />
         <Route path="/nosotros" element={<AboutUsPage />} />
       </Routes>
     </BrowserRouter>
