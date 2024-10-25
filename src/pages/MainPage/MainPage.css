@@ -237,9 +237,9 @@
   }
 
   .square {
-    width: 15em; 
+    width: 100vw; 
     margin-bottom: 1em;
-    min-width: 34em; 
-    font-size: 1.5em;
+    /* min-width: 34em;  */
+    font-size: 3vw;
   }
 }
