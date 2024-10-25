@@ -33,7 +33,7 @@ const AboutUsPage = () => {
             </div>
             <div className="profile-card-back">
               <h3>Redes Sociales</h3>
-              <a href="https://www.linkedin.com/in/eduardosepulveda" target="_blank" rel="noopener noreferrer" className="social-button">
+              <a href="https://www.linkedin.com/in/eduardo-sepúlveda-b8576732a" target="_blank" rel="noopener noreferrer" className="social-button">
                 LinkedIn
               </a>
             </div>
