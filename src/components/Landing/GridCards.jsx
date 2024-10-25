@@ -1,0 +1,34 @@
+import './GridCards.css';
+import FlipCard from '../FlipCard/FlipCard';
+import pieces_description from '../../PiecesDescription';
+
+const GridCards = () => {
+  return (
+    <>
+      <div className='container-mainpage'>
+        <div className='initial-block'>
+          <h1 style={{ maxWidth: '10em' }}>¿Preparado para un intenso combate?</h1>
+        </div>
+
+        <div className='principal-block'>
+          <aside>
+            <h2>Barra lateral izquierda</h2>
+            <h1>¿Eres nuevo?</h1>
+            <h2>¡¡Presta atención a nuestros consejos!!</h2>
+          </aside>
+
+          {/* <h1> ¡¡Conoce a tus piezas!! </h1> */}
+
+          <div className='grid-card'>
+            {pieces_description.map((piece, index) => (
+              <FlipCard key={index} piece={piece} /> 
+              ))}
+          </div>
+        </div>
+
+      </div>
+    </>
+  );
+}
+
+export default GridCards;
