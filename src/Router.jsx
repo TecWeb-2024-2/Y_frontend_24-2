@@ -6,6 +6,7 @@ import GamePage from './pages/GamePage/GamePage';
 import RoomPage from './pages/RoomPage/RoomPage';
 import RulesPage from './pages/RulesPage/RulesPage';
 import AboutUsPage from './pages/AboutUsPage/AboutUsPage';
+import GuidePage from './pages/GuidePage/GuidePage';
 
 
 function Router(){
@@ -20,6 +21,7 @@ function Router(){
         <Route path={'/game'} element={ <GamePage /> } />
         <Route path={'/room'} element={ <RoomPage /> } />
         <Route path={'/rules'} element={ <RulesPage /> } />
+        <Route path={'/guide'} element={ <GuidePage /> } />
         <Route path="/nosotros" element={<AboutUsPage />} />
       </Routes>
     </BrowserRouter>
