@@ -8,7 +8,7 @@
   column-gap: 0;
 }
 
-.square {
+.board_square {
   border: 1px solid black;
   width: 6vw;
   height: 6vw;
