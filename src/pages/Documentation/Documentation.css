@@ -1,18 +1,19 @@
 
-.rules_div {
+
+.docs_div {
   text-align: initial;
   margin: 2vw;
 }
 
-.rules_div div {
+.docs_div div {
   font-size: 1.5vw;
 }
 
-.rules_div ul {
+.docs_div ul {
   list-style-type: none;
 }
 
-.rules_title {
+.docs_title {
   text-align: center;
   margin: 2vw;
   font-size: 3.5vw;
@@ -52,28 +53,4 @@
 .text {
   padding: 1vw;
   box-shadow: .1vw 0 1vw -.4vw black;
-}
-
-.piece_details {
-
-}
-
-.stats {
-  display: flex;
-  justify-content: space-around;
-  text-align: center;
-  margin: 1vw;
-}
-
-.unique_skill {
-  padding: 1vw;
-  background-color: #c2cbd0;
-}
-
-.skill_title {
-  display: flex;
-}
-
-.skill_description {
-  margin: 1vw;
 }
