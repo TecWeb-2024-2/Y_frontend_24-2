@@ -36,7 +36,7 @@ const Navbar = () => {
       </div>
 
         <ul className="links">
-          <li className="link-item"><a className="page-link" href="#">Nosotros</a></li>
+          <li className="link-item"><a className="page-link" href="/nosotros">Nosotros</a></li>
           <li className="link-item dropdown">
             <a className="page-link">Documentación</a>
             <div className="dropdown_content">
@@ -61,7 +61,7 @@ const Navbar = () => {
         <div className="dropdown_menu">
           {showMenuContent ? (
             <div className="dropdown_menu_content">
-              <a className="page-link" href="#">Nosotros</a>
+              <a className="page-link" href="/nosotros">Nosotros</a>
               <a className="page-link" href="/rules">Reglas</a>
               <a className="page-link" href="#">Página</a>
               <a className="page-link" href="/mainpage">Página principal</a>
