@@ -10,7 +10,7 @@ const FlipCard = ({piece, piece_img_position}) => {
   useEffect(() => {
     const checkScreenSize = () => {
       // Compara si cumple con el tamaño de móvil
-      setIsMobile(window.innerWidth <= 768);
+      setIsMobile(window.innerWidth <= 1023);
     };
     
     // Detecta cambios de tamaño de pantalla
