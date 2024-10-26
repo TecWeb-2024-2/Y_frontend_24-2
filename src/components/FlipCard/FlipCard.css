@@ -22,7 +22,7 @@
     width: 100%;
     height: 100%;
     backface-visibility: hidden;
-    background-color: #ffc728;
+    background-color: #6A6333;
     background-image: url('assets/chess_pieces.png');
     background-size: 600% 200%;
     border-radius: 30px;
@@ -36,10 +36,11 @@
     width: 100%;
     height: 100%;
     backface-visibility: hidden;
-    background: #35a5d5;
-    color: #000000;
+    background: #836C6C;
+    color: #FFF;
     border-radius: 30px;
     transform: rotateY(180deg);
+    font-size: 2vh;
 }
 
 .theback li ul {
