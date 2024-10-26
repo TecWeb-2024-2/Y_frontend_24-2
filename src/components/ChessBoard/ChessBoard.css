@@ -1,0 +1,15 @@
+
+.chessboard {
+  display: grid;
+  grid-template-columns: auto auto auto auto auto auto auto auto;
+  max-width: 100vw;
+  max-height: 100vh;
+  align-self: center;
+  column-gap: 0;
+}
+
+.board_square {
+  border: 1px solid black;
+  width: 6vw;
+  height: 6vw;
+}

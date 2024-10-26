@@ -1,6 +1,7 @@
 # E0 :construction:
 
 - **Nombre Grupo:** Y
+- **Link aplicación:** https://dreamy-dolphin-06cbeb.netlify.app/
 
 
 ## Descripción general :thought_balloon:
@@ -74,17 +75,17 @@
 > - Fila (horizontales): Se identifican con números, desde el **1 al 8**.
 
 > - **Casillas de vida:** La pieza que se encuentra en la casilla recupera puntos de vida equivalente al 20% de su vida base, si ya tiene sus puntos de vida máximos, esta casilla no causa efecto.  
-Esta casilla luego de ser utilizada por la pieza se consume y se convierte en una pieza común.
+Esta casilla luego de ser utilizada por la pieza se consume y se convierte en una casilla común.
 >   - **Aparicion:** Estas casillas aparecerán en los turnos múltiples de 8, es decir, el turno 8, turno 16, etc.
 >   - **Coordenadas:** (d4, e5)
 
 > - **Casillas de defensa:** La pieza que se encuentra en la casilla aumenta un 20% sus puntos de defensa base.  
-Esta casilla luego de ser utilizada por la pieza se consume y se convierte en una pieza común.
+Esta casilla luego de ser utilizada por la pieza se consume y se convierte en una casilla común.
 >   - **Aparicion:** Estas casillas aparecerán en los turnos múltiples de 8, es decir, el turno 8, turno 16, etc.
 >   - **Coordenadas:** (d5, e4)
 
 > - **Casillas de ataque:** La pieza que se encuentra en la casilla aumenta un 20% sus puntos de ataque base.  
-Esta casilla luego de ser utilizada por la pieza se consume y se convierte en una pieza común.
+Esta casilla luego de ser utilizada por la pieza se consume y se convierte en una casilla común.
 >   - **Aparicion:** Estas casillas aparecerán en los turnos múltiples de 8, es decir, el turno 8, turno 16, etc.
 >   - **Coordenadas:** (b4, g5)
 
