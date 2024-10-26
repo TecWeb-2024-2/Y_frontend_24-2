@@ -21,7 +21,7 @@ const GridCards = () => {
 
           <div className='grid-card'>
             {pieces_description.map((piece, index) => (
-              <FlipCard key={index} piece={piece} /> 
+              <FlipCard key={index} piece={piece[1]} piece_img_position={piece[0]} /> 
               ))}
           </div>
         </div>

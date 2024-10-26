@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import './FlipCard.css'
 import ModalFlipCard from './ModalFlipCard';
 
-const FlipCard = ({piece}) => {
+const FlipCard = ({piece, piece_img_position}) => {
   const [isMobile, setIsMobile] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -44,7 +44,7 @@ const FlipCard = ({piece}) => {
       // Vista de escritorio: Tarjeta que se da vuelta
       <div className='flip-card'>
         <div class='thecard'>
-          <div class='thefront'></div>
+          <div class='thefront' style={{backgroundPosition: `${piece_img_position}% 0`}}></div>
           <div class='theback'>
             {piece}
           </div>
