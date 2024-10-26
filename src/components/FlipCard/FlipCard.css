@@ -22,7 +22,9 @@
     width: 100%;
     height: 100%;
     backface-visibility: hidden;
-    background: #ffc728;
+    background-color: #ffc728;
+    background-image: url('assets/chess_pieces.png');
+    background-size: 600% 200%;
     border-radius: 30px;
     color: #333;
     font-size: 1vw;
