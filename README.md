@@ -179,8 +179,8 @@ Esta casilla luego de ser utilizada por la pieza se consume y se convierte en un
 
 ## Vistas principales
 <!-- Insertamos la imagen landing.png -->
-![ER-Model](assets/Landing.png)
-![ER-Model](assets/Aboutus.png)
+![ER-Model](assets/LandingPage.png)
+![ER-Model](assets/AboutUsPage.png)
 
 ## Logo
 <!-- Insertamos la imagen logo.png -->
