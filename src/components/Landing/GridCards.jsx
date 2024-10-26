@@ -7,12 +7,13 @@ const GridCards = () => {
     <>
       <div className='container-mainpage'>
         <div className='initial-block'>
-          <h1 style={{ maxWidth: '10em' }}>¿Preparado para un intenso combate?</h1>
+          <h1 style={{ maxWidth: '10em' }}>¿Conoces a las piezas?</h1>
+          <h1 style={{ maxWidth: '10em' }}>¡¡Aca te las enseñamos!!</h1>
         </div>
 
         <div className='principal-block'>
           <aside>
-            <h2>Barra lateral izquierda</h2>
+            <h2>Barra lateral izquierda</h2> <br/>
             <h1>¿Eres nuevo?</h1>
             <h2>¡¡Presta atención a nuestros consejos!!</h2>
           </aside>
