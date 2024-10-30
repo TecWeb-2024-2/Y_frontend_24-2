@@ -1,0 +1,36 @@
+name: Deploy website
+
+on: 
+  push:
+    branches: ["main"]
+
+jobs: 
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Repository Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup NodeJS
+        uses: actions/setup-node@v4
+        with: 
+          node-version: 20
+          cache: "npm"
+
+      - name: Install Netlify
+        run: yarn add netlify-cli
+
+      - name: Install Dependencies
+        run: yarn install
+
+      - name: Build project
+        run: yarn build
+
+      - name: Deploy to Netlify
+        id: netlify_deploy
+        run: |
+          netlify deploy --prod \
+            --dir dist \
+            --site a0a5e88d-9960-4170-848c-485a97319878 \
+            --auth nfp_eaPXmR5u3tLkH32GygABrg8hDoG8EbbZ31bd
