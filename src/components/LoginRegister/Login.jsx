@@ -6,31 +6,31 @@ const LoginModal = ({ isOpen, closeModal, openRegisterModal }) => {
 
   return (
     <div className="modal-overlay">
-      <div className={`wrapper`} id="login">
+      <section className="wrapper" id="login">
         <button className="close-button" onClick={closeModal}>X</button>
-        <div className="form-box login">
+        <article className="form-box login">
           <form>
             <h1>Login</h1>
-            <div className="input-box">
+            <fieldset className="input-box">
               <input type="text" placeholder="Username" required />
               <FaUser className="icon" />
-            </div>
+            </fieldset>
 
-            <div className="input-box">
+            <fieldset className="input-box">
               <input type="password" placeholder="Password" required />
               <FaLock className="icon" />
-            </div>
+            </fieldset>
 
             <button type="submit">Login</button>
 
-            <div className="register-link">
+            <footer className="register-link">
               <p>Don't have an account? 
                 <a onClick={openRegisterModal}>Register</a>
               </p>
-            </div>
+            </footer>
           </form>
-        </div>
-      </div>
+        </article>
+      </section>
     </div>
   );
 };

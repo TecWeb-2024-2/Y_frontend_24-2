@@ -17,11 +17,11 @@ const ChessBoard = () => {
   }
 
   return (
-    <div className='chessboard'>
+    <section className='chessboard'>
       {getSquares().map(square => (
         square
       ))}
-    </div>
+    </section>
   );
 }
 

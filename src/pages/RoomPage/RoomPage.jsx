@@ -3,7 +3,7 @@ import './RoomPage.css'
 
 const RoomPage = () => {
   return (
-    <div className="room_div">
+    <section className="room_div">
       <table className="users_table">
         <tr>
           <td>Usuario 1</td>
@@ -17,7 +17,7 @@ const RoomPage = () => {
       <Link to='/game' className="startgame_button">
         Iniciar partida
       </Link>
-    </div>
+    </section>
   );
 }
 
