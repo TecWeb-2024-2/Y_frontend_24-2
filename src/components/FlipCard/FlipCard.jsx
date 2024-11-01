@@ -33,23 +33,22 @@ const FlipCard = ({piece, piece_img_position}) => {
 
 
   return (
-    <div className="flip-card-container">
+    <section className="flip-card-container">
       {isMobile ? (
         // Vista móvil: Al hacer clic se abre un modal
-        <div className="flip-card-mobile" onClick={openModal}>
+        <article className="flip-card-mobile" onClick={openModal}>
           <h3>Vista móvil: Pieza</h3>
-        </div>
+        </article>
       ) : (
-
-      // Vista de escritorio: Tarjeta que se da vuelta
-      <div className='flip-card'>
-        <div class='thecard'>
-          <div class='thefront' style={{backgroundPosition: `${piece_img_position}% 0` }}></div>
-          <div class='theback'>
-            {piece}
+        // Vista de escritorio: Tarjeta que se da vuelta
+        <figure className="flip-card">
+          <div className="thecard">
+            <div className="thefront" style={{ backgroundPosition: `${piece_img_position}% 0` }}></div>
+            <figcaption className="theback">
+              {piece}
+            </figcaption>
           </div>
-        </div>
-      </div>
+        </figure>
       )}
 
       {isMobile && isModalOpen && (
@@ -59,8 +58,7 @@ const FlipCard = ({piece, piece_img_position}) => {
           <p>Detalles de la pieza</p>
         </ModalFlipCard>
       )}
-    </div>
-
+    </section>
   );
 };
 
