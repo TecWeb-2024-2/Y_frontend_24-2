@@ -7,43 +7,44 @@ const RegisterModal = ({ isOpen, closeModal, openLoginModal }) => {
 
   return (
     <div className="modal-overlay">
-      <div className={`wrapper`} id="register">
+      <section className="wrapper" id="register">
         <button className="close-button" onClick={closeModal}>X</button>
-        <div className="form-box register">
+        <article className="form-box register">
           <form>
             <h1>Registration</h1>
-            <div className="input-box">
+            
+            <fieldset className="input-box">
               <input type="text" placeholder="Username" required />
               <FaUser className="icon" />
-            </div>
+            </fieldset>
 
-            <div className="input-box">
+            <fieldset className="input-box">
               <input type="email" placeholder="Email" required />
               <FaEnvelope className="icon" />
-            </div>
+            </fieldset>
 
-            <div className="input-box">
+            <fieldset className="input-box">
               <input type="password" placeholder="Password" required />
               <FaLock className="icon" />
-            </div>
+            </fieldset>
 
-            <div className="remember-forgot">
+            <section className="remember-forgot">
               <label>
-                <input type="checkbox" required/>
+                <input type="checkbox" required />
                 I agree to the terms and conditions
               </label>
-            </div>
+            </section>
 
             <button type="submit">Register</button>
 
-            <div className="register-link">
+            <footer className="register-link">
               <p>Already have an account? 
                 <a onClick={openLoginModal}>Login</a>
               </p>
-            </div>
+            </footer>
           </form>
-        </div>
-      </div>
+        </article>
+      </section>
     </div>
   );
 };
