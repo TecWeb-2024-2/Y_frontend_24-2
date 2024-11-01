@@ -3,13 +3,13 @@ import './RoomBox.css'
 
 const RoomBox = () => {
   return (
-    <div className="room_box">
-      <div className="room_info">
+    <article className="room_box">
+      <header className="room_info">
         <h3>RoomTitle</h3>
         <p>Player</p>
-      </div>
+      </header>
       <Link to='/room' className="join_button">Unirse</Link>
-    </div>
+    </article>
   );
 }
 

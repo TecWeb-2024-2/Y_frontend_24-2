@@ -6,12 +6,12 @@ const RoomModal = ({ isOpen, closeModal }) => {
 
   return (
     <div className="modal-overlay">
-      <div className={`wrapper`} id="rooms">
+      <section className="wrapper" id="rooms">
         <button className="close-button" onClick={closeModal}>X</button>
-        <div className="rooms_box">
+        <section className="rooms_box">
           <RoomBox />
-        </div>
-      </div>
+        </section>
+      </section>
     </div>
   );
 };
