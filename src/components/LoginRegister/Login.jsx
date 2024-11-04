@@ -3,8 +3,10 @@ import { FaUser, FaLock } from "react-icons/fa";
 import React, { useContext, useState } from 'react';
 import axios from 'axios';
 import { SessionContext } from "../../App";
+import { AuthContext } from '../../../auth/AuthContext';
 
 const LoginModal = ({ isOpen, closeModal, openRegisterModal }) => {
+  const {token, setToken} = useContext(AuthContext);
   const { setUserConnected } = useContext(SessionContext);
 
   if (!isOpen) return null;
@@ -35,8 +37,8 @@ const LoginModal = ({ isOpen, closeModal, openRegisterModal }) => {
         setError(false);
         setMSG("Logueaste correctamente")
 
-        const token = response.data.access_token
-        localStorage.setItem("token", token);
+        const access_token = response.data.access_token
+        setToken(access_token);
       }
 
       console.log(response)
