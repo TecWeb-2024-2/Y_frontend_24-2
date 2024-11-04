@@ -1,4 +1,4 @@
-import React, { createContext, useState } from "react";
+import React, { createContext, useState, useEffect } from "react";
 import './App.css'
 import Navbar from './components/navbar/Navbar'
 import Router from './Router'
@@ -7,21 +7,34 @@ import AuthProvider from '../auth/AuthProvider'
 export const SessionContext = createContext(null);
 
 function App() {
-  const [userConnected, setUserConnected] = useState(true);
+  const [userConnected, setUserConnected] = useState(false);
   const [isRegisterOpen, setRegisterOpen] = useState(false);
   const [isLoginOpen, setLoginOpen] = useState(false);
 
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    console.log("Token en useEffect:", token);
+    
+    if (token !== null && typeof token === 'string' && token.trim() !== '' && token !== "null") {
+      setUserConnected(true);
+      console.log("Usuario conectado");
+    } else {
+      setUserConnected(false); 
+      console.log("Usuario no conectado");
+    }
+  }, []);
+  
 
   const openRegisterModal = () => {
     setRegisterOpen(true);
-    setLoginOpen(false); // Cerramos el modal de login si está abierto
+    setLoginOpen(false); 
   };
 
   const closeRegisterModal = () => setRegisterOpen(false);
 
   const openLoginModal = () => {
     setLoginOpen(true);
-    setRegisterOpen(false); // Cerramos el modal de registro si está abierto
+    setRegisterOpen(false); 
   };
 
   const closeLoginModal = () => setLoginOpen(false);

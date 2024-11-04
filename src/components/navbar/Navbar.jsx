@@ -4,7 +4,7 @@ import './Navbar.css'
 import RegisterModal from "../LoginRegister/Register";
 import LoginModal from "../LoginRegister/Login";
 import { SessionContext } from "../../App";
-
+import { AuthContext } from "../../../auth/AuthContext";
 
 const Navbar = () => {
   const {
@@ -21,10 +21,19 @@ const Navbar = () => {
   const [showMenuContent, setShowMenuContent] = useState(false);
   const [selectedClass, setSelectedClass] = useState(null);
 
+  const {logout} = useContext(AuthContext);
+  const [msg, setMsg] = useState("");
+
   function toggleMenu() {
     if (!showMenuContent) setSelectedClass('selected');
     else setSelectedClass(null);
     setShowMenuContent(!showMenuContent);
+  }
+
+  const handleLogout = () => {
+    logout();
+    setUserConnected(false)
+    setMsg("Has hecho logout con éxito")
   }
 
   return (
@@ -52,7 +61,7 @@ const Navbar = () => {
             </>
             ) : 
             <>
-              <li className="link-item"><a onClick={() => setUserConnected(false)} className="page-link">Desconectarse</a></li>
+              <li className="link-item"><button onClick={handleLogout} className="page-link">Desconectarse</button></li>
             </>
           }
         </ul>
