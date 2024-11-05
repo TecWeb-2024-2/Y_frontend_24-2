@@ -2,7 +2,7 @@ import React, { useContext, useState } from 'react';
 import './LoginRegister.css';
 import { FaUser, FaLock, FaEnvelope } from "react-icons/fa";
 import { AuthContext } from '../../../auth/AuthContext';
-import { SessionContext } from "../../App"; // Asegúrate de importar esto
+import { SessionContext } from "../../App"; 
 import axios from 'axios';
 
 const RegisterModal = ({ isOpen, closeModal, openLoginModal }) => {
@@ -30,7 +30,6 @@ const RegisterModal = ({ isOpen, closeModal, openLoginModal }) => {
         password
       });
 
-      // Si el registro fue exitoso, se inicia sesión automáticamente
       if (registerResponse.status === 201) {
         setMSG("Cuenta creada exitosamente. Iniciando sesión...");
 
