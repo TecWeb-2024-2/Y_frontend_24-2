@@ -53,8 +53,7 @@ const FlipCard = ({piece, piece_img_position}) => {
       {isMobile && isModalOpen && (
         // Modal que se abre al hacer clic en la tarjeta móvil
         <ModalFlipCard closeModal={closeModal}>
-          <h2>Nombre de la pieza</h2>
-          <p>Detalles de la pieza</p>
+          {piece}
         </ModalFlipCard>
       )}
     </section>
