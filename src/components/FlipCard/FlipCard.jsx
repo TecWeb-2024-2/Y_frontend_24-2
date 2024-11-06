@@ -36,8 +36,7 @@ const FlipCard = ({piece, piece_img_position}) => {
     <section className="flip-card-container">
       {isMobile ? (
         // Vista móvil: Al hacer clic se abre un modal
-        <article className="flip-card-mobile" onClick={openModal}>
-          <h3>Vista móvil: Pieza</h3>
+        <article className="flip-card-mobile" onClick={openModal} style={{ backgroundPosition: `${piece_img_position}% 0` }}>
         </article>
       ) : (
         // Vista de escritorio: Tarjeta que se da vuelta
