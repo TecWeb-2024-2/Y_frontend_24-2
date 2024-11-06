@@ -13,7 +13,6 @@ const GridCards = () => {
 
         <section className="principal-block">
           <aside>
-            <h2>Barra lateral izquierda</h2> <br />
             <h1>¿Eres nuevo?</h1>
             <h2>¡¡Presta atención a nuestros consejos!!</h2>
           </aside>
