@@ -1,4 +1,4 @@
-import ChessBoard from '../../components/ChessBoard/ChessBoard';
+import ChessBoard from '../../components/Chess/ChessBoard/ChessBoard';
 import './GamePage.css'
 
 const GamePage = () => {
