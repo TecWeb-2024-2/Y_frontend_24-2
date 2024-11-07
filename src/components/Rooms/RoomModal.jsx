@@ -11,10 +11,14 @@ const RoomModal = ({ isOpen, closeModal }) => {
 
   const [rooms, setRooms] = useState([]);
   const [roomsLoaded, setRoomsLoaded] = useState(false);
+  const [roomTitle, setRoomTitle] = useState('');
 
   async function create_room() {
     try {
-      axios.post(`${import.meta.env.VITE_BACKEND_URL}/rooms`, { 'player1_id': 1 })
+      axios.post(`${import.meta.env.VITE_BACKEND_URL}/rooms`, {
+          'title': roomTitle !== '' ? roomTitle : undefined,
+          'player1_id': 1 
+        })
         .then( response => {
           console.log(response.data);
           console.log(response.status);
@@ -53,7 +57,10 @@ const RoomModal = ({ isOpen, closeModal }) => {
   return (
     <div className="modal-overlay">
       <section className="wrapper" id="rooms">
-        <button className='button create_room_button' onClick={create_room}>Crear sala</button>
+        <div className='create_room'>
+          <input type='text' placeholder='Titulo de Sala' value={roomTitle} onChange={(e) => setRoomTitle(e.target.value)} />
+          <button className='button create_room_button' onClick={create_room}>Crear sala</button>
+        </div>
         <button className="close-button" onClick={closeModal}>X</button>
         <section className="rooms_box">
           { !roomsLoaded ? ( <h1 className='rooms_message'>Cargando salas...</h1> ) :
