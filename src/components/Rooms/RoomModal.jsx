@@ -2,11 +2,15 @@ import axios from 'axios';
 import RoomBox from './RoomBox';
 import './RoomModal.css'
 import { useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 
 const RoomModal = ({ isOpen, closeModal }) => {
   if (!isOpen) return null;
 
   const navigate = useNavigate();
+
+  const [rooms, setRooms] = useState([]);
+  const [roomsLoaded, setRoomsLoaded] = useState(false);
 
   async function create_room() {
     try {
@@ -24,13 +28,41 @@ const RoomModal = ({ isOpen, closeModal }) => {
     }
   }
 
+  useEffect(() => {
+    if ( !roomsLoaded ) {
+      try {
+        axios.get(`${import.meta.env.VITE_BACKEND_URL}/rooms`)
+          .then( response => {
+            if (response.status === 200) {
+              console.log(response.data);
+              console.log(response.data[0].title);
+              setRooms(response.data)
+              setRoomsLoaded(true);
+            }
+          })
+          .catch(error => {
+            console.log('Error en request al obtener Rooms:', error);
+          });
+      }
+      catch (error) {
+        console.log('Error al obtener Rooms:', error);
+      }
+    }
+  }, []);
+
   return (
     <div className="modal-overlay">
       <section className="wrapper" id="rooms">
         <button className='button create_room_button' onClick={create_room}>Crear sala</button>
         <button className="close-button" onClick={closeModal}>X</button>
         <section className="rooms_box">
-          <RoomBox />
+          { !roomsLoaded ? ( <h1 className='rooms_message'>Cargando salas...</h1> ) :
+            rooms.length !== 0 ? rooms.map( room_data => (
+              <RoomBox key={room_data.id} room_data={room_data} />
+            )) : (
+              <h1 className='rooms_message'>No hay salas</h1>
+            )
+          }
         </section>
       </section>
     </div>

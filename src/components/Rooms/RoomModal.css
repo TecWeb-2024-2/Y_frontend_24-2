@@ -5,6 +5,9 @@
 
 .rooms_box {
   width: 100%;
+  height: 85%;
+  align-self: end;
+  overflow-y: scroll;
 }
 
 .create_room_button {
@@ -15,4 +18,9 @@
   font-size: 1vw;
   max-width: 30%;
   max-height: 10%;
+}
+
+.rooms_message {
+  margin-top: 25%;
+  font-size: 3vw;
 }
