@@ -5,6 +5,12 @@ import RegisterModal from "../LoginRegister/Register";
 import LoginModal from "../LoginRegister/Login";
 import { SessionContext } from "../../App";
 import { AuthContext } from "../../../auth/AuthContext";
+import { Link, useNavigate } from "react-router-dom";
+
+const aboutUsPath = '/nosotros';
+const rulesPath = '/rules';
+const guidePath = '/guide';
+const mainPagePath = '/';
 
 const Navbar = () => {
   const {
@@ -17,6 +23,8 @@ const Navbar = () => {
     openLoginModal,
     closeLoginModal
   } = useContext(SessionContext)
+
+  const navigate = useNavigate();
 
   const [showMenuContent, setShowMenuContent] = useState(false);
   const [selectedClass, setSelectedClass] = useState(null);
@@ -32,28 +40,29 @@ const Navbar = () => {
 
   const handleLogout = () => {
     logout();
-    setUserConnected(false)
-    setMsg("Has hecho logout con éxito")
+    setUserConnected(false);
+    setMsg("Has hecho logout con éxito");
+    navigate(mainPagePath);
   }
 
   return (
     <nav className="navbar">
 
-      <div className="logo">
+      <Link to={mainPagePath} className="logo">
         <img className="icon" src={gameLogo} />
         <p className="title">AKingDrez</p>
-      </div>
+      </Link>
 
         <ul className="links">
-          <li className="link-item"><a className="page-link" href="/nosotros">Nosotros</a></li>
+          <li className="link-item"><Link to={aboutUsPath} className="page-link">Nosotros</Link></li>
           <li className="link-item dropdown">
             <a className="page-link">Documentación</a>
             <div className="dropdown_content">
-              <a className="page-link" href="/rules">Reglas</a>
-              <a className="page-link" href="/guide">Guia</a>
+              <Link to={rulesPath} className="page-link">Reglas</Link>
+              <Link to={guidePath} className="page-link">Guia</Link>
             </div>
           </li>
-          <li className="link-item"><a className="page-link" href="/mainpage">Página principal</a></li>
+          <li className="link-item"><Link to={mainPagePath} className="page-link">Página principal</Link></li>
           { !userConnected ? (
             <>
               <li className="link-item"><button onClick={openRegisterModal} className="page-link">Registrarse</button></li>
@@ -70,10 +79,10 @@ const Navbar = () => {
         <div className="dropdown_menu">
           {showMenuContent ? (
             <div className="dropdown_menu_content">
-              <a className="page-link" href="/nosotros">Nosotros</a>
-              <a className="page-link" href="/rules">Reglas</a>
-              <a className="page-link" href="/guide">Guia</a>
-              <a className="page-link" href="/mainpage">Página principal</a>
+              <Link to={aboutUsPath} className="page-link">Nosotros</Link>
+              <Link to={rulesPath} className="page-link">Reglas</Link>
+              <Link to={guidePath} className="page-link">Guia</Link>
+              <Link to={mainPagePath} className="page-link">Página principal</Link>
               { !userConnected ? (
                 <>
                   <button onClick={openRegisterModal} className="page-link">Registrarse</button>
@@ -81,7 +90,7 @@ const Navbar = () => {
                 </>
                 ) : 
                 <>
-                  <a onClick={() => setUserConnected(false)} className="page-link">Desconectarse</a>
+                  <a onClick={handleLogout} className="page-link">Desconectarse</a>
                 </>
               }
             </div>
