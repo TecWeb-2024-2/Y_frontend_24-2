@@ -41,7 +41,7 @@
 }
 .end.top,
 .end.bottom { 
-  letter-spacing: calc((5vw) * 0.4);
+  letter-spacing: calc((5vw) * 0.43);
   text-align: center;
   text-indent: 1.5em;
 }
