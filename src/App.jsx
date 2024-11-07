@@ -14,7 +14,7 @@ const mainPagePath = '/';
 const loginPath = '/login';
 const registerPath = '/register';
 const gamePath = '/game';
-const roomPath = '/room/:id';
+const roomPath = '/rooms/:id';
 
 function App() {
   const [userConnected, setUserConnected] = useState(false);
