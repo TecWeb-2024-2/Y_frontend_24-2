@@ -16,7 +16,7 @@ const RoomModal = ({ isOpen, closeModal }) => {
   async function create_room() {
     try {
       axios.post(`${import.meta.env.VITE_BACKEND_URL}/rooms`, {
-          'title': roomTitle,
+          'title': roomTitle !== '' ? roomTitle : undefined,
           'player1_id': 1 
         })
         .then( response => {
