@@ -11,7 +11,7 @@
 .room_info {
   margin: 1em;
   color: black;
-  font-size: 1.2em;
+  font-size: 2.5vw;
 }
 
 .join_button {
@@ -22,6 +22,7 @@
   padding: 1em;
   border-radius: 2em;
   transition: .3s;
+  font-size: 2vw;
 }
 .join_button:hover {
   background-color: #3d3c01;
