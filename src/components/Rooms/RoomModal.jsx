@@ -57,11 +57,13 @@ const RoomModal = ({ isOpen, closeModal }) => {
   return (
     <div className="modal-overlay">
       <section className="wrapper" id="rooms">
-        <div className='create_room'>
-          <input type='text' placeholder='Titulo de Sala' value={roomTitle} onChange={(e) => setRoomTitle(e.target.value)} />
-          <button className='button create_room_button' onClick={create_room}>Crear sala</button>
-        </div>
-        <button className="close-button" onClick={closeModal}>X</button>
+        <section className='wrapper_header'>
+          <div className='create_room'>
+            <input type='text' placeholder='Titulo de Sala' value={roomTitle} onChange={(e) => setRoomTitle(e.target.value)} />
+            <button className='button create_room_button' onClick={create_room}>Crear sala</button>
+          </div>
+          <button id='rooms_close_button' className="close-button" onClick={closeModal}>X</button>
+        </section>
         <section className="rooms_box">
           { !roomsLoaded ? ( <h1 className='rooms_message'>Cargando salas...</h1> ) :
             rooms.length !== 0 ? rooms.map( room_data => (
