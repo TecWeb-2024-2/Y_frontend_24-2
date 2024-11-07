@@ -70,3 +70,24 @@
   margin-top: 25%;
   font-size: 3vw;
 }
+
+@media (max-width: 768px) {
+  .wrapper_header {
+    height: 7%;
+  }
+
+  .rooms_box {
+    height: 93%;
+  }
+}
+
+/* Dispositivos móviles (máximo tablet) */
+@media (max-width: 1024px) and (min-width: 768px) {
+  .wrapper_header {
+    height: 10%;
+  }
+
+  .rooms_box {
+    height: 90%;
+  }
+}
