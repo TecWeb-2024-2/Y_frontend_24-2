@@ -2,10 +2,14 @@ import React, { useContext, useState } from 'react';
 import './LoginRegister.css';
 import { FaUser, FaLock, FaEnvelope } from "react-icons/fa";
 import { AuthContext } from '../../../auth/AuthContext';
-import { SessionContext } from "../../App"; 
+import { PathsContext, SessionContext } from "../../App"; 
 import axios from 'axios';
 
 const RegisterModal = ({ isOpen, closeModal, openLoginModal }) => {
+  const {
+    mainPagePath,
+  } = useContext(PathsContext);
+
   const { setToken } = useContext(AuthContext);
   const { setUserConnected } = useContext(SessionContext);
 
@@ -46,7 +50,7 @@ const RegisterModal = ({ isOpen, closeModal, openLoginModal }) => {
           localStorage.setItem("token", access_token); // Guarda el token en localStorage
           setUserConnected(true); // Cambia el estado a conectado
           closeModal(); // Cierra el modal de registro
-          window.location.href = '/mainpage'; // Redirige a la página principal
+          window.location.href = mainPagePath; // Redirige a la página principal
         }
       }
 
