@@ -2,10 +2,14 @@ import './LoginRegister.css';
 import { FaUser, FaLock } from "react-icons/fa";
 import React, { useContext, useState } from 'react';
 import axios from 'axios';
-import { SessionContext } from "../../App";
+import { PathsContext, SessionContext } from "../../App";
 import { AuthContext } from '../../../auth/AuthContext';
 
 const LoginModal = ({ isOpen, closeModal, openRegisterModal }) => {
+  const {
+    mainPagePath,
+  } = useContext(PathsContext);
+
   const {token, setToken} = useContext(AuthContext);
   const { setUserConnected } = useContext(SessionContext);
 
@@ -31,7 +35,7 @@ const LoginModal = ({ isOpen, closeModal, openRegisterModal }) => {
       if (response.status === 200) {
         setUserConnected(true);   // Cambiamos userConnected a true en el contexto
         closeModal();             // Cerramos el modal de login
-        window.location.href = '/mainpage'; // Redirigimos a /mainpage
+        window.location.href = mainPagePath; // Redirigimos a /mainpage
 
         console.log("bloque then")
         setError(false);
