@@ -5,6 +5,16 @@ import Router from './Router'
 import AuthProvider from '../auth/AuthProvider'
 
 export const SessionContext = createContext(null);
+export const PathsContext = createContext(null);
+
+const aboutUsPath = '/nosotros';
+const rulesPath = '/rules';
+const guidePath = '/guide';
+const mainPagePath = '/';
+const loginPath = '/login';
+const registerPath = '/register';
+const gamePath = '/game';
+const roomPath = '/room';
 
 function App() {
   const [userConnected, setUserConnected] = useState(false);
@@ -42,10 +52,21 @@ function App() {
   return (
     <AuthProvider>
       <SessionContext.Provider value={{ userConnected, setUserConnected, isRegisterOpen, openRegisterModal, closeRegisterModal, isLoginOpen, openLoginModal, closeLoginModal }}>
-        <>
-          <Navbar />
-          <Router />
-        </>
+        <PathsContext.Provider value={{ 
+          mainPagePath,
+          loginPath,
+          registerPath,
+          gamePath,
+          roomPath,
+          rulesPath,
+          guidePath,
+          aboutUsPath
+        }}>
+          <>
+            <Navbar />
+            <Router />
+          </>
+        </PathsContext.Provider>
       </SessionContext.Provider>
     </AuthProvider>
   );

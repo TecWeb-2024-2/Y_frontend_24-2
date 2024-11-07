@@ -3,14 +3,10 @@ import gameLogo from '../../../assets/Logo.jpg';
 import './Navbar.css'
 import RegisterModal from "../LoginRegister/Register";
 import LoginModal from "../LoginRegister/Login";
-import { SessionContext } from "../../App";
+import { PathsContext, SessionContext } from "../../App";
 import { AuthContext } from "../../../auth/AuthContext";
 import { Link, useNavigate } from "react-router-dom";
 
-const aboutUsPath = '/nosotros';
-const rulesPath = '/rules';
-const guidePath = '/guide';
-const mainPagePath = '/';
 
 const Navbar = () => {
   const {
@@ -23,6 +19,13 @@ const Navbar = () => {
     openLoginModal,
     closeLoginModal
   } = useContext(SessionContext)
+
+  const {
+    mainPagePath,
+    aboutUsPath,
+    rulesPath,
+    guidePath,
+  } = useContext(PathsContext);
 
   const navigate = useNavigate();
 
