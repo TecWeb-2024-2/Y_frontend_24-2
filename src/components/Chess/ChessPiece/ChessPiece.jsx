@@ -16,11 +16,8 @@ const Piece = ({ color, piece, spriteRow = 1, spriteCol = 1 }) => {
     <div
       className="piece"
       style={{
-        width: `${cellSize}px`,
-        height: `${cellSize}px`,
         backgroundImage: `url(${type_piece})`,
         backgroundPosition: `${backgroundPositionX}px ${backgroundPositionY}px`,
-        backgroundSize: 'auto', // o especifica el tamaño total del spritesheet si lo necesitas
       }}
     />
   );

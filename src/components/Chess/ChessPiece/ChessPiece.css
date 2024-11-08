@@ -1,5 +1,9 @@
 .piece {
     /* border: 1px solid #000; */
+    width: 15vw;
+    height: 15vw;
     position: absolute;
     pointer-events: none; /* Evita interferir con el clic en la casilla */
+    background-size: 900% 900%;
+    image-rendering: pixelated;
 }
