@@ -1,6 +1,7 @@
 import React, {useState, useEffect} from 'react';
 import ChessSquare from '../ChessSquare/ChessSquare';
 import Piece from '../ChessPiece/ChessPiece';
+import initialLocations from '../../../data/initialLocations.json';
 import './ChessBoard.css'
 
 const ChessBoard = () => {
@@ -43,43 +44,15 @@ const ChessBoard = () => {
     );
   };
 
-  // Inicializar el tablero con algunas piezas al montar el componente
-  useEffect((board) => {
-    // WHITE PIECES.
-    addPiece("white", "knight", "b8");
-    addPiece("white", "knight", "g8");
-    addPiece("white", "rook", "a8");
-    addPiece("white", "rook", "h8");
-    addPiece("white", "bishop", "c8");
-    addPiece("white", "bishop", "f8");
-    addPiece("white", "king", "e8");
-    addPiece("white", "queen", "d8");
-    addPiece("white", "pawn", "a7");
-    addPiece("white", "pawn", "b7");
-    addPiece("white", "pawn", "c7");
-    addPiece("white", "pawn", "d7");
-    addPiece("white", "pawn", "e7");
-    addPiece("white", "pawn", "f7");
-    addPiece("white", "pawn", "g7");
-    addPiece("white", "pawn", "h7");
-    // BLACK PIECES.
-    addPiece("black", "knight", "b1");
-    addPiece("black", "knight", "g1");
-    addPiece("black", "rook", "a1");
-    addPiece("black", "rook", "h1");
-    addPiece("black", "bishop", "c1");
-    addPiece("black", "bishop", "f1");
-    addPiece("black", "king", "e1");
-    addPiece("black", "queen", "d1");
-    addPiece("black", "pawn", "a2");
-    addPiece("black", "pawn", "b2");
-    addPiece("black", "pawn", "c2");
-    addPiece("black", "pawn", "d2");
-    addPiece("black", "pawn", "e2");
-    addPiece("black", "pawn", "f2");
-    addPiece("black", "pawn", "g2");
-    addPiece("black", "pawn", "h2");
+  // Inicializar el tablero con piezas al montar el componente
+  useEffect(() => {
+    initialLocations.forEach(([color, piece, position]) => {
+      // Convierte el color a "white" o "black" según el valor en el JSON
+      const fullColor = color === 'w' ? 'white' : 'black';
+      addPiece(fullColor, piece, position);
+    });
   }, []);
+
 
   return (
     <div className="frame">
