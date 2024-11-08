@@ -35,6 +35,8 @@ const RegisterModal = ({ isOpen, closeModal, openLoginModal }) => {
       });
 
       if (registerResponse.status === 201) {
+        const player_id = registerResponse.data.player_id; // Obtener el player_id de la respuesta
+        localStorage.setItem("player_id", player_id); // Guarda player_id en localStorage
         setMSG("Cuenta creada exitosamente. Iniciando sesión...");
 
         // Iniciar sesión automáticamente
