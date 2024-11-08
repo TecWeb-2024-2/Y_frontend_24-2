@@ -2,8 +2,13 @@ import { Link, useNavigate } from "react-router-dom";
 import './RoomBox.css'
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { PathsContext } from "../../App";
 
 const RoomBox = ({ room_data }) => {
+  const {
+    backendURL
+  } = useState(PathsContext);
+
   const [player1, setPlayer1] = useState(null);
   const [player2, setPlayer2] = useState(null);
   const [player1Loaded, setPlayer1Loaded] = useState(false);
@@ -23,7 +28,7 @@ const RoomBox = ({ room_data }) => {
   async function joinRoom() {
     try {
       setButtonDisabled(true);
-      axios.put(`${import.meta.env.VITE_BACKEND_URL}/rooms/${room_data.id}`, { 'player2_id': current_player_id }, request_config)
+      axios.put(`${backendURL}/rooms/${room_data.id}`, { 'player2_id': current_player_id }, request_config)
         .then( response => {
           if ( response.status === 200 ) {
             navigate(`/rooms/${room_data.id}`);
@@ -49,7 +54,7 @@ const RoomBox = ({ room_data }) => {
           setPlayer1Loaded(true);
         }
         else {
-          axios.get(`${import.meta.env.VITE_BACKEND_URL}/players/${room_data.player1_id}`, request_config)
+          axios.get(`${backendURL}/players/${room_data.player1_id}`, request_config)
             .then( response => {
               if (response.status === 200) {
                 setPlayer1(response.data);
@@ -63,7 +68,7 @@ const RoomBox = ({ room_data }) => {
           setPlayer2Loaded(true);
         }
         else {
-          axios.get(`${import.meta.env.VITE_BACKEND_URL}/players/${room_data.player2_id}`, request_config)
+          axios.get(`${backendURL}/players/${room_data.player2_id}`, request_config)
             .then( response => {
               if (response.status === 200) {
                 setPlayer2(response.data);
