@@ -15,7 +15,7 @@ const loginPath = '/login';
 const registerPath = '/register';
 const gamePath = '/game';
 const roomPath = '/rooms/:id';
-const backendURl = 'https://y-backend-24-2.onrender.com';
+const backendURL = 'https://y-backend-24-2.onrender.com';
 
 function App() {
   const [userConnected, setUserConnected] = useState(false);
@@ -62,7 +62,7 @@ function App() {
           rulesPath,
           guidePath,
           aboutUsPath,
-          backendURl
+          backendURL
         }}>
           <>
             <Navbar />
