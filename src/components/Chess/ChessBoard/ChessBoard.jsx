@@ -17,10 +17,13 @@ const ChessBoard = () => {
   const renderSquare = (row, col) => {
     const position = `${col}${row}`;
     const piece = pieces[position];
+    const invertArray = ['e', 'f', 'g', 'h'];
+    let rotationYDeg = 0;
+    invertArray.includes(col) ? rotationYDeg = 180 : rotationYDeg = 0;
 
     return (
-      <div key={position} className={`board_square col-${col} row-${row}`}>
-        {/* <ChessSquare row={row} col={col} /> */}
+      <div key={position} className={`board_square col-${col} row-${row}`} style={{ transform: `rotateY(${rotationYDeg}deg)` }}>        
+      {/* <ChessSquare row={row} col={col} /> */}
         {piece && 
         <Piece 
           color={piece.color} 
@@ -48,6 +51,7 @@ const ChessBoard = () => {
     addPiece("white", "rook", "h8");
     addPiece("white", "bishop", "c8");
     addPiece("white", "bishop", "f8");
+    addPiece("white", "king", "e8");
     addPiece("white", "pawn", "a7");
     addPiece("white", "pawn", "b7");
     addPiece("white", "pawn", "c7");

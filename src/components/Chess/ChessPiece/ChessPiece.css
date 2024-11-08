@@ -25,3 +25,10 @@
     width: 18vw;
     height: 18vw;
 }
+
+.king {
+    background-size: 800% 100%;
+    width: 20vw;
+    height: 10vw;
+    transform: scale(1.2) translateY(-28%);
+}
