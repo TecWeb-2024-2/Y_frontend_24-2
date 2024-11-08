@@ -4,7 +4,6 @@ import Piece from '../ChessPiece/ChessPiece';
 import './ChessBoard.css'
 
 const ChessBoard = () => {
-
   const [pieces, setPieces] = useState({});
 
   const addPiece = (color, piece, position) => {
@@ -19,7 +18,16 @@ const ChessBoard = () => {
     const piece = pieces[position];
 
     return (
-      <ChessSquare row={row} col={col} />
+      <div key={position} className={`board_square col-${col} row-${row}`}>
+        {/* <ChessSquare row={row} col={col} /> */}
+        {piece && 
+        <Piece 
+          color={piece.color} 
+          piece={piece.piece} 
+          spriteRow={1}
+          spriteCol={1}
+        />}
+      </div>
     );
   };
 
@@ -30,6 +38,11 @@ const ChessBoard = () => {
       columns.map(col => renderSquare(row, col))
     );
   };
+
+  // Inicializar el tablero con algunas piezas al montar el componente
+  useEffect(() => {
+    addPiece("white", "knight", "a8");
+  }, []);
 
   return (
     <div className="frame">
