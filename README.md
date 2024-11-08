@@ -195,7 +195,6 @@ Esta casilla luego de ser utilizada por la pieza se consume y se convierte en un
 
 ![Rules](assets/Mockups/Rules.png)
 
-
 ## Logo
 <!-- Insertamos la imagen logo.png -->
 ![ER-Model](assets/Logo.jpg)
