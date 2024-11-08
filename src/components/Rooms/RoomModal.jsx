@@ -52,6 +52,9 @@ const RoomModal = ({ isOpen, closeModal }) => {
               setRooms(response.data)
               setRoomsLoaded(true);
             }
+            else if (response.status === 404) {
+              setRoomsLoaded(true);
+            }
           })
           .catch(error => {
             console.log('Error en request al obtener Rooms:', error);
