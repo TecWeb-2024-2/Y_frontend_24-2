@@ -1,13 +1,13 @@
 import { Link, useParams } from 'react-router-dom';
 import './RoomPage.css'
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import axios from 'axios';
 import { PathsContext } from '../../App';
 
 const RoomPage = () => {
   const {
     backendURL
-  } = useState(PathsContext);
+  } = useContext(PathsContext);
 
   const { id } = useParams();
   const [roomTitle, setRoomTitle] = useState('');

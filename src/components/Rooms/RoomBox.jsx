@@ -1,13 +1,13 @@
 import { Link, useNavigate } from "react-router-dom";
 import './RoomBox.css'
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import axios from "axios";
 import { PathsContext } from "../../App";
 
 const RoomBox = ({ room_data }) => {
   const {
     backendURL
-  } = useState(PathsContext);
+  } = useContext(PathsContext);
 
   const [player1, setPlayer1] = useState(null);
   const [player2, setPlayer2] = useState(null);

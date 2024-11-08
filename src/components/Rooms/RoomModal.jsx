@@ -2,7 +2,7 @@ import axios from 'axios';
 import RoomBox from './RoomBox';
 import './RoomModal.css'
 import { useNavigate } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { PathsContext } from '../../App';
 
 const RoomModal = ({ isOpen, closeModal }) => {
@@ -10,7 +10,7 @@ const RoomModal = ({ isOpen, closeModal }) => {
 
   const {
     backendURL
-  } = useState(PathsContext);
+  } = useContext(PathsContext);
 
   const navigate = useNavigate();
 
