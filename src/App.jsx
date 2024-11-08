@@ -15,8 +15,7 @@ const loginPath = '/login';
 const registerPath = '/register';
 const gamePath = '/game';
 const roomPath = '/rooms/:id';
-// Usar path asignado en .env si existe
-const backendURl = import.meta.env.VITE_BACKEND_URL ? import.meta.env.VITE_BACKEND_URL : 'https://y-backend-24-2.onrender.com'
+const backendURl = 'https://y-backend-24-2.onrender.com';
 
 function App() {
   const [userConnected, setUserConnected] = useState(false);
