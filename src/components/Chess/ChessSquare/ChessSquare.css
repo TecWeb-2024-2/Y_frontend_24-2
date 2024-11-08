@@ -1,0 +1,10 @@
+.board_square {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #000;
+  width: 5vw;
+  height: 5vw;
+  box-sizing: border-box;
+  font-size: 1vw;
+}

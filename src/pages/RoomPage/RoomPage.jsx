@@ -1,23 +1,127 @@
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import './RoomPage.css'
+import { useContext, useEffect, useState } from 'react';
+import axios from 'axios';
+import { PathsContext } from '../../App';
 
 const RoomPage = () => {
+  const {
+    backendURL
+  } = useContext(PathsContext);
+
+  const { id } = useParams();
+  const [roomTitle, setRoomTitle] = useState('');
+  const [player1, setPlayer1] = useState(null);
+  const [player2, setPlayer2] = useState(null);
+  const [roomLoaded, setRoomLoaded] = useState(false);
+
+  const token = localStorage.getItem('token');
+  const request_config = {
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  };
+
+  useEffect(() => {
+    if ( roomLoaded ) return;
+
+    try {
+      // Obtener info de la Room
+      axios.get(`${backendURL}/rooms/${id}`, request_config)
+        .then( response => {
+          if (response.status === 200) {
+            setRoomTitle(response.data.title);
+            // Obtener info del player1
+            if (response.data.player1_id != null) {
+              axios.get(`${backendURL}/players/${response.data.player1_id}`, request_config)
+                .then( player_response => {
+                  if (player_response.status === 200) {
+                    setPlayer1(player_response.data);
+                  }
+                })
+                .catch( error => {
+                  console.log('Error al obtener jugador 1 en Room:', error);
+                });
+            }
+            // Obtener info del player2
+            if (response.data.player2_id != null) {
+              axios.get(`${backendURL}/players/${response.data.player2_id}`, request_config)
+                .then( player_response => {
+                  if (player_response.status === 200) {
+                    setPlayer2(player_response.data);
+                  }
+                })
+                .catch( error => {
+                  console.log('Error al obtener jugador 2 en Room:', error);
+                });
+            }
+            setRoomLoaded(true);
+          }
+        })
+        .catch( error => {
+          console.log('Error al obtener Room:', error);
+        });
+    }
+    catch(error) {
+      console.log('Error al hacer consulta para obtener Room:', error);
+    }
+  }, [])
+  
   return (
-    <div className="room_div">
-      <table className="users_table">
-        <tr>
-          <td>Usuario 1</td>
-          <td>Usuario 1 Info</td>
-        </tr>
-        <tr>
-          <td>Usuario 2</td>
-          <td>Usuario 2 Info</td>
-        </tr>
-      </table>
-      <Link to='/game' className="startgame_button">
-        Iniciar partida
-      </Link>
-    </div>
+    <>
+      { !roomLoaded ? ( <h1>Cargando sala...</h1> )
+        : (
+          <section className="room_div">
+            <h1>{roomTitle}</h1>
+            <table className="users_table">
+              <tr>
+                <th>Nivel</th>
+                <th>Jugador</th>
+                <th>Descripción de jugador</th>
+              </tr>
+              <tr>
+                { player1 ? (
+                  <>
+                    <td>{player1.level}</td>
+                    <td>{player1.name}</td>
+                    <td className='rooms_player_description'>{player1.description}</td>
+                  </>
+                ) : (
+                  <>
+                    <td> - </td>
+                    <td> - </td>
+                    <td>Esperando jugador...</td>
+                  </>
+                )}
+              </tr>
+              <tr>
+              { player2 ? (
+                  <>
+                    <td>{player2.level}</td>
+                    <td>{player2.name}</td>
+                    <td className='rooms_player_description'>{player2.description}</td>
+                  </>
+                ) : (
+                  <>
+                    <td> - </td>
+                    <td> - </td>
+                    <td>Esperando jugador...</td>
+                  </>
+                )}
+              </tr>
+            </table>
+            { (player1 && player2) ? (
+                <Link to='/game' className="startgame_button">
+                  Iniciar partida
+                </Link>
+              ) : (
+                <button className='startgame_button' disabled={true}>Iniciar partida</button>
+              )
+            }
+          </section>
+        )
+      }
+    </>
   );
 }
 

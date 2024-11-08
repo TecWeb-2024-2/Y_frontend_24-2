@@ -65,8 +65,10 @@ li {
 /* Mobile view */
 .flip-card-mobile {
     width: 100%;
-    height: 300px;
-    background: #ffc728;
+    height: 30vw;
+    background: #6A6333;
+    background-image: url('https://freepngimg.com/save/158370-battle-chess-pieces-free-download-image/1200x400');
+    background-size: 600% 200%;
     display: flex;
     justify-content: center;
     align-items: center;

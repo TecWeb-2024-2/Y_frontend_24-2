@@ -1,0 +1,87 @@
+.piece {
+    /* border: 1px solid #000; */
+    position: absolute;
+    pointer-events: none; /* Evita interferir con el clic en la casilla */
+    image-rendering: pixelated;
+}
+
+.knight_white {
+    width: 15vw;
+    height: 15vw;
+    background-size: 900% 900%;
+}
+
+.knight_black {
+    width: 15vw;
+    height: 15vw;
+    background-size: 1100% 890%;
+}
+
+.pawn_white {
+    background-size: 1100% 870%;
+    width: 18vw;
+    height: 18vw;
+}
+
+.pawn_black {
+    background-size: 800% 620%;
+    width: 20vw;
+    height: 20vw;
+}
+
+.rook_white {
+    background-size: 1200% 760%;
+    width: 18vw;
+    height: 18vw;
+}
+
+.rook_black {
+    background-size: 1100% 750%;
+    width: 18vw;
+    height: 18vw;
+}
+
+.bishop_white {
+    background-size: 1100% 960%;
+    width: 18vw;
+    height: 18vw;
+}
+
+.bishop_black {
+    background-size: 1300% 630%;
+    width: 18vw;
+    height: 18vw;
+}
+
+
+.king_white {
+    background-size: 800% 100%;
+    width: 19vw;
+    height: 9vw;
+    transform: scale(1.2) translateY(-28%);
+    filter: drop-shadow(0.2vw 0.2vw 0 black) drop-shadow(-1px -1px 0 black);
+}
+
+.king_black {
+    background-size: 1000% 150%;
+    width: 19vw;
+    height: 9vw;
+    transform: scale(1.2) translateY(-28%);
+    filter: drop-shadow(0.2vw 0.2vw 0 black) drop-shadow(-1px -1px 0 black);
+}
+
+.queen_white {
+    background-size: 800% 1200%;
+    width: 7vw;
+    height: 8vw;
+    transform: scale(1.2);
+    filter: drop-shadow(0.1vw 0.2vw 0 black) drop-shadow(-1px 0px 0 black);
+}
+
+.queen_black {
+    background-size: 1050% 93%;
+    width: 10vw;
+    height: 11vw;
+    transform: scale(1.8);
+    filter: drop-shadow(0.1vw 0.2vw 0 black) drop-shadow(-1px 0px 0 black);
+}

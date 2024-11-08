@@ -5,17 +5,17 @@ import { themeClicked } from '../Functions';
 const RulesPage = () => {
 
   return (
-    <div className='docs_div'>
+    <section className='docs_div'>
 
       <h1 className='docs_title'>Reglas</h1>
 
       {/* General */}
-      <div className="main_theme_box">
+      <article className="main_theme_box">
 
-        <div id='head_caracteristicas_generales' className="head" onClick={() => themeClicked('caracteristicas_generales')}>
+        <header id='head_caracteristicas_generales' className="head" onClick={() => themeClicked('caracteristicas_generales')}>
           <h2>Características generales</h2>
           <button id='button_caracteristicas_generales' className='head_button'></button>
-        </div>
+        </header>
 
         <div id='caracteristicas_generales' className="content collapsed">
 
@@ -96,15 +96,15 @@ const RulesPage = () => {
 
         </div>
 
-      </div>
+      </article>
 
       {/* Piezas */}
-      <div className='main_theme_box'>
+      <article className='main_theme_box'>
 
-        <div id='head_caracteristicas_piezas' className='head' onClick={() => themeClicked('caracteristicas_piezas')}>
+        <header id='head_caracteristicas_piezas' className='head' onClick={() => themeClicked('caracteristicas_piezas')}>
           <h2>Características de las piezas</h2>
           <button id='button_caracteristicas_piezas' className='head_button'></button>
-        </div>
+        </header>
 
         <div id='caracteristicas_piezas' className='content collapsed'>
 
@@ -162,10 +162,10 @@ const RulesPage = () => {
 
             {/* Alfil */}
             <li>
-              <div id='head_alfil_description' className='head' onClick={() => themeClicked('alfil_description')}>
+              <header id='head_alfil_description' className='head' onClick={() => themeClicked('alfil_description')}>
                 <h3>Alfíl</h3>
                 <button id='button_alfil_description' className='head_button'></button>
-              </div>
+              </header>
 
               <div id='alfil_description' className='content collapsed'>
 
@@ -210,10 +210,10 @@ const RulesPage = () => {
 
             {/* Caballo */}
             <li>
-              <div id='head_horse_description' className='head' onClick={() => themeClicked('horse_description')}>
+              <header id='head_horse_description' className='head' onClick={() => themeClicked('horse_description')}>
                 <h3>Caballo</h3>
                 <button id='button_horse_description' className='head_button'></button>
-              </div>
+              </header>
               
               <div id='horse_description' className='content collapsed'>
 
@@ -258,10 +258,10 @@ const RulesPage = () => {
 
             {/* Rey */}
             <li>
-              <div id='head_king_description' className='head' onClick={() => themeClicked('king_description')}>
+              <header id='head_king_description' className='head' onClick={() => themeClicked('king_description')}>
                 <h3>Rey</h3>
                 <button id='button_king_description' className='head_button'></button>
-              </div>
+              </header>
 
               <div id='king_description' className='content collapsed'>
 
@@ -307,10 +307,10 @@ const RulesPage = () => {
 
             {/* Reina */}
             <li>
-              <div id='head_queen_description' className='head' onClick={() => themeClicked('queen_description')}>
+              <header id='head_queen_description' className='head' onClick={() => themeClicked('queen_description')}>
                 <h3>Reina</h3>
                 <button id='button_queen_description' className='head_button'></button>
-              </div>
+              </header>
 
               <div id='queen_description' className='content collapsed'>
 
@@ -356,10 +356,10 @@ const RulesPage = () => {
 
             {/* Torre */}
             <li>
-              <div id='head_tower_description' className='head' onClick={() => themeClicked('tower_description')}>
+              <header id='head_tower_description' className='head' onClick={() => themeClicked('tower_description')}>
                 <h3>Torre</h3>
                 <button id='button_tower_description' className='head_button'></button>
-              </div>
+              </header>
 
               <div id='tower_description' className='content collapsed'>
 
@@ -408,15 +408,15 @@ const RulesPage = () => {
           
         </div>
 
-      </div>
+      </article>
 
       {/* Casillas */}
-      <div className='main_theme_box'>
+      <article className='main_theme_box'>
 
-        <div id='head_caracteristicas_casillas' className='head' onClick={() => themeClicked('caracteristicas_casillas')}>
+        <header id='head_caracteristicas_casillas' className='head' onClick={() => themeClicked('caracteristicas_casillas')}>
           <h2>Caraterísticas de las casillas</h2>
           <button id='button_caracteristicas_casillas' className='head_button'></button>
-        </div>
+        </header>
 
         <div id='caracteristicas_casillas' className='content collapsed'>
 
@@ -441,10 +441,10 @@ const RulesPage = () => {
           {/* Casillas de vida */}
           <ul>
             <li>
-              <div id='head_life_square_description' className='head' onClick={() => themeClicked('life_square_description')}>
+              <header id='head_life_square_description' className='head' onClick={() => themeClicked('life_square_description')}>
                 <h3>Casillas de vida</h3>
                 <button id='button_life_square_description' className='head_button'></button>
-              </div>
+              </header>
 
               <div id='life_square_description' className='content collapsed'>
 
@@ -477,10 +477,10 @@ const RulesPage = () => {
           {/* Casillas de defensa */}
           <ul>
             <li>
-              <div id='head_defense_square_description' className='head' onClick={() => themeClicked('defense_square_description')}>
+              <header id='head_defense_square_description' className='head' onClick={() => themeClicked('defense_square_description')}>
                 <h3>Casilllas de defensa</h3>
                 <button id='button_defense_square_description' className='head_button'></button>
-              </div>
+              </header>
 
               <div id='defense_square_description' className='content collapsed'>
 
@@ -512,10 +512,10 @@ const RulesPage = () => {
           {/* Casillas de ataque */}
           <ul>
             <li>
-              <div id='head_attack_square_description' className='head' onClick={() => themeClicked('attack_square_description')}>
+              <header id='head_attack_square_description' className='head' onClick={() => themeClicked('attack_square_description')}>
                 <h3>Casilllas de ataque</h3>
                 <button id='button_attack_square_description' className='head_button'></button>
-              </div>
+              </header>
 
               <div id='attack_square_description' className='content collapsed'>
 
@@ -546,15 +546,15 @@ const RulesPage = () => {
 
         </div>
 
-      </div>
+      </article>
 
       {/* Fórmulas */}
-      <div className='main_theme_box'>
+      <article className='main_theme_box'>
 
-        <div id='head_formulas' className='head' onClick={() => themeClicked('formulas')}>
+        <header id='head_formulas' className='head' onClick={() => themeClicked('formulas')}>
           <h2>Fórmulas</h2>
           <button id='button_formulas' className='head_button'></button>
-        </div>
+        </header>
 
         <div id='formulas' className='content collapsed'>
 
@@ -582,15 +582,15 @@ const RulesPage = () => {
           
         </div>
 
-      </div>
+      </article>
 
       {/* Habilidades */}
-      <div className='main_theme_box'>
+      <article className='main_theme_box'>
 
-        <div id='head_habilidades' className='head' onClick={() => themeClicked('habilidades')}>
+        <header id='head_habilidades' className='head' onClick={() => themeClicked('habilidades')}>
           <h2>Habilidades disponibles en combate</h2>
           <button id='button_habilidades' className='head_button'></button>
-        </div>
+        </header>
 
         <div id='habilidades' className='content collapsed'>
 
@@ -623,9 +623,9 @@ const RulesPage = () => {
           
         </div>
 
-      </div>
+      </article>
 
-    </div>
+    </section>
   );
 }
 

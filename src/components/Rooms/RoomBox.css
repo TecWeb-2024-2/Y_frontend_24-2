@@ -11,17 +11,24 @@
 .room_info {
   margin: 1em;
   color: black;
-  font-size: 1.2em;
+  font-size: 2.5vw;
 }
 
 .join_button {
   margin: 1em;
-  color: black;
+  color: #d9d9d9;
   text-decoration: none;
   background-color: #836c6c;
   padding: 1em;
   border-radius: 2em;
+  transition: .3s;
+  font-size: 2vw;
 }
 .join_button:hover {
-  background-color: #866f6f;
+  background-color: #3d3c01;
+}
+.join_button:disabled {
+  background-color: #d9d9d9;
+  border: none;
+  color: #836c6c;
 }

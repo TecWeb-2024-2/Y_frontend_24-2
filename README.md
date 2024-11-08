@@ -178,9 +178,22 @@ Esta casilla luego de ser utilizada por la pieza se consume y se convierte en un
 
 
 ## Vistas principales
+
+### LandingPage
+
 <!-- Insertamos la imagen landing.png -->
-![ER-Model](assets/LandingPage.png)
-![ER-Model](assets/AboutUsPage.png)
+![LandingPage](assets/Mockups/LandingPage/LandingPage.png)
+![LandingPage-Scroll(1)](assets/Mockups/LandingPage/LandingPage-Scroll(1).png)
+![LandingPage-Scroll(2)](assets/Mockups/LandingPage/LandingPage-Scroll(2).png)
+
+### Nosotros
+
+![AboutUs](assets/Mockups/AboutUs/AboutUs.png)
+![AboutUs-Scroll](assets/Mockups/AboutUs/AboutUs-Scroll.png)
+
+### Reglas
+
+![Rules](assets/Mockups/Rules.png)
 
 ## Logo
 <!-- Insertamos la imagen logo.png -->

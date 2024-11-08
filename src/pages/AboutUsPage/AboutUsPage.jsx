@@ -7,24 +7,28 @@ import Perfil3 from '../../../assets/Perfiles/Perfil3.jpg';
 
 const AboutUsPage = () => {
   return (
-    <div className="about-us-container">
+    <section className="about-us-container">
       {/* Imagen centrada */}
-      <img src={Logo} alt="Logo" className="about-us-logo" />
+      <figure>
+        <img src={Logo} alt="Logo" className="about-us-logo" />
+      </figure>
 
-      <h1 className='titulo'>Nosotros</h1>
+      <h1 className="titulo">Nosotros</h1>
 
       {/* Texto centrado */}
-      <p className="about-us-text">
-        Somos Y, un equipo compuesto por tres desarrolladores apasionados que están embarcando en el emocionante proyecto
-        de crear su primer juego como equipo. Unidos por la creatividad y el deseo de innovar, combinamos nuestras habilidades para
-        ofrecer una experiencia única y envolvente. A pesar de ser nuestro primer proyecto, traemos una diversidad de talentos y enfoques
-        que nos permiten complementar nuestras fortalezas.
-      </p>
+      <article className="about-us-text">
+        <p>
+          Somos Y, un equipo compuesto por tres desarrolladores apasionados que están embarcando en el emocionante proyecto
+          de crear su primer juego como equipo. Unidos por la creatividad y el deseo de innovar, combinamos nuestras habilidades para
+          ofrecer una experiencia única y envolvente. A pesar de ser nuestro primer proyecto, traemos una diversidad de talentos y enfoques
+          que nos permiten complementar nuestras fortalezas.
+        </p>
+      </article>
 
       {/* Cards con imágenes de perfil */}
-      <div className="profile-cards">
+      <section className="profile-cards">
         {/* Card 1 */}
-        <div className="profile-card">
+        <article className="profile-card">
           <div className="profile-card-inner">
             <div className="profile-card-front">
               <img src={Perfil1} alt="Perfil 1" />
@@ -38,10 +42,10 @@ const AboutUsPage = () => {
               </a>
             </div>
           </div>
-        </div>
+        </article>
 
         {/* Card 2 */}
-        <div className="profile-card">
+        <article className="profile-card">
           <div className="profile-card-inner">
             <div className="profile-card-front">
               <img src={Perfil2} alt="Perfil 2" />
@@ -55,10 +59,10 @@ const AboutUsPage = () => {
               </a>
             </div>
           </div>
-        </div>
+        </article>
 
         {/* Card 3 */}
-        <div className="profile-card">
+        <article className="profile-card">
           <div className="profile-card-inner">
             <div className="profile-card-front">
               <img src={Perfil3} alt="Perfil 3" />
@@ -72,9 +76,9 @@ const AboutUsPage = () => {
               </a>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
+        </article>
+      </section>
+    </section>
   );
 };
 
