@@ -62,12 +62,20 @@
     filter: drop-shadow(0.2vw 0.2vw 0 black) drop-shadow(-1px -1px 0 black);
 }
 
+.king_black {
+    background-size: 1000% 150%;
+    width: 19vw;
+    height: 9vw;
+    transform: scale(1.2) translateY(-28%);
+    filter: drop-shadow(0.2vw 0.2vw 0 black) drop-shadow(-1px -1px 0 black);
+}
+
 .queen_white {
-    border: 1px solid #000;
-    /* background-size: 69% 44%; */
-    width: 20vw;
-    height: 10vw;
+    background-size: 800% 1200%;
+    width: 7vw;
+    height: 8vw;
     transform: scale(1.2);
+    filter: drop-shadow(0.1vw 0.2vw 0 black) drop-shadow(-1px 0px 0 black);
 }
 
 .queen_black {
