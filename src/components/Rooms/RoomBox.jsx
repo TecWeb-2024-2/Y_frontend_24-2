@@ -22,7 +22,7 @@ const RoomBox = ({ room_data }) => {
   async function joinRoom() {
     try {
       setButtonDisabled(true);
-      axios.put(`${import.meta.env.VITE_BACKEND_URL}/rooms/${room_data.id}`, { 'player2_id': 3 })
+      axios.put(`${import.meta.env.VITE_BACKEND_URL}/rooms/${room_data.id}`, { 'player2_id': current_player_id }, request_config)
         .then( response => {
           if ( response.status === 200 ) {
             navigate(`/rooms/${room_data.id}`);
@@ -41,7 +41,6 @@ const RoomBox = ({ room_data }) => {
 
   useEffect(() => {
     if ( !playersLoaded ) {
-      console.log("Setting rooms players");
       try {
         room_data.player1_id ? 
           axios.get(`${import.meta.env.VITE_BACKEND_URL}/players/${room_data.player1_id}`, request_config)
