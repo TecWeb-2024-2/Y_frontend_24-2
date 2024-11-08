@@ -69,6 +69,7 @@ const ChessBoard = () => {
     addPiece("black", "rook", "h1");
     addPiece("black", "bishop", "c1");
     addPiece("black", "bishop", "f1");
+    addPiece("black", "king", "e1");
     addPiece("black", "queen", "d1");
     addPiece("black", "pawn", "a2");
     addPiece("black", "pawn", "b2");
