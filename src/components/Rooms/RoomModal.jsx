@@ -9,6 +9,14 @@ const RoomModal = ({ isOpen, closeModal }) => {
 
   const navigate = useNavigate();
 
+  const token = localStorage.getItem('token');
+  const current_player_id = localStorage.getItem('player_id');
+  const request_config = {
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  };
+
   const [rooms, setRooms] = useState([]);
   const [roomsLoaded, setRoomsLoaded] = useState(false);
   const [roomTitle, setRoomTitle] = useState('');
@@ -18,7 +26,7 @@ const RoomModal = ({ isOpen, closeModal }) => {
       axios.post(`${import.meta.env.VITE_BACKEND_URL}/rooms`, {
           'title': roomTitle !== '' ? roomTitle : undefined,
           'player1_id': 1 
-        })
+        }, request_config)
         .then( response => {
           console.log(response.data);
           console.log(response.status);
@@ -35,7 +43,7 @@ const RoomModal = ({ isOpen, closeModal }) => {
   useEffect(() => {
     if ( !roomsLoaded ) {
       try {
-        axios.get(`${import.meta.env.VITE_BACKEND_URL}/rooms`)
+        axios.get(`${import.meta.env.VITE_BACKEND_URL}/rooms`, request_config)
           .then( response => {
             if (response.status === 200) {
               console.log(response.data);

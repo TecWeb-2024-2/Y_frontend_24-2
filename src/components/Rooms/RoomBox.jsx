@@ -11,6 +11,14 @@ const RoomBox = ({ room_data }) => {
 
   const navigate = useNavigate();
 
+  const token = localStorage.getItem('token');
+  const current_player_id = localStorage.getItem('player_id');
+  const request_config = {
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  };
+
   async function joinRoom() {
     try {
       setButtonDisabled(true);
@@ -36,7 +44,7 @@ const RoomBox = ({ room_data }) => {
       console.log("Setting rooms players");
       try {
         room_data.player1_id ? 
-          axios.get(`${import.meta.env.VITE_BACKEND_URL}/players/${room_data.player1_id}`)
+          axios.get(`${import.meta.env.VITE_BACKEND_URL}/players/${room_data.player1_id}`, request_config)
             .then( response => {
               if (response.status === 200) {
                 setPlayer1(response.data);
@@ -44,7 +52,7 @@ const RoomBox = ({ room_data }) => {
             })
           : setPlayer1(null);
         room_data.player2_id ?
-          axios.get(`${import.meta.env.VITE_BACKEND_URL}/players/${room_data.player2_id}`)
+          axios.get(`${import.meta.env.VITE_BACKEND_URL}/players/${room_data.player2_id}`, request_config)
             .then( response => {
               if (response.status === 200) {
                 setPlayer2(response.data);
