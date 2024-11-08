@@ -6,7 +6,8 @@ import axios from "axios";
 const RoomBox = ({ room_data }) => {
   const [player1, setPlayer1] = useState(null);
   const [player2, setPlayer2] = useState(null);
-  const [playersLoaded, setPlayersLoaded] = useState(false);
+  const [player1Loaded, setPlayer1Loaded] = useState(false);
+  const [player2Loaded, setPlayer2Loaded] = useState(false);
   const [buttonDisabled, setButtonDisabled] = useState(false);
 
   const navigate = useNavigate();
@@ -40,25 +41,37 @@ const RoomBox = ({ room_data }) => {
   }
 
   useEffect(() => {
-    if ( !playersLoaded ) {
+    if ( !(player1Loaded && player2Loaded) ) {
       try {
-        room_data.player1_id ? 
+
+        if ( !room_data.player1_id ) {
+          setPlayer1(null);
+          setPlayer1Loaded(true);
+        }
+        else {
           axios.get(`${import.meta.env.VITE_BACKEND_URL}/players/${room_data.player1_id}`, request_config)
             .then( response => {
               if (response.status === 200) {
                 setPlayer1(response.data);
               }
+              setPlayer1Loaded(true);
             })
-          : setPlayer1(null);
-        room_data.player2_id ?
+        }
+
+        if ( !room_data.player2_id ) {
+          setPlayer2(null);
+          setPlayer2Loaded(true);
+        }
+        else {
           axios.get(`${import.meta.env.VITE_BACKEND_URL}/players/${room_data.player2_id}`, request_config)
             .then( response => {
               if (response.status === 200) {
                 setPlayer2(response.data);
               }
+              setPlayer2Loaded(true);
             })
-          : setPlayer2(null);
-        setPlayersLoaded(true);
+        }
+
       }
       catch(error) {
         console.log('Error al obtener room players:', error);
@@ -71,12 +84,12 @@ const RoomBox = ({ room_data }) => {
       <header className="room_info">
         <h3>{room_data.title}</h3>
         <p>
-          { !playersLoaded ? 'Cargando jugadores...' :
+          { !(player1Loaded && player2Loaded) ? 'Cargando jugadores...' :
             ['Jugadores:', <br/>, `${player1 ? player1.name : '-'} / ${player2 ? player2.name : '-'}`]
           }
         </p>
       </header>
-      <button className="join_button" onClick={joinRoom} disabled={buttonDisabled || (player1 && player2)}>Unirse</button>
+      <button className="join_button" onClick={joinRoom} disabled={buttonDisabled || (player1 && player2) || !(player1Loaded && player2Loaded)}>Unirse</button>
     </article>
   );
 }

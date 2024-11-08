@@ -11,7 +11,6 @@ const RoomPage = () => {
   const [roomLoaded, setRoomLoaded] = useState(false);
 
   const token = localStorage.getItem('token');
-  const current_player_id = localStorage.getItem('player_id');
   const request_config = {
     headers: {
       Authorization: `Bearer ${token}`
@@ -64,54 +63,60 @@ const RoomPage = () => {
   }, [])
   
   return (
-    <section className="room_div">
-      <h1>{roomTitle}</h1>
-      <table className="users_table">
-        <tr>
-          <th>Nivel</th>
-          <th>Jugador</th>
-          <th>Descripción de jugador</th>
-        </tr>
-        <tr>
-          { player1 ? (
-            <>
-              <td>{player1.level}</td>
-              <td>{player1.name}</td>
-              <td className='rooms_player_description'>{player1.description}</td>
-            </>
-          ) : (
-            <>
-              <td> - </td>
-              <td> - </td>
-              <td>Esperando jugador...</td>
-            </>
-          )}
-        </tr>
-        <tr>
-        { player2 ? (
-            <>
-              <td>{player2.level}</td>
-              <td>{player2.name}</td>
-              <td className='rooms_player_description'>{player2.description}</td>
-            </>
-          ) : (
-            <>
-              <td> - </td>
-              <td> - </td>
-              <td>Esperando jugador...</td>
-            </>
-          )}
-        </tr>
-      </table>
-      { (player1 && player2) ? (
-          <Link to='/game' className="startgame_button">
-            Iniciar partida
-          </Link>
-        ) : (
-          <button className='startgame_button' disabled={true}>Iniciar partida</button>
+    <>
+      { !roomLoaded ? ( <h1>Cargando sala...</h1> )
+        : (
+          <section className="room_div">
+            <h1>{roomTitle}</h1>
+            <table className="users_table">
+              <tr>
+                <th>Nivel</th>
+                <th>Jugador</th>
+                <th>Descripción de jugador</th>
+              </tr>
+              <tr>
+                { player1 ? (
+                  <>
+                    <td>{player1.level}</td>
+                    <td>{player1.name}</td>
+                    <td className='rooms_player_description'>{player1.description}</td>
+                  </>
+                ) : (
+                  <>
+                    <td> - </td>
+                    <td> - </td>
+                    <td>Esperando jugador...</td>
+                  </>
+                )}
+              </tr>
+              <tr>
+              { player2 ? (
+                  <>
+                    <td>{player2.level}</td>
+                    <td>{player2.name}</td>
+                    <td className='rooms_player_description'>{player2.description}</td>
+                  </>
+                ) : (
+                  <>
+                    <td> - </td>
+                    <td> - </td>
+                    <td>Esperando jugador...</td>
+                  </>
+                )}
+              </tr>
+            </table>
+            { (player1 && player2) ? (
+                <Link to='/game' className="startgame_button">
+                  Iniciar partida
+                </Link>
+              ) : (
+                <button className='startgame_button' disabled={true}>Iniciar partida</button>
+              )
+            }
+          </section>
         )
       }
-    </section>
+    </>
   );
 }
 
