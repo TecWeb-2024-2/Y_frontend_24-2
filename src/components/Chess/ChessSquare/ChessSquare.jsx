@@ -2,8 +2,8 @@ import './ChessSquare.css'
 
 const ChessSquare = ({row, col}) => {
     return (
-      <div className={`board_square col-${col} row-${row}`}>
-        {col}x{row}
+      <div className="square_container">
+        {/* {col}x{row} */}
       </div>
     );
 }
