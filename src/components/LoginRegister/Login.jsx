@@ -8,6 +8,7 @@ import { AuthContext } from '../../../auth/AuthContext';
 const LoginModal = ({ isOpen, closeModal, openRegisterModal }) => {
   const {
     mainPagePath,
+    backendURL
   } = useContext(PathsContext);
 
   const {token, setToken} = useContext(AuthContext);
@@ -26,7 +27,7 @@ const LoginModal = ({ isOpen, closeModal, openRegisterModal }) => {
     console.log("Apretaste el form");
 
     try {
-      const response = await axios.post(`${import.meta.env.VITE_BACKEND_URL}/login`, {
+      const response = await axios.post(`${backendURL}/login`, {
         email,
         password
       });

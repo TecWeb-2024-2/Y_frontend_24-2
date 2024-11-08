@@ -3,9 +3,14 @@ import RoomBox from './RoomBox';
 import './RoomModal.css'
 import { useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
+import { PathsContext } from '../../App';
 
 const RoomModal = ({ isOpen, closeModal }) => {
   if (!isOpen) return null;
+
+  const {
+    backendURL
+  } = useState(PathsContext);
 
   const navigate = useNavigate();
 
@@ -23,7 +28,7 @@ const RoomModal = ({ isOpen, closeModal }) => {
 
   async function create_room() {
     try {
-      axios.post(`${import.meta.env.VITE_BACKEND_URL}/rooms`, {
+      axios.post(`${backendURL}/rooms`, {
           'title': roomTitle !== '' ? roomTitle : undefined,
           'player1_id': current_player_id
         }, request_config)
@@ -41,7 +46,7 @@ const RoomModal = ({ isOpen, closeModal }) => {
   useEffect(() => {
     if ( !roomsLoaded ) {
       try {
-        axios.get(`${import.meta.env.VITE_BACKEND_URL}/rooms`, request_config)
+        axios.get(`${backendURL}/rooms`, request_config)
           .then( response => {
             if (response.status === 200) {
               setRooms(response.data)

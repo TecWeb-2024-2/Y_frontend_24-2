@@ -2,8 +2,13 @@ import { Link, useParams } from 'react-router-dom';
 import './RoomPage.css'
 import { useEffect, useState } from 'react';
 import axios from 'axios';
+import { PathsContext } from '../../App';
 
 const RoomPage = () => {
+  const {
+    backendURL
+  } = useState(PathsContext);
+
   const { id } = useParams();
   const [roomTitle, setRoomTitle] = useState('');
   const [player1, setPlayer1] = useState(null);
@@ -22,13 +27,13 @@ const RoomPage = () => {
 
     try {
       // Obtener info de la Room
-      axios.get(`${import.meta.env.VITE_BACKEND_URL}/rooms/${id}`, request_config)
+      axios.get(`${backendURL}/rooms/${id}`, request_config)
         .then( response => {
           if (response.status === 200) {
             setRoomTitle(response.data.title);
             // Obtener info del player1
             if (response.data.player1_id != null) {
-              axios.get(`${import.meta.env.VITE_BACKEND_URL}/players/${response.data.player1_id}`, request_config)
+              axios.get(`${backendURL}/players/${response.data.player1_id}`, request_config)
                 .then( player_response => {
                   if (player_response.status === 200) {
                     setPlayer1(player_response.data);
@@ -40,7 +45,7 @@ const RoomPage = () => {
             }
             // Obtener info del player2
             if (response.data.player2_id != null) {
-              axios.get(`${import.meta.env.VITE_BACKEND_URL}/players/${response.data.player2_id}`, request_config)
+              axios.get(`${backendURL}/players/${response.data.player2_id}`, request_config)
                 .then( player_response => {
                   if (player_response.status === 200) {
                     setPlayer2(player_response.data);

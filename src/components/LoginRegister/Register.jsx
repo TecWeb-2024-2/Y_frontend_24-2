@@ -8,6 +8,7 @@ import axios from 'axios';
 const RegisterModal = ({ isOpen, closeModal, openLoginModal }) => {
   const {
     mainPagePath,
+    backendURL
   } = useContext(PathsContext);
 
   const { setToken } = useContext(AuthContext);
@@ -27,7 +28,7 @@ const RegisterModal = ({ isOpen, closeModal, openLoginModal }) => {
 
     try {
       // Registro del nuevo usuario
-      const registerResponse = await axios.post(`${import.meta.env.VITE_BACKEND_URL}/signup`, {
+      const registerResponse = await axios.post(`${backendURL}/signup`, {
         username,
         description,
         email,
@@ -40,7 +41,7 @@ const RegisterModal = ({ isOpen, closeModal, openLoginModal }) => {
         setMSG("Cuenta creada exitosamente. Iniciando sesión...");
 
         // Iniciar sesión automáticamente
-        const loginResponse = await axios.post(`${import.meta.env.VITE_BACKEND_URL}/login`, {
+        const loginResponse = await axios.post(`${backendURL}/login`, {
           email,
           password
         });
