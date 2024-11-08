@@ -7,3 +7,21 @@
     background-size: 900% 900%;
     image-rendering: pixelated;
 }
+
+.pawn {
+    background-size: 1100% 870%;
+    width: 18vw;
+    height: 18vw;
+}
+
+.rook {
+    background-size: 1200% 760%;
+    width: 18vw;
+    height: 18vw;
+}
+
+.bishop {
+    background-size: 1100% 960%;
+    width: 18vw;
+    height: 18vw;
+}

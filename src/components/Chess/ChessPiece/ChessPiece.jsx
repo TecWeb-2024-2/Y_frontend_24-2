@@ -14,7 +14,7 @@ const Piece = ({ color, piece, spriteRow = 1, spriteCol = 1 }) => {
 
   return (
     <div
-      className="piece"
+      className={`piece ${piece}`}
       style={{
         backgroundImage: `url(${type_piece})`,
         backgroundPosition: `${backgroundPositionX}px ${backgroundPositionY}px`,
