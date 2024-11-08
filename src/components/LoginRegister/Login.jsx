@@ -43,6 +43,9 @@ const LoginModal = ({ isOpen, closeModal, openRegisterModal }) => {
 
         const access_token = response.data.access_token
         setToken(access_token);
+
+        const player_id = response.data.player_id; // Obtener el player_id de la respuesta
+        localStorage.setItem("player_id", player_id); // Guarda player_id en localStorage
       }
 
       console.log(response)
