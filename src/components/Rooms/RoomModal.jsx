@@ -9,6 +9,14 @@ const RoomModal = ({ isOpen, closeModal }) => {
 
   const navigate = useNavigate();
 
+  const token = localStorage.getItem('token');
+  const current_player_id = localStorage.getItem('player_id');
+  const request_config = {
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  };
+
   const [rooms, setRooms] = useState([]);
   const [roomsLoaded, setRoomsLoaded] = useState(false);
   const [roomTitle, setRoomTitle] = useState('');
@@ -17,29 +25,25 @@ const RoomModal = ({ isOpen, closeModal }) => {
     try {
       axios.post(`${import.meta.env.VITE_BACKEND_URL}/rooms`, {
           'title': roomTitle !== '' ? roomTitle : undefined,
-          'player1_id': 1 
-        })
+          'player1_id': current_player_id
+        }, request_config)
         .then( response => {
-          console.log(response.data);
-          console.log(response.status);
           if (response.status === 201) {
             navigate(`/rooms/${response.data.id}`);
           }
         });
     }
     catch (error) {
-      console.log('Error al crear Room:', error);
+      console.log('!!! Error al crear Room:', error);
     }
   }
 
   useEffect(() => {
     if ( !roomsLoaded ) {
       try {
-        axios.get(`${import.meta.env.VITE_BACKEND_URL}/rooms`)
+        axios.get(`${import.meta.env.VITE_BACKEND_URL}/rooms`, request_config)
           .then( response => {
             if (response.status === 200) {
-              console.log(response.data);
-              console.log(response.data[0].title);
               setRooms(response.data)
               setRoomsLoaded(true);
             }
