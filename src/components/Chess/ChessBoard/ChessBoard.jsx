@@ -45,6 +45,7 @@ const ChessBoard = () => {
 
   // Inicializar el tablero con algunas piezas al montar el componente
   useEffect((board) => {
+    // WHITE PIECES.
     addPiece("white", "knight", "b8");
     addPiece("white", "knight", "g8");
     addPiece("white", "rook", "a8");
@@ -52,6 +53,7 @@ const ChessBoard = () => {
     addPiece("white", "bishop", "c8");
     addPiece("white", "bishop", "f8");
     addPiece("white", "king", "e8");
+    addPiece("white", "queen", "d8");
     addPiece("white", "pawn", "a7");
     addPiece("white", "pawn", "b7");
     addPiece("white", "pawn", "c7");
@@ -60,6 +62,22 @@ const ChessBoard = () => {
     addPiece("white", "pawn", "f7");
     addPiece("white", "pawn", "g7");
     addPiece("white", "pawn", "h7");
+    // BLACK PIECES.
+    addPiece("black", "knight", "b1");
+    addPiece("black", "knight", "g1");
+    addPiece("black", "rook", "a1");
+    addPiece("black", "rook", "h1");
+    addPiece("black", "bishop", "c1");
+    addPiece("black", "bishop", "f1");
+    addPiece("black", "queen", "d1");
+    addPiece("black", "pawn", "a2");
+    addPiece("black", "pawn", "b2");
+    addPiece("black", "pawn", "c2");
+    addPiece("black", "pawn", "d2");
+    addPiece("black", "pawn", "e2");
+    addPiece("black", "pawn", "f2");
+    addPiece("black", "pawn", "g2");
+    addPiece("black", "pawn", "h2");
   }, []);
 
   return (
