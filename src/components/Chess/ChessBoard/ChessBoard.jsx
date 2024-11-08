@@ -5,6 +5,7 @@ import './ChessBoard.css'
 
 const ChessBoard = () => {
   const [pieces, setPieces] = useState({});
+  const [board, setBoard] = useState(true);
 
   const addPiece = (color, piece, position) => {
     setPieces(prevPieces => ({
@@ -40,8 +41,21 @@ const ChessBoard = () => {
   };
 
   // Inicializar el tablero con algunas piezas al montar el componente
-  useEffect(() => {
-    addPiece("white", "knight", "a8");
+  useEffect((board) => {
+    addPiece("white", "knight", "b8");
+    addPiece("white", "knight", "g8");
+    addPiece("white", "rook", "a8");
+    addPiece("white", "rook", "h8");
+    addPiece("white", "bishop", "c8");
+    addPiece("white", "bishop", "f8");
+    addPiece("white", "pawn", "a7");
+    addPiece("white", "pawn", "b7");
+    addPiece("white", "pawn", "c7");
+    addPiece("white", "pawn", "d7");
+    addPiece("white", "pawn", "e7");
+    addPiece("white", "pawn", "f7");
+    addPiece("white", "pawn", "g7");
+    addPiece("white", "pawn", "h7");
   }, []);
 
   return (
