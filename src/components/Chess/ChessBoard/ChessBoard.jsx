@@ -1,12 +1,23 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect, useRef} from 'react';
 import ChessSquare from '../ChessSquare/ChessSquare';
 import Piece from '../ChessPiece/ChessPiece';
 import initialLocations from '../../../data/initialLocations.json';
 import './ChessBoard.css'
+import { ImStarEmpty } from 'react-icons/im';
 
 const ChessBoard = () => {
   const [pieces, setPieces] = useState({});
   const [board, setBoard] = useState(true);
+  const squareRefs = useRef({});
+
+  const atSquare = (row, col) => {
+    const position = `${col}${row}`;
+    return squareRefs.current[position];
+  }
+
+  const ImStarEmpty = (position) => {
+    const square = atSquare(position);
+  }
 
   const addPiece = (color, piece, position) => {
     setPieces(prevPieces => ({
@@ -23,7 +34,10 @@ const ChessBoard = () => {
     invertArray.includes(col) ? rotationYDeg = 180 : rotationYDeg = 0;
 
     return (
-      <div key={position} className={`board_square col-${col} row-${row}`} style={{ transform: `rotateY(${rotationYDeg}deg)` }}>        
+      <div key={position} className={`board_square ${col}${row}`} style={{ transform: `rotateY(${rotationYDeg}deg)` }}
+           ref={(el) => (squareRefs.current[position] = el)}
+           data-row={row}
+           data-col={col}>        
       {/* <ChessSquare row={row} col={col} /> */}
         {piece && 
         <Piece 
@@ -47,7 +61,6 @@ const ChessBoard = () => {
   // Inicializar el tablero con piezas al montar el componente
   useEffect(() => {
     initialLocations.forEach(([color, piece, position]) => {
-      // Convierte el color a "white" o "black" según el valor en el JSON
       const fullColor = color === 'w' ? 'white' : 'black';
       addPiece(fullColor, piece, position);
     });
