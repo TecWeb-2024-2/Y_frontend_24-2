@@ -71,10 +71,10 @@
 }
 
 .queen_white {
-    background-size: 800% 1200%;
+    background-size: 800% 1230%;
     width: 7vw;
     height: 8vw;
-    transform: scale(1.2);
+    transform: scale(1.1);
     filter: drop-shadow(0.1vw 0.2vw 0 black) drop-shadow(-1px 0px 0 black);
 }
 
