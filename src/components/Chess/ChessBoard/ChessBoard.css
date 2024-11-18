@@ -1,12 +1,13 @@
 .chessboard {
   display: grid;
-  grid-template-columns: repeat(8, 1fr); /* 8 columnas uniformes */
-  grid-template-rows: repeat(8, 1fr); /* 8 filas uniformes */
-  max-width: 40vw;
-  max-height: 40vw;
-  aspect-ratio: 1 / 1; /* Garantiza que el tablero sea cuadrado */
-  border: 1px solid #000;
+  grid-template-columns: repeat(8, 1fr);          /* 8 columnas uniformes */
+  grid-template-rows: repeat(8, 1fr);             /* 8 filas uniformes */
+  gap: 0.5%;                                      /* Espaciado entre casillas */
+  max-width: 40vw;                                /* Tamaño máximo del tablero */
+  aspect-ratio: 1 / 1;                            /* Mantener la proporción cuadrada */
+  border: 1px solid #000;                       /* Bordes del tablero */
   background-size: calc(5vw * 2) calc(5vw * 2);
+  box-sizing: border-box;                         /* Incluye bordes en el cálculo del tamaño */
 }
 
 .frame {
@@ -34,7 +35,8 @@
 .end.bottom {
   grid-area: top;
   align-self: end;
-  letter-spacing: calc(5vw * 0.43);
+  letter-spacing: calc(5vw * 0.45);
+  padding-left: 2vw;
 }
 
 .end.left, 
@@ -42,8 +44,9 @@
   grid-area: left;
   writing-mode: vertical-lr;
   text-orientation: upright;
-  letter-spacing: calc(5vw * 0.25);
+  letter-spacing: calc(5vw * 0.3);
   padding: 0 1vw;
+  padding-top: 2vw;
   align-self: center;
 }
 
@@ -53,6 +56,10 @@
 
 .end.right {
   grid-area: right;
+}
+
+.end.bottom {
+  grid-area: center;
 }
 
 .chessboard {

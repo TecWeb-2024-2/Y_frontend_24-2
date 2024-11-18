@@ -14,13 +14,16 @@ const ChessBoard = () => {
     // Inicializar las piezas
     initialLocations.forEach(([color, piece, position]) => {
       const fullColor = color === 'w' ? 'white' : 'black';
-      const row = 8 - parseInt(position[1], 10);                  // Convertir fila al índice
-      const col = position[0].charCodeAt(0) - 'a'.charCodeAt(0);  // Convertir columna al índice
+      const row = 8 - parseInt(position[1], 10); // Convertir fila al índice
+      const col = position[0].charCodeAt(0) - 'a'.charCodeAt(0); // Convertir columna al índice
       initialBoard[row][col] = { color: fullColor, type: piece }; // Asignar pieza
     });
 
     return initialBoard;
   });
+
+  // Estado para manejar las casillas resaltadas
+  const [highlightedSquares, setHighlightedSquares] = useState([]);
 
   // Saber si una casilla está vacía
   const isEmpty = (row, col) => {
@@ -32,29 +35,38 @@ const ChessBoard = () => {
     return board[row][col];
   };
 
+  // Alternar el resaltado de una casilla
+  const toggleHighlight = (row, col) => {
+    const position = `${row}-${col}`;
+    setHighlightedSquares((prev) =>
+      prev.includes(position)
+        ? prev.filter((p) => p !== position) // Eliminar si ya está resaltada
+        : [...prev, position] // Agregar si no está resaltada
+    );
+  };
+
   // Mover una pieza en el tablero
   const movePiece = (fromRow, fromCol, toRow, toCol) => {
     setBoard((prevBoard) => {
-      const newBoard = prevBoard.map((row) => [...row]);   // Crear copia profunda del tablero
+      const newBoard = prevBoard.map((row) => [...row]); // Crear copia profunda del tablero
       newBoard[toRow][toCol] = newBoard[fromRow][fromCol]; // Mover la pieza
-      newBoard[fromRow][fromCol] = null;                   // Vaciar la casilla de origen
+      newBoard[fromRow][fromCol] = null; // Vaciar la casilla de origen
       return newBoard;
     });
   };
 
   // Renderizar una casilla
-const renderSquare = (row, col) => {
-  const piece = getPiece(row, col);
-  const isHighlighted = false; // Cambiar esto según la lógica del juego
+  const renderSquare = (row, col) => {
+    const piece = getPiece(row, col);
+    const isHighlighted = highlightedSquares.includes(`${row}-${col}`); // Verificar si está resaltada
 
-  return (
-    // <div className='board_square'>
+    return (
       <ChessSquare
         key={`${row}-${col}`}
         row={row}
         col={col}
         isHighlighted={isHighlighted}
-        onClick={(row, col) => console.log(`Casilla clickeada: ${row}, ${col}`)}
+        onClick={() => toggleHighlight(row, col)} // Alternar resaltado al hacer clic
       >
         {piece && (
           <Piece
@@ -65,10 +77,8 @@ const renderSquare = (row, col) => {
           />
         )}
       </ChessSquare>
-    // </div>
-  );
-};
-
+    );
+  };
 
   // Renderizar el tablero completo
   const renderBoard = () => {

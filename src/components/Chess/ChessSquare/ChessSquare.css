@@ -1,6 +1,4 @@
 .chess-square {
-  width: 5vw;
-  height: 5vw;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -16,5 +14,11 @@
 }
 
 .chess-square.highlighted {
-  outline: 3px solid red;
+  outline: 1px solid red; /* Resaltado */
+  background-color: rgba(255, 0, 0, 0.3); /* Color de fondo */
+  z-index: 1;
+}
+
+.chess-square:hover {
+  outline: 1px solid #ff0; /* Efecto hover */
 }
