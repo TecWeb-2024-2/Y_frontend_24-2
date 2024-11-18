@@ -1,83 +1,87 @@
-import React, {useState, useEffect, useRef} from 'react';
+import React, { useState, useEffect } from 'react';
 import ChessSquare from '../ChessSquare/ChessSquare';
 import Piece from '../ChessPiece/ChessPiece';
 import initialLocations from '../../../data/initialLocations.json';
-import './ChessBoard.css'
-import { ImStarEmpty } from 'react-icons/im';
+import './ChessBoard.css';
 
 const ChessBoard = () => {
-  const [pieces, setPieces] = useState({});
-  const [board, setBoard] = useState(true);
-  const squareRefs = useRef({});
+  // Estado para manejar las piezas en el tablero
+  const [board, setBoard] = useState(() => {
+    const initialBoard = Array(8)
+      .fill(null)
+      .map(() => Array(8).fill(null)); // Tablero vacío
 
-  const atSquare = (row, col) => {
-    const position = `${col}${row}`;
-    return squareRefs.current[position];
-  }
+    // Inicializar las piezas
+    initialLocations.forEach(([color, piece, position]) => {
+      const fullColor = color === 'w' ? 'white' : 'black';
+      const row = 8 - parseInt(position[1], 10);                  // Convertir fila al índice
+      const col = position[0].charCodeAt(0) - 'a'.charCodeAt(0);  // Convertir columna al índice
+      initialBoard[row][col] = { color: fullColor, type: piece }; // Asignar pieza
+    });
 
-  const ImStarEmpty = (position) => {
-    const square = atSquare(position);
-  }
+    return initialBoard;
+  });
 
-  const addPiece = (color, piece, position) => {
-    setPieces(prevPieces => ({
-      ...prevPieces,
-      [position]: { color, piece }
-    }));
+  // Saber si una casilla está vacía
+  const isEmpty = (row, col) => {
+    return !board[row][col];
   };
 
+  // Obtener una pieza de una casilla
+  const getPiece = (row, col) => {
+    return board[row][col];
+  };
+
+  // Mover una pieza en el tablero
+  const movePiece = (fromRow, fromCol, toRow, toCol) => {
+    setBoard((prevBoard) => {
+      const newBoard = prevBoard.map((row) => [...row]);   // Crear copia profunda del tablero
+      newBoard[toRow][toCol] = newBoard[fromRow][fromCol]; // Mover la pieza
+      newBoard[fromRow][fromCol] = null;                   // Vaciar la casilla de origen
+      return newBoard;
+    });
+  };
+
+  // Renderizar una casilla
   const renderSquare = (row, col) => {
-    const position = `${col}${row}`;
-    const piece = pieces[position];
+    const piece = getPiece(row, col);
     const invertArray = ['e', 'f', 'g', 'h'];
-    let rotationYDeg = 0;
-    invertArray.includes(col) ? rotationYDeg = 180 : rotationYDeg = 0;
+    const rotationYDeg = invertArray.includes(String.fromCharCode('a'.charCodeAt(0) + col)) ? 180 : 0;
 
     return (
-      <div key={position} className={`board_square ${col}${row}`} style={{ transform: `rotateY(${rotationYDeg}deg)` }}
-           ref={(el) => (squareRefs.current[position] = el)}
-           data-row={row}
-           data-col={col}>        
-      {/* <ChessSquare row={row} col={col} /> */}
-        {piece && 
-        <Piece 
-          color={piece.color} 
-          piece={piece.piece} 
-          spriteRow={1}
-          spriteCol={1}
-        />}
+      <div
+        key={`${row}-${col}`}
+        className={`board_square`}
+        style={{ transform: `rotateY(${rotationYDeg}deg)` }}
+      >
+        {piece && (
+          <Piece
+            color={piece.color}
+            piece={piece.type}
+            spriteRow={1}
+            spriteCol={1}
+          />
+        )}
       </div>
     );
   };
 
+  // Renderizar el tablero completo
   const renderBoard = () => {
-    const rows = [8, 7, 6, 5, 4, 3, 2, 1];
-    const columns = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
-    return rows.flatMap(row =>
-      columns.map(col => renderSquare(row, col))
+    return board.map((row, rowIndex) =>
+      row.map((_, colIndex) => renderSquare(rowIndex, colIndex))
     );
   };
-
-  // Inicializar el tablero con piezas al montar el componente
-  useEffect(() => {
-    initialLocations.forEach(([color, piece, position]) => {
-      const fullColor = color === 'w' ? 'white' : 'black';
-      addPiece(fullColor, piece, position);
-    });
-  }, []);
-
 
   return (
     <div className="frame">
       <div className="end top">a b c d e f g h</div>
       <div className="end left">8 7 6 5 4 3 2 1</div>
-      <section className='chessboard'>
-        {renderBoard()}
-      </section>
+      <section className="chessboard">{renderBoard()}</section>
       <div className="end right">8 7 6 5 4 3 2 1</div>
       <div className="end bottom">a b c d e f g h</div>
     </div>
-  ); 
-}
+  );
+};
 
 export default ChessBoard;
