@@ -1,10 +1,20 @@
-.board_square {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border: 1px solid #000;
+.chess-square {
   width: 5vw;
   height: 5vw;
-  box-sizing: border-box;
-  font-size: 1vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #000;
+}
+
+.chess-square.light {
+  background-color: #f0d9b5;
+}
+
+.chess-square.dark {
+  background-color: #b58863;
+}
+
+.chess-square.highlighted {
+  outline: 3px solid red;
 }

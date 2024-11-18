@@ -43,16 +43,18 @@ const ChessBoard = () => {
   };
 
   // Renderizar una casilla
-  const renderSquare = (row, col) => {
-    const piece = getPiece(row, col);
-    const invertArray = ['e', 'f', 'g', 'h'];
-    const rotationYDeg = invertArray.includes(String.fromCharCode('a'.charCodeAt(0) + col)) ? 180 : 0;
+const renderSquare = (row, col) => {
+  const piece = getPiece(row, col);
+  const isHighlighted = false; // Cambiar esto según la lógica del juego
 
-    return (
-      <div
+  return (
+    // <div className='board_square'>
+      <ChessSquare
         key={`${row}-${col}`}
-        className={`board_square`}
-        style={{ transform: `rotateY(${rotationYDeg}deg)` }}
+        row={row}
+        col={col}
+        isHighlighted={isHighlighted}
+        onClick={(row, col) => console.log(`Casilla clickeada: ${row}, ${col}`)}
       >
         {piece && (
           <Piece
@@ -62,9 +64,11 @@ const ChessBoard = () => {
             spriteCol={1}
           />
         )}
-      </div>
-    );
-  };
+      </ChessSquare>
+    // </div>
+  );
+};
+
 
   // Renderizar el tablero completo
   const renderBoard = () => {
