@@ -148,7 +148,7 @@ const ChessBoard = () => {
         if (isWithinBoard(captureRow, captureCol)) {
           const targetPiece = getPiece(captureRow, captureCol);
           if (targetPiece && targetPiece.color !== pieceColor) {
-            moves.push({ row: captureRow, col: captureCol });
+            moves.push({ row: captureRow, col: captureCol, isCapture: true }); // Agregar isCapture
           }
         }
       }
@@ -187,7 +187,7 @@ const ChessBoard = () => {
           // Si hay una pieza, solo puede capturar si es enemiga
           const targetPiece = getPiece(newRow, newCol);
           if (targetPiece && targetPiece.color !== pieceColor) {
-            moves.push({ row: newRow, col: newCol });
+            moves.push({ row: newRow, col: newCol, isCapture: true });
           }
           break; // Terminar en caso de bloqueo
         }
@@ -278,20 +278,28 @@ const ChessBoard = () => {
 
   // Renderizar una casilla
   const renderSquare = (row, col) => {
-    const piece = getPiece(row, col);
-    const isHighlighted = validMoves.some(move => move.row === row && move.col === col);
+    const piece = getPiece(row, col); // Obtener la pieza en la casilla actual
     const isSelected = selectedSquare && selectedSquare.row === row && selectedSquare.col === col;
-
+    const validMove = validMoves.find(move => move.row === row && move.col === col);
+  
+    // Determinar clases según el tipo de movimiento y casilla
     const squareClass = (row + col) % 2 === 0 ? 'light' : 'dark';
-    const selectedClass = isSelected ? 'selected' : '';
+    const additionalClass = validMove
+      ? validMove.isCapture
+        ? 'capture-highlighted' // Resaltar en rojo para capturas
+        : 'highlighted' // Resaltar en verde para movimientos válidos
+      : isSelected
+      ? 'selected' // Resaltar en azul si está seleccionada
+      : '';
+  
     return (
       <ChessSquare
         key={`${row}-${col}`}
         row={row}
         col={col}
-        isHighlighted={isHighlighted}
-        onClick={() => handleSquareClick(row, col)}   // Pasar el manejador
-        className={`${squareClass} ${isHighlighted ? 'highlighted' : ''} ${isSelected ? 'selected' : ''}`}
+        isHighlighted={!!validMove}
+        onClick={() => handleSquareClick(row, col)}     // Pasar el manejador
+        className={`${squareClass} ${additionalClass}`} // Agregar las clases dinámicamente
       >
         {piece && (
           <Piece
@@ -306,6 +314,7 @@ const ChessBoard = () => {
       </ChessSquare>
     );
   };
+  
 
   // Renderizar el tablero completo
   const renderBoard = () => {

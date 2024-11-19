@@ -15,8 +15,12 @@
 
 .chess-square.highlighted {
   outline: 1px solid green;                 /* Resaltado */
-  background-color: rgba(24, 152, 13, 0.722); /* Color de fondo */
+  background-color: rgba(0, 255, 0, 0.5); /* Color de fondo */
   z-index: 1;
+}
+
+.chess-square.capture-highlighted {
+  background-color: rgba(255, 0, 0, 0.5); /* Rojo para capturas */
 }
 
 .chess-square:hover {
