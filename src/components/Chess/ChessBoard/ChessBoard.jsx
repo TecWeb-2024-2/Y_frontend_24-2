@@ -101,25 +101,36 @@ const ChessBoard = () => {
         return;
       }
   
-      // Si la casilla destino está vacía, mover la pieza
-      if (!piece) {
-        console.log(`Movimiento válido: (${columns[selectedCol]}, ${Math.abs(8 - selectedRow)}) -> (${columns[col]}, ${Math.abs(8 - row)})`);
-        movePiece(selectedRow, selectedCol, row, col); // Mover pieza
-        setSelectedSquare(null); // Deseleccionar después de mover
-        return;
+      // Si la casilla destino tiene una pieza enemiga, capturarla
+      if (piece) {
+        const isEnemyPiece = (isWhiteTurn() && !piece.isWhite()) || (isBlackTurn() && piece.isWhite());
+        if (isEnemyPiece) {
+          console.log(`Captura válida: (${columns[selectedCol]}, ${Math.abs(8 - selectedRow)}) -> (${columns[col]}, ${Math.abs(8 - row)})`);
+          movePiece(selectedRow, selectedCol, row, col); // Reemplazar la pieza enemiga
+          setSelectedSquare(null);                       // Deseleccionar después de capturar
+          return;
+        } else {
+          console.log(`Nueva pieza seleccionada (${columns[col]}, ${Math.abs(8 - row)}): ${piece.type} (${piece.color})`);
+          setSelectedSquare({ row, col }); // Cambiar la selección a la nueva pieza
+          return;
+        }
       }
   
-      // Si la casilla destino tiene una pieza, no hacemos nada (puedes agregar lógica más adelante)
-      console.log(`Movimiento inválido: Casilla destino (${columns[col]}, ${Math.abs(8 - row)}) ocupada por ${piece.type} (${piece.color})`);
-      return;
+      // Si la casilla destino está vacía, mover la pieza seleccionada
+      if (!piece) {
+        console.log(`Movimiento válido: (${columns[selectedCol]}, ${Math.abs(8 - selectedRow)}) -> (${columns[col]}, ${Math.abs(8 - row)})`);
+        movePiece(selectedRow, selectedCol, row, col); // Mover la pieza
+        setSelectedSquare(null);                       // Deseleccionar después de mover
+        return;
+      }
     }
   
-    // Si no hay una casilla seleccionada, seleccionar la actual si contiene una pieza
+    // Si no hay una casilla seleccionada, seleccionar la actual si contiene una pieza válida
     if (piece) {
       const isCorrectWhitePiece = isWhiteTurn() && piece.isWhite();
       const isCorrectBlackPiece = isBlackTurn() && !piece.isWhite();
       const isValidPiece = isCorrectWhitePiece || isCorrectBlackPiece;
-
+  
       if (isValidPiece) {
         console.log(`Casilla seleccionada (${columns[col]}, ${Math.abs(8 - row)}): ${piece.type} (${piece.color})`);
         setSelectedSquare({ row, col });
@@ -132,6 +143,7 @@ const ChessBoard = () => {
       console.log(`Casilla seleccionada (${columns[col]}, ${Math.abs(8 - row)}): Vacía`);
     }
   };
+  
   
 
   // Renderizar una casilla
