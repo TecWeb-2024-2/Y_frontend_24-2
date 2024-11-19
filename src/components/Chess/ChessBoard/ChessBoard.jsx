@@ -35,6 +35,7 @@ const ChessBoard = () => {
   const [movements, setMovements] = useState(0);                    // Conteo de movimientos
   const [stageTurn, setStageTurn] = useState(0);                    // Etapa del turno
   const [validMoves, setValidMoves] = useState([]);                 // Casillas válidas para el movimiento
+  const [message, setMessage] = useState(null);                     // Estado para el mensaje de alerta
 
   /*
   * VARIABLES
@@ -45,6 +46,11 @@ const ChessBoard = () => {
   /*
   * FUNCIONES
   */
+
+  const showMessage = (text) => {
+    setMessage(text);
+    setTimeout(() => setMessage(null), 2000); // Borrar mensaje después de 2 segundos
+  };
 
   // Si es turno de las blancas
   const isWhiteTurn= () => {
@@ -268,6 +274,7 @@ const ChessBoard = () => {
         console.log(
           `Casilla seleccionada (${columns[col]}, ${Math.abs(8 - row)}): Pieza inválida para el turno actual (${piece.color})`
         );
+        showMessage("No puedes seleccionar la pieza del otro jugador");
       }
     } else {
       console.log(`Casilla seleccionada (${columns[col]}, ${Math.abs(8 - row)}): Vacía`);
@@ -327,7 +334,10 @@ const ChessBoard = () => {
     <div className="frame">
       <div className="end top">a b c d e f g h</div>
       <div className="end left">8 7 6 5 4 3 2 1</div>
-      <section className="chessboard">{renderBoard()}</section>
+      <section className="chessboard">
+        {renderBoard()}
+        {message && <div className="popup-message">{message}</div>} {/* Mover aquí */}
+      </section>
       <div className="end right">8 7 6 5 4 3 2 1</div>
       <div className="end bottom">a b c d e f g h</div>
     </div>

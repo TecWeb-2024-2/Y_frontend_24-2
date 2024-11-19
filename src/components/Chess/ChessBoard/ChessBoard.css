@@ -1,13 +1,43 @@
 .chessboard {
+  position: relative; /* Asegúrate de que sea relativo */
   display: grid;
   grid-template-columns: repeat(8, 1fr);          /* 8 columnas uniformes */
-  grid-template-rows: repeat(8, 1fr);             /* 8 filas uniformes */
-  gap: 0.5%;                                      /* Espaciado entre casillas */
-  max-width: 40vw;                                /* Tamaño máximo del tablero */
-  aspect-ratio: 1 / 1;                            /* Mantener la proporción cuadrada */
-  border: 1px solid #000;                       /* Bordes del tablero */
+  grid-template-rows: repeat(8, 1fr);            /* 8 filas uniformes */
+  gap: 0.5%;                                     /* Espaciado entre casillas */
+  max-width: 40vw;                               /* Tamaño máximo del tablero */
+  aspect-ratio: 1 / 1;                           /* Mantener la proporción cuadrada */
+  border: 1px solid #000;                        /* Bordes del tablero */
   background-size: calc(5vw * 2) calc(5vw * 2);
-  box-sizing: border-box;                         /* Incluye bordes en el cálculo del tamaño */
+  box-sizing: border-box;                        /* Incluye bordes en el cálculo del tamaño */
+}
+
+.popup-message {
+  min-width: 100%;
+  max-height: 100%;
+  position: absolute; /* Centrado relativo al tablero */
+  top: 50%;           /* Centrado vertical */
+  left: 50%;          /* Centrado horizontal */
+  transform: translate(-50%, -50%); /* Ajustar el centrado */
+  background-color: rgba(0, 0, 0, 0.8); /* Fondo semitransparente */
+  color: white;
+  border-radius: 5px;
+  font-size: 2vw;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Sombra */
+  z-index: 100; /* Asegurarse de estar por encima del tablero */
+  opacity: 1;
+  animation: fadeOut 3s forwards; /* Animación para desvanecerse */
+}
+
+
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
 }
 
 .frame {
