@@ -117,6 +117,45 @@ const ChessBoard = () => {
     // Función auxiliar para validar límites del tablero
     const isWithinBoard = (r, c) => r >= 0 && r < 8 && c >= 0 && c < 8;
   
+    // Movimientos especiales para peones
+    if (pieceType === 'pawn') {
+      const isFirstMove =
+        (pieceColor === 'white' && row === 1) || (pieceColor === 'black' && row === 6);
+      const forwardDirection = pieceDirections[0]; // Dirección hacia adelante
+      const captureDirections = pieceColor === 'white' ? [[1, -1], [1, 1]] : [[-1, -1], [-1, 1]];
+
+      // Movimiento hacia adelante (1 casilla)
+      const [dRow, dCol] = forwardDirection;
+      const forwardRow = row + dRow;
+      const forwardCol = col + dCol;
+
+      if (isWithinBoard(forwardRow, forwardCol) && isEmpty(forwardRow, forwardCol)) {
+        moves.push({ row: forwardRow, col: forwardCol });
+
+        // Movimiento inicial de 2 casillas
+        if (isFirstMove) {
+          const twoStepRow = forwardRow + dRow;
+          if (isEmpty(twoStepRow, forwardCol)) {
+            moves.push({ row: twoStepRow, col: forwardCol });
+          }
+        }
+      }
+
+      // Capturas en diagonal
+      for (const [cRow, cCol] of captureDirections) {
+        const captureRow = row + cRow;
+        const captureCol = col + cCol;
+        if (isWithinBoard(captureRow, captureCol)) {
+          const targetPiece = getPiece(captureRow, captureCol);
+          if (targetPiece && targetPiece.color !== pieceColor) {
+            moves.push({ row: captureRow, col: captureCol });
+          }
+        }
+      }
+
+      return moves;
+    }
+
     // Recorrer todas las direcciones posibles de la pieza
     for (const [dRow, dCol] of pieceDirections) {
       let newRow = row + dRow;
