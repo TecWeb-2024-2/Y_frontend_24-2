@@ -30,17 +30,16 @@ const ChessBoard = () => {
 
     return initialBoard;
   });
-  // Estado para manejar las casillas resaltadas
-  const [highlightedSquares, setHighlightedSquares] = useState([]);
-  // Estado para la casilla seleccionada
-  const [selectedSquare, setSelectedSquare] = useState(null);
+  const [highlightedSquares, setHighlightedSquares] = useState([]); // Estado para manejar las casillas resaltadas
+  const [selectedSquare, setSelectedSquare] = useState(null);       // Estado para la casilla seleccionada
+  const [movements, setMovements] = useState(0);                    // Conteo de movimientos
+  const [stageTurn, setStageTurn] = useState(0);                    // Etapa del turno
 
   /*
   * VARIABLES
   */
 
-  let stageTurn = 0;  // 0: select, 1: move, 2: convert-piece
-  let movements = 0;
+  // ...
 
   /*
   * FUNCIONES
@@ -87,6 +86,7 @@ const ChessBoard = () => {
   };
 
   const handleSquareClick = (row, col) => {
+    // ESTADO?
     const piece = getPiece(row, col); // Obtener la pieza en la casilla actual
     const columns = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
   
@@ -107,6 +107,7 @@ const ChessBoard = () => {
         if (isEnemyPiece) {
           console.log(`Captura válida: (${columns[selectedCol]}, ${Math.abs(8 - selectedRow)}) -> (${columns[col]}, ${Math.abs(8 - row)})`);
           movePiece(selectedRow, selectedCol, row, col); // Reemplazar la pieza enemiga
+          setMovements(movements + 1);                   // Incrementar después de mover
           setSelectedSquare(null);                       // Deseleccionar después de capturar
           return;
         } else {
@@ -120,6 +121,7 @@ const ChessBoard = () => {
       if (!piece) {
         console.log(`Movimiento válido: (${columns[selectedCol]}, ${Math.abs(8 - selectedRow)}) -> (${columns[col]}, ${Math.abs(8 - row)})`);
         movePiece(selectedRow, selectedCol, row, col); // Mover la pieza
+        setMovements(movements + 1);                   // Incrementar después de mover
         setSelectedSquare(null);                       // Deseleccionar después de mover
         return;
       }
