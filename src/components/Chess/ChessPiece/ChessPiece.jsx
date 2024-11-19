@@ -2,7 +2,7 @@ import React from 'react';
 import './ChessPiece.css'
 
 
-const Piece = ({ color, piece, spriteRow = 1, spriteCol = 1 }) => {
+const Piece = ({ color, piece, row, col, spriteRow = 1, spriteCol = 1 }) => {
   
   /*
   * VARIABLES

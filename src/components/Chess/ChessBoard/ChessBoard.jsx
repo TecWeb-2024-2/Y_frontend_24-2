@@ -14,7 +14,7 @@ const ChessBoard = () => {
   const [board, setBoard] = useState(() => {
     const initialBoard = Array(8)
       .fill(null)
-      .map(() => Array(8).fill(null)); // Tablero vacío
+      .map(() => Array(8).fill(null));
 
     // Inicializar las piezas
     initialLocations.forEach(([color, piece, position]) => {
@@ -39,7 +39,7 @@ const ChessBoard = () => {
   * VARIABLES
   */
 
-  let stageTurn = 0;     // 0: select, 1: move, 2: convert-piece
+  let stageTurn = 0;  // 0: select, 1: move, 2: convert-piece
   let movements = 0;
 
   /*
@@ -69,9 +69,9 @@ const ChessBoard = () => {
   // Mover una pieza en el tablero
   const movePiece = (fromRow, fromCol, toRow, toCol) => {
     setBoard((prevBoard) => {
-      const newBoard = prevBoard.map((row) => [...row]); // Crear copia profunda del tablero
+      const newBoard = prevBoard.map((row) => [...row]);   // Crear copia profunda del tablero
       newBoard[toRow][toCol] = newBoard[fromRow][fromCol]; // Mover la pieza
-      newBoard[fromRow][fromCol] = null; // Vaciar la casilla de origen
+      newBoard[fromRow][fromCol] = null;                   // Vaciar la casilla de origen
       return newBoard;
     });
   };
@@ -82,32 +82,47 @@ const ChessBoard = () => {
     setHighlightedSquares((prev) =>
       prev.includes(position)
         ? prev.filter((p) => p !== position) // Eliminar si ya está resaltada
-        : [...prev, position] // Agregar si no está resaltada
+        : [...prev, position]                // Agregar si no está resaltada
     );
   };
 
-  // Manejador al hacer clic en una casilla
   const handleSquareClick = (row, col) => {
-    const piece = getPiece(row, col);
+    const piece = getPiece(row, col); // Obtener la pieza en la casilla actual
     const columns = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
-
-    // Si la casilla ya está seleccionada, deseleccionarla
-    if (selectedSquare && selectedSquare.row === row && selectedSquare.col === col) {
-      console.log(`Casilla deseleccionada (${columns[col]}, ${Math.abs(8 - row)})`);
-      setSelectedSquare(null); // Deseleccionar
-      return; // Terminar aquí para evitar nueva selección
+  
+    // Si ya hay una casilla seleccionada
+    if (selectedSquare) {
+      const { row: selectedRow, col: selectedCol } = selectedSquare;
+  
+      // Si se selecciona la misma casilla, deseleccionarla
+      if (selectedRow === row && selectedCol === col) {
+        console.log(`Casilla deseleccionada (${columns[col]}, ${Math.abs(8 - row)})`);
+        setSelectedSquare(null);
+        return;
+      }
+  
+      // Si la casilla destino está vacía, mover la pieza
+      if (!piece) {
+        console.log(`Movimiento válido: (${columns[selectedCol]}, ${Math.abs(8 - selectedRow)}) -> (${columns[col]}, ${Math.abs(8 - row)})`);
+        movePiece(selectedRow, selectedCol, row, col); // Mover pieza
+        setSelectedSquare(null); // Deseleccionar después de mover
+        return;
+      }
+  
+      // Si la casilla destino tiene una pieza, no hacemos nada (puedes agregar lógica más adelante)
+      console.log(`Movimiento inválido: Casilla destino (${columns[col]}, ${Math.abs(8 - row)}) ocupada por ${piece.type} (${piece.color})`);
+      return;
     }
-
-    // Nueva selección
+  
+    // Si no hay una casilla seleccionada, seleccionar la actual si contiene una pieza
     if (piece) {
       const isCorrectWhitePiece = isWhiteTurn() && piece.isWhite();
       const isCorrectBlackPiece = isBlackTurn() && !piece.isWhite();
       const isValidPiece = isCorrectWhitePiece || isCorrectBlackPiece;
 
       if (isValidPiece) {
-        console.log(
-          `Casilla seleccionada (${columns[col]}, ${Math.abs(8 - row)}): ${piece.type} (${piece.color})`
-        );
+        console.log(`Casilla seleccionada (${columns[col]}, ${Math.abs(8 - row)}): ${piece.type} (${piece.color})`);
+        setSelectedSquare({ row, col });
       } else {
         console.log(
           `Casilla seleccionada (${columns[col]}, ${Math.abs(8 - row)}): Pieza inválida para el turno actual (${piece.color})`
@@ -116,10 +131,8 @@ const ChessBoard = () => {
     } else {
       console.log(`Casilla seleccionada (${columns[col]}, ${Math.abs(8 - row)}): Vacía`);
     }
-
-    // Seleccionar nueva casilla
-    setSelectedSquare({ row, col });
   };
+  
 
   // Renderizar una casilla
   const renderSquare = (row, col) => {
@@ -142,6 +155,8 @@ const ChessBoard = () => {
           <Piece
             color={piece.color}
             piece={piece.type}
+            row={row}
+            col={col}
             spriteRow={1}
             spriteCol={1}
           />
