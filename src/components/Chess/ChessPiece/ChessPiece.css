@@ -4,6 +4,7 @@
     pointer-events: none; /* Evita interferir con el clic en la casilla */
     transform: scale(1.05);
     image-rendering: pixelated;
+    transform: scale(1.1);
 }
 
 .knight_white {
@@ -19,6 +20,7 @@
 }
 
 .pawn_white {
+    margin-bottom: 0.9vw;
     background-size: 1100% 870%;
     width: 18vw;
     height: 18vw;

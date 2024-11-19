@@ -27,7 +27,7 @@
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Sombra */
   z-index: 100; /* Asegurarse de estar por encima del tablero */
   opacity: 1;
-  animation: fadeOut 3s forwards; /* Animación para desvanecerse */
+  animation: fadeOut 2.5s forwards; /* Animación para desvanecerse */
 }
 
 
