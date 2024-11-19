@@ -106,3 +106,9 @@
   border: 1px solid #df881b;
   transform: scale(.95);
 }
+.room_exit_button:disabled {
+  background-color: #c2cbd0;
+  border: none;
+  color: #d9d9d9;
+  cursor: default;
+}
