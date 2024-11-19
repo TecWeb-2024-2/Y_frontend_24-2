@@ -1,10 +1,10 @@
 import React from 'react';
 import './ChessSquare.css';
 
-const ChessSquare = ({ row, col, isHighlighted, onClick, className, children }) => {
+const ChessSquare = ({ row, col, isHighlighted, isSelected, onClick, className, children }) => {
   return (
     <div
-      className={`chess-square ${className} ${isHighlighted ? 'highlighted' : ''}`}
+      className={`chess-square ${className} ${isHighlighted} ${isSelected}`}
       onClick={onClick}
     >
       {children}

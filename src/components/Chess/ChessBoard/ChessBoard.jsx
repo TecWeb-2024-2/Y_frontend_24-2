@@ -34,6 +34,7 @@ const ChessBoard = () => {
   const [selectedSquare, setSelectedSquare] = useState(null);       // Estado para la casilla seleccionada
   const [movements, setMovements] = useState(0);                    // Conteo de movimientos
   const [stageTurn, setStageTurn] = useState(0);                    // Etapa del turno
+  const [validMoves, setValidMoves] = useState([]);                 // Casillas válidas para el movimiento
 
   /*
   * VARIABLES
@@ -75,6 +76,98 @@ const ChessBoard = () => {
     });
   };
 
+  const getValidMoves = (piece, row, col) => {
+    if (!piece) return [];
+  
+    const moves = [];
+    const directions = {
+      pawn: {
+        white: [[1, 0]], // Movimiento hacia adelante para peones blancos
+        black: [[-1, 0]],  // Movimiento hacia adelante para peones negros
+      },
+      rook: [
+        [1, 0], [-1, 0], [0, 1], [0, -1] // Vertical y horizontal
+      ],
+      bishop: [
+        [1, 1], [-1, -1], [1, -1], [-1, 1] // Diagonales
+      ],
+      knight: [
+        [2, 1], [2, -1], [-2, 1], [-2, -1],
+        [1, 2], [1, -2], [-1, 2], [-1, -2]
+      ],
+      queen: [
+        [1, 0], [-1, 0], [0, 1], [0, -1],  // Rook moves
+        [1, 1], [-1, -1], [1, -1], [-1, 1] // Bishop moves
+      ],
+      king: [
+        [1, 0], [-1, 0], [0, 1], [0, -1],
+        [1, 1], [-1, -1], [1, -1], [-1, 1]
+      ],
+    };
+  
+    const pieceType = piece.type;
+    const pieceColor = piece.color;
+  
+    // Obtener las direcciones específicas para peones (según el color)
+    const pieceDirections =
+      pieceType === 'pawn'
+        ? directions.pawn[pieceColor]
+        : directions[pieceType] || [];
+  
+    // Función auxiliar para validar límites del tablero
+    const isWithinBoard = (r, c) => r >= 0 && r < 8 && c >= 0 && c < 8;
+  
+    // Recorrer todas las direcciones posibles de la pieza
+    for (const [dRow, dCol] of pieceDirections) {
+      let newRow = row + dRow;
+      let newCol = col + dCol;
+  
+      // Mantenerse dentro de los límites del tablero
+      while (isWithinBoard(newRow, newCol)) {
+        if (pieceType === 'pawn') {
+          // Regla especial para peones
+          const isFirstMove =
+            (pieceColor === 'white' && row === 6) || (pieceColor === 'black' && row === 1);
+          const isMoveForward = dCol === 0 && isEmpty(newRow, newCol);
+          const isCapture =
+            dCol !== 0 && !isEmpty(newRow, newCol) && getPiece(newRow, newCol)?.color !== pieceColor;
+  
+          if (isMoveForward) {
+            moves.push({ row: newRow, col: newCol });
+            // Agregar el movimiento inicial de dos casillas
+            if (isFirstMove && isEmpty(newRow + dRow, newCol)) {
+              moves.push({ row: newRow + dRow, col: newCol });
+            }
+          } else if (isCapture) {
+            moves.push({ row: newRow, col: newCol });
+          }
+          break; // Los peones no continúan en la misma dirección
+        } else if (isEmpty(newRow, newCol)) {
+          moves.push({ row: newRow, col: newCol });
+        } else {
+          // Si hay una pieza, solo puede capturar si es enemiga
+          const targetPiece = getPiece(newRow, newCol);
+          if (targetPiece && targetPiece.color !== pieceColor) {
+            moves.push({ row: newRow, col: newCol });
+          }
+          break; // Terminar en caso de bloqueo
+        }
+  
+        // Solo piezas como la reina, torre y alfil pueden moverse más de una casilla
+        if (['queen', 'rook', 'bishop'].includes(pieceType)) {
+          newRow += dRow;
+          newCol += dCol;
+        } else {
+          break; // Otras piezas (rey, caballo, peón) solo se mueven una casilla
+        }
+      }
+    }
+  
+    return moves;
+  };
+  
+  
+
   // Alternar el resaltado de una casilla
   const toggleHighlight = (row, col) => {
     const position = `${row}-${col}`;
@@ -86,7 +179,6 @@ const ChessBoard = () => {
   };
 
   const handleSquareClick = (row, col) => {
-    // ESTADO?
     const piece = getPiece(row, col); // Obtener la pieza en la casilla actual
     const columns = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
   
@@ -98,33 +190,29 @@ const ChessBoard = () => {
       if (selectedRow === row && selectedCol === col) {
         console.log(`Casilla deseleccionada (${columns[col]}, ${Math.abs(8 - row)})`);
         setSelectedSquare(null);
+        setValidMoves([]); // Limpiar el resaltado
         return;
       }
   
-      // Si la casilla destino tiene una pieza enemiga, capturarla
-      if (piece) {
-        const isEnemyPiece = (isWhiteTurn() && !piece.isWhite()) || (isBlackTurn() && piece.isWhite());
-        if (isEnemyPiece) {
-          console.log(`Captura válida: (${columns[selectedCol]}, ${Math.abs(8 - selectedRow)}) -> (${columns[col]}, ${Math.abs(8 - row)})`);
-          movePiece(selectedRow, selectedCol, row, col); // Reemplazar la pieza enemiga
-          setMovements(movements + 1);                   // Incrementar después de mover
-          setSelectedSquare(null);                       // Deseleccionar después de capturar
-          return;
-        } else {
-          console.log(`Nueva pieza seleccionada (${columns[col]}, ${Math.abs(8 - row)}): ${piece.type} (${piece.color})`);
-          setSelectedSquare({ row, col }); // Cambiar la selección a la nueva pieza
-          return;
-        }
-      }
-  
-      // Si la casilla destino está vacía, mover la pieza seleccionada
-      if (!piece) {
+      // Si la casilla destino está en los movimientos válidos, mover la pieza
+      if (validMoves.some(move => move.row === row && move.col === col)) {
         console.log(`Movimiento válido: (${columns[selectedCol]}, ${Math.abs(8 - selectedRow)}) -> (${columns[col]}, ${Math.abs(8 - row)})`);
-        movePiece(selectedRow, selectedCol, row, col); // Mover la pieza
-        setMovements(movements + 1);                   // Incrementar después de mover
-        setSelectedSquare(null);                       // Deseleccionar después de mover
+        movePiece(selectedRow, selectedCol, row, col);
+        setSelectedSquare(null);
+        setMovements(movements + 1);  // Actualizar turno
+        setValidMoves([]);            // Limpiar el resaltado después del movimiento
         return;
       }
+  
+      // Si no es un movimiento válido pero contiene una pieza válida, actualizar selección
+      if (piece && piece.color === (isWhiteTurn() ? 'white' : 'black')) {
+        console.log(`Nueva pieza seleccionada (${columns[col]}, ${Math.abs(8 - row)}): ${piece.type} (${piece.color})`);
+        setSelectedSquare({ row, col });
+        setValidMoves(getValidMoves(piece, row, col)); // Calcular movimientos válidos
+        return;
+      }
+  
+      return; // Si ninguna condición se cumple, salir
     }
   
     // Si no hay una casilla seleccionada, seleccionar la actual si contiene una pieza válida
@@ -136,6 +224,7 @@ const ChessBoard = () => {
       if (isValidPiece) {
         console.log(`Casilla seleccionada (${columns[col]}, ${Math.abs(8 - row)}): ${piece.type} (${piece.color})`);
         setSelectedSquare({ row, col });
+        setValidMoves(getValidMoves(piece, row, col)); // Mostrar los movimientos válidos
       } else {
         console.log(
           `Casilla seleccionada (${columns[col]}, ${Math.abs(8 - row)}): Pieza inválida para el turno actual (${piece.color})`
@@ -151,9 +240,9 @@ const ChessBoard = () => {
   // Renderizar una casilla
   const renderSquare = (row, col) => {
     const piece = getPiece(row, col);
-    const isHighlighted = false;
-
+    const isHighlighted = validMoves.some(move => move.row === row && move.col === col);
     const isSelected = selectedSquare && selectedSquare.row === row && selectedSquare.col === col;
+
     const squareClass = (row + col) % 2 === 0 ? 'light' : 'dark';
     const selectedClass = isSelected ? 'selected' : '';
     return (
@@ -163,7 +252,7 @@ const ChessBoard = () => {
         col={col}
         isHighlighted={isHighlighted}
         onClick={() => handleSquareClick(row, col)}   // Pasar el manejador
-        className={`${squareClass} ${selectedClass}`} // Pasar clases para el color y la selección
+        className={`${squareClass} ${isHighlighted ? 'highlighted' : ''} ${isSelected ? 'selected' : ''}`}
       >
         {piece && (
           <Piece

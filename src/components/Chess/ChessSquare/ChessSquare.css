@@ -14,8 +14,8 @@
 }
 
 .chess-square.highlighted {
-  outline: 1px solid red;                 /* Resaltado */
-  background-color: rgba(255, 0, 0, 0.3); /* Color de fondo */
+  outline: 1px solid green;                 /* Resaltado */
+  background-color: rgba(24, 152, 13, 0.722); /* Color de fondo */
   z-index: 1;
 }
 
@@ -24,6 +24,6 @@
 }
 
 .chess-square.selected {
-  background-color: rgba(0, 255, 0, 0.3); /* Color de fondo para la casilla seleccionada */
+  background-color: rgba(0, 166, 255, 0.3); /* Color de fondo para la casilla seleccionada */
   transform: scale(1.2);
 }
