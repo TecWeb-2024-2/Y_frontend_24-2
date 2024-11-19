@@ -46,6 +46,26 @@ const RoomPage = () => {
     }
   }
 
+  function leaveRoom(button_id) {
+    const button = document.getElementById(button_id);
+    button.disabled = true;
+
+    try {
+      axios.put(`${backendURL}/rooms/${id}`, { 'player2_id': null }, request_config)
+        .then( response => {
+          if ( response.status == 200 ) {
+            navigate(mainPagePath);
+          }
+          else {
+            button.disabled = false;
+          }
+        })
+    } catch(error) {
+      console.log(error);
+      button.disabled = false;
+    }
+  }
+
   useEffect(() => {
     if ( roomLoaded ) return;
 
@@ -99,7 +119,7 @@ const RoomPage = () => {
             { player1 ? (current_player_id == player1.id ? (
               <button id='delete_room' className='room_exit_button' onClick={() => deleteRoom('delete_room')}>Eliminar sala</button>
             ) : (
-              <button className='room_exit_button'>Salir</button>
+              <button id='leave_room' className='room_exit_button' onClick={() => leaveRoom('leave_room')}>Salir</button>
             )) : (<></>) }
             <h1>{roomTitle}</h1>
             <table className="users_table">
