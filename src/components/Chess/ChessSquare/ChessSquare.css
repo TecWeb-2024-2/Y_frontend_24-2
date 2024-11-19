@@ -14,11 +14,16 @@
 }
 
 .chess-square.highlighted {
-  outline: 1px solid red; /* Resaltado */
+  outline: 1px solid red;                 /* Resaltado */
   background-color: rgba(255, 0, 0, 0.3); /* Color de fondo */
   z-index: 1;
 }
 
 .chess-square:hover {
-  outline: 1px solid #ff0; /* Efecto hover */
+  outline: 1px solid #ff0;                /* Efecto hover */
+}
+
+.chess-square.selected {
+  background-color: rgba(0, 255, 0, 0.3); /* Color de fondo para la casilla seleccionada */
+  transform: scale(1.2);
 }

@@ -5,6 +5,11 @@ import initialLocations from '../../../data/initialLocations.json';
 import './ChessBoard.css';
 
 const ChessBoard = () => {
+
+  /*
+  * ESTADOS
+  */
+
   // Estado para manejar las piezas en el tablero
   const [board, setBoard] = useState(() => {
     const initialBoard = Array(8)
@@ -14,16 +19,42 @@ const ChessBoard = () => {
     // Inicializar las piezas
     initialLocations.forEach(([color, piece, position]) => {
       const fullColor = color === 'w' ? 'white' : 'black';
-      const row = 8 - parseInt(position[1], 10); // Convertir fila al índice
-      const col = position[0].charCodeAt(0) - 'a'.charCodeAt(0); // Convertir columna al índice
-      initialBoard[row][col] = { color: fullColor, type: piece }; // Asignar pieza
+      const row = 8 - parseInt(position[1], 10);                  // Convertir fila al índice
+      const col = position[0].charCodeAt(0) - 'a'.charCodeAt(0);  // Convertir columna al índice
+      initialBoard[row][col] = { 
+        color: fullColor, 
+        type: piece,
+        isWhite: () => fullColor === 'white',
+      };
     });
 
     return initialBoard;
   });
-
   // Estado para manejar las casillas resaltadas
   const [highlightedSquares, setHighlightedSquares] = useState([]);
+  // Estado para la casilla seleccionada
+  const [selectedSquare, setSelectedSquare] = useState(null);
+
+  /*
+  * VARIABLES
+  */
+
+  let stageTurn = 0;     // 0: select, 1: move, 2: convert-piece
+  let movements = 0;
+
+  /*
+  * FUNCIONES
+  */
+
+  // Si es turno de las blancas
+  const isWhiteTurn= () => {
+    return movements % 2 == 0;
+  }
+
+  // Si es turno de las negras
+  const isBlackTurn = () => {
+    return movements % 2 != 0;
+  }
 
   // Saber si una casilla está vacía
   const isEmpty = (row, col) => {
@@ -33,16 +64,6 @@ const ChessBoard = () => {
   // Obtener una pieza de una casilla
   const getPiece = (row, col) => {
     return board[row][col];
-  };
-
-  // Alternar el resaltado de una casilla
-  const toggleHighlight = (row, col) => {
-    const position = `${row}-${col}`;
-    setHighlightedSquares((prev) =>
-      prev.includes(position)
-        ? prev.filter((p) => p !== position) // Eliminar si ya está resaltada
-        : [...prev, position] // Agregar si no está resaltada
-    );
   };
 
   // Mover una pieza en el tablero
@@ -55,18 +76,67 @@ const ChessBoard = () => {
     });
   };
 
+  // Alternar el resaltado de una casilla
+  const toggleHighlight = (row, col) => {
+    const position = `${row}-${col}`;
+    setHighlightedSquares((prev) =>
+      prev.includes(position)
+        ? prev.filter((p) => p !== position) // Eliminar si ya está resaltada
+        : [...prev, position] // Agregar si no está resaltada
+    );
+  };
+
+  // Manejador al hacer clic en una casilla
+  const handleSquareClick = (row, col) => {
+    const piece = getPiece(row, col);
+    const columns = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
+
+    // Si la casilla ya está seleccionada, deseleccionarla
+    if (selectedSquare && selectedSquare.row === row && selectedSquare.col === col) {
+      console.log(`Casilla deseleccionada (${columns[col]}, ${Math.abs(8 - row)})`);
+      setSelectedSquare(null); // Deseleccionar
+      return; // Terminar aquí para evitar nueva selección
+    }
+
+    // Nueva selección
+    if (piece) {
+      const isCorrectWhitePiece = isWhiteTurn() && piece.isWhite();
+      const isCorrectBlackPiece = isBlackTurn() && !piece.isWhite();
+      const isValidPiece = isCorrectWhitePiece || isCorrectBlackPiece;
+
+      if (isValidPiece) {
+        console.log(
+          `Casilla seleccionada (${columns[col]}, ${Math.abs(8 - row)}): ${piece.type} (${piece.color})`
+        );
+      } else {
+        console.log(
+          `Casilla seleccionada (${columns[col]}, ${Math.abs(8 - row)}): Pieza inválida para el turno actual (${piece.color})`
+        );
+      }
+    } else {
+      console.log(`Casilla seleccionada (${columns[col]}, ${Math.abs(8 - row)}): Vacía`);
+    }
+
+    // Seleccionar nueva casilla
+    setSelectedSquare({ row, col });
+  };
+
   // Renderizar una casilla
   const renderSquare = (row, col) => {
     const piece = getPiece(row, col);
-    const isHighlighted = highlightedSquares.includes(`${row}-${col}`); // Verificar si está resaltada
+    const isHighlighted = false;
 
+    const isSelected = selectedSquare && selectedSquare.row === row && selectedSquare.col === col;
+    const squareClass = (row + col) % 2 === 0 ? 'light' : 'dark';
+    const selectedClass = isSelected ? 'selected' : '';
     return (
       <ChessSquare
         key={`${row}-${col}`}
         row={row}
         col={col}
         isHighlighted={isHighlighted}
-        onClick={() => toggleHighlight(row, col)} // Alternar resaltado al hacer clic
+        onClick={() => handleSquareClick(row, col)}   // Pasar el manejador
+        className={`${squareClass} ${selectedClass}`} // Pasar clases para el color y la selección
       >
         {piece && (
           <Piece

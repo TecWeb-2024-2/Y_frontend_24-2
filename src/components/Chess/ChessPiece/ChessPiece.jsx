@@ -3,8 +3,18 @@ import './ChessPiece.css'
 
 
 const Piece = ({ color, piece, spriteRow = 1, spriteCol = 1 }) => {
-  // Ruta de la imágen.
+  
+  /*
+  * VARIABLES
+  */
+
   const type_piece = `../../../../pieces/${color}_${piece}.png`;
+
+  /*
+  * FUNCIONES
+  */
+
+  // ...
 
   return (
     <div
