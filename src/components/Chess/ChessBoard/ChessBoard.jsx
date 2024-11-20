@@ -1,9 +1,10 @@
+import { playSelectionSound, playCaptureSound } from '../../../utils/soundPieces';
 import React, { useState, useEffect } from 'react';
 import ChessSquare from '../ChessSquare/ChessSquare';
 import Piece from '../ChessPiece/ChessPiece';
 import initialLocations from '../../../data/initialLocations.json';
+import Swal from "sweetalert2";
 import './ChessBoard.css';
-import { playSelectionSound, playCaptureSound } from '../../../utils/soundPieces';
 
 
 const ChessBoard = () => {
@@ -244,15 +245,46 @@ const ChessBoard = () => {
       // Si la casilla destino está en los movimientos válidos, mover la pieza
       if (validMoves.some(move => move.row === row && move.col === col)) {
         const selectedMove = validMoves.find(move => move.row === row && move.col === col);
+      
+        // Verifica si la casilla destino tiene un rey
+        const targetPiece = board[row][col]; // Asegúrate de que `board` contiene las piezas en cada casilla.
+        if (targetPiece?.type === "king") {
+          // Alerta de confirmación antes de capturar al rey
+          Swal.fire({
+            title: "¡Advertencia!",
+            text: "¿Estás seguro de enfrentarte a la bestia del juego?",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "Sí, enfrentaré al rey",
+            cancelButtonText: "No, mejor no"
+          }).then(result => {
+            if (result.isConfirmed) {
+              console.log(`Movimiento válido: (${columns[selectedCol]}, ${Math.abs(8 - selectedRow)}) -> (${columns[col]}, ${Math.abs(8 - row)})`);
+              movePiece(selectedRow, selectedCol, row, col);
+              setSelectedSquare(null);
+              setMovements(movements + 1);                 // Actualizar turno
+              if (selectedMove.isCapture) {
+                playCaptureSound(piece.type, piece.color); // Sonido de captura
+              }
+              setValidMoves([]);                           // Limpiar el resaltado después del movimiento
+            } else {
+              // Cancelar movimiento
+              setValidMoves([]); 
+            }
+          });
+      
+          return; // Salir de la función hasta que se confirme o cancele
+        }
+      
+        // Si no es el rey, proceder normalmente
         console.log(`Movimiento válido: (${columns[selectedCol]}, ${Math.abs(8 - selectedRow)}) -> (${columns[col]}, ${Math.abs(8 - row)})`);
         movePiece(selectedRow, selectedCol, row, col);
         if (selectedMove.isCapture) {
-          playCaptureSound();
+          playCaptureSound(); // Sonido de captura
         }
         setSelectedSquare(null);
-        setMovements(movements + 1);  // Actualizar turno
-        setValidMoves([]);            // Limpiar el resaltado después del movimiento
-        return;
+        setMovements(movements + 1); // Actualizar turno
+        setValidMoves([]); // Limpiar el resaltado después del movimiento
       }
   
       // Si no es un movimiento válido pero contiene una pieza válida, actualizar selección
