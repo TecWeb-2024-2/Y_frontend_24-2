@@ -27,6 +27,8 @@ const RoomPage = () => {
   };
 
   function deleteRoom(button_id) {
+    if ( !confirm('¿Realmente quieres eliminar la sala?') ) return;
+
     const button = document.getElementById(button_id);
     button.disabled = true;
 
@@ -47,6 +49,8 @@ const RoomPage = () => {
   }
 
   function leaveRoom(button_id) {
+    if ( !confirm('¿Realmente quieres salir de la sala?') ) return;
+
     const button = document.getElementById(button_id);
     button.disabled = true;
 
