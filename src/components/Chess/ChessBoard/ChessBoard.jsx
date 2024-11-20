@@ -3,6 +3,8 @@ import ChessSquare from '../ChessSquare/ChessSquare';
 import Piece from '../ChessPiece/ChessPiece';
 import initialLocations from '../../../data/initialLocations.json';
 import './ChessBoard.css';
+import captureSound from '../../../../assets/sounds/capture.wav';
+
 
 const ChessBoard = () => {
 
@@ -47,6 +49,11 @@ const ChessBoard = () => {
   * FUNCIONES
   */
 
+  const playCaptureSound = () => {
+    const audio = new Audio(captureSound);
+    audio.play();
+  };
+
   const showMessage = (text) => {
     setMessage(text);
     setTimeout(() => setMessage(null), 2000); // Borrar mensaje después de 2 segundos
@@ -88,8 +95,8 @@ const ChessBoard = () => {
     const moves = [];
     const directions = {
       pawn: {
-        white: [[1, 0]], // Movimiento hacia adelante para peones blancos
-        black: [[-1, 0]],  // Movimiento hacia adelante para peones negros
+        white: [[-1, 0]], // Movimiento hacia adelante para peones blancos
+        black: [[1, 0]],  // Movimiento hacia adelante para peones negros
       },
       rook: [
         [1, 0], [-1, 0], [0, 1], [0, -1] // Vertical y horizontal
@@ -126,9 +133,9 @@ const ChessBoard = () => {
     // Movimientos especiales para peones
     if (pieceType === 'pawn') {
       const isFirstMove =
-        (pieceColor === 'white' && row === 1) || (pieceColor === 'black' && row === 6);
+        (pieceColor === 'white' && row === 6) || (pieceColor === 'black' && row === 1);
       const forwardDirection = pieceDirections[0]; // Dirección hacia adelante
-      const captureDirections = pieceColor === 'white' ? [[1, -1], [1, 1]] : [[-1, -1], [-1, 1]];
+      const captureDirections = pieceColor === 'white' ? [[-1, -1], [-1, 1]] : [[1, -1], [1, 1]];
 
       // Movimiento hacia adelante (1 casilla)
       const [dRow, dCol] = forwardDirection;
@@ -155,6 +162,7 @@ const ChessBoard = () => {
           const targetPiece = getPiece(captureRow, captureCol);
           if (targetPiece && targetPiece.color !== pieceColor) {
             moves.push({ row: captureRow, col: captureCol, isCapture: true }); // Agregar isCapture
+            playCaptureSound();
           }
         }
       }
@@ -194,6 +202,7 @@ const ChessBoard = () => {
           const targetPiece = getPiece(newRow, newCol);
           if (targetPiece && targetPiece.color !== pieceColor) {
             moves.push({ row: newRow, col: newCol, isCapture: true });
+            playCaptureSound();
           }
           break; // Terminar en caso de bloqueo
         }
