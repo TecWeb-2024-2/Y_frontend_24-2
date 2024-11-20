@@ -46,6 +46,7 @@ const Navbar = () => {
     setUserConnected(false);
 
     localStorage.removeItem("player_id");
+    localStorage.removeItem("admin_id");
 
     setMsg("Has hecho logout con éxito");
     navigate(mainPagePath);
