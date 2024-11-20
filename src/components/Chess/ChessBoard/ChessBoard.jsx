@@ -3,7 +3,7 @@ import ChessSquare from '../ChessSquare/ChessSquare';
 import Piece from '../ChessPiece/ChessPiece';
 import initialLocations from '../../../data/initialLocations.json';
 import './ChessBoard.css';
-import { playSelectionSound } from '../../../utils/soundPieces';
+import { playSelectionSound, playCaptureSound } from '../../../utils/soundPieces';
 
 
 const ChessBoard = () => {
@@ -243,8 +243,12 @@ const ChessBoard = () => {
   
       // Si la casilla destino está en los movimientos válidos, mover la pieza
       if (validMoves.some(move => move.row === row && move.col === col)) {
+        const selectedMove = validMoves.find(move => move.row === row && move.col === col);
         console.log(`Movimiento válido: (${columns[selectedCol]}, ${Math.abs(8 - selectedRow)}) -> (${columns[col]}, ${Math.abs(8 - row)})`);
         movePiece(selectedRow, selectedCol, row, col);
+        if (selectedMove.isCapture) {
+          playCaptureSound();
+        }
         setSelectedSquare(null);
         setMovements(movements + 1);  // Actualizar turno
         setValidMoves([]);            // Limpiar el resaltado después del movimiento
@@ -298,9 +302,9 @@ const ChessBoard = () => {
     const additionalClass = validMove
       ? validMove.isCapture
         ? 'capture-highlighted' // Resaltar en rojo para capturas
-        : 'highlighted' // Resaltar en verde para movimientos válidos
+        : 'highlighted'         // Resaltar en verde para movimientos válidos
       : isSelected
-      ? 'selected' // Resaltar en azul si está seleccionada
+      ? 'selected'              // Resaltar en azul si está seleccionada
       : '';
   
     return (

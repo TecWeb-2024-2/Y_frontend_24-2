@@ -1,4 +1,5 @@
 
+// Sonido al seleccionar una pieza.
 export const playSelectionSound = (type, color) => {
     // Declaramos audioSelection fuera de los bloques if/else
     let audioSelection;
@@ -29,4 +30,12 @@ export const playSelectionSound = (type, color) => {
     }
 
     audio.play();
-  };
+};
+
+// Sonido al capturar una pieza.
+export const playCaptureSound = (type, color) => {
+    const audioSelection = `../../../../assets/sounds/capture.mp3`;
+    const audio = new Audio(audioSelection);
+    audio.volume = 0.5;
+    audio.play();
+};
