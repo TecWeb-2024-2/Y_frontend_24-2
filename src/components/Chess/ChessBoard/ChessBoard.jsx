@@ -3,7 +3,7 @@ import ChessSquare from '../ChessSquare/ChessSquare';
 import Piece from '../ChessPiece/ChessPiece';
 import initialLocations from '../../../data/initialLocations.json';
 import './ChessBoard.css';
-import captureSound from '../../../../assets/sounds/capture.wav';
+import { playSelectionSound } from '../../../utils/soundPieces';
 
 
 const ChessBoard = () => {
@@ -48,11 +48,6 @@ const ChessBoard = () => {
   /*
   * FUNCIONES
   */
-
-  const playCaptureSound = () => {
-    const audio = new Audio(captureSound);
-    audio.play();
-  };
 
   const showMessage = (text) => {
     setMessage(text);
@@ -162,7 +157,6 @@ const ChessBoard = () => {
           const targetPiece = getPiece(captureRow, captureCol);
           if (targetPiece && targetPiece.color !== pieceColor) {
             moves.push({ row: captureRow, col: captureCol, isCapture: true }); // Agregar isCapture
-            playCaptureSound();
           }
         }
       }
@@ -202,7 +196,6 @@ const ChessBoard = () => {
           const targetPiece = getPiece(newRow, newCol);
           if (targetPiece && targetPiece.color !== pieceColor) {
             moves.push({ row: newRow, col: newCol, isCapture: true });
-            playCaptureSound();
           }
           break; // Terminar en caso de bloqueo
         }
@@ -261,6 +254,7 @@ const ChessBoard = () => {
       // Si no es un movimiento válido pero contiene una pieza válida, actualizar selección
       if (piece && piece.color === (isWhiteTurn() ? 'white' : 'black')) {
         console.log(`Nueva pieza seleccionada (${columns[col]}, ${Math.abs(8 - row)}): ${piece.type} (${piece.color})`);
+        playSelectionSound(piece.type, piece.color)
         setSelectedSquare({ row, col });
         setValidMoves(getValidMoves(piece, row, col)); // Calcular movimientos válidos
         return;
@@ -277,6 +271,7 @@ const ChessBoard = () => {
   
       if (isValidPiece) {
         console.log(`Casilla seleccionada (${columns[col]}, ${Math.abs(8 - row)}): ${piece.type} (${piece.color})`);
+        playSelectionSound(piece.type, piece.color)
         setSelectedSquare({ row, col });
         setValidMoves(getValidMoves(piece, row, col)); // Mostrar los movimientos válidos
       } else {
