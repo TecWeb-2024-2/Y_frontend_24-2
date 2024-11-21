@@ -18,19 +18,22 @@ export const messageAlertAndMovement = (targetPiece, selectedPiece, selectedRow,
         cancelButtonText: "No, aún no"
       }).then(result => {
         if (result.isConfirmed) {
-          // Evitar ejecutar movimiento prematuro
-          const move = () => {
-            console.log(`Movimiento válido: (${columns[selectedCol]}, ${Math.abs(8 - selectedRow)}) -> (${columns[col]}, ${Math.abs(8 - row)})`);
-            movePiece(selectedRow, selectedCol, row, col);
-            setSelectedSquare(null);
-            setSelectedPiece(null);                            // Limpiar la pieza seleccionada
-            setMovements(prevMovements => prevMovements + 1);  // Actualizar turno usando el valor anterior
-            if (selectedMove.isCapture) {
-              playCaptureSound();                              // Sonido de captura
+          // Llama al combate y espera el resultado antes de proceder
+          startCombat(selectedPiece, targetPiece).then((winner) => {
+            if (winner) {
+              console.log(`${winner} es el ganador`);
+              // Realiza acciones dependiendo del ganador
+              if (winner === selectedPiece.type) {
+                // Atacante ganó, realiza el movimiento
+                ejecutarMovimiento(selectedRow, selectedCol, row, col);
+              } else {
+                console.log("El defensor ganó, no se realiza movimiento.");
+              }
+            } else {
+              console.log("El combate fue cancelado.");
+              console.log("Ninguna pieza se movió.");
             }
-            setValidMoves([]);                                 // Limpiar el resaltado después del movimiento
-          };
-          move();
+          });
         }
       });
       return;                                                  // Salir de la función hasta que se confirme o cancele
@@ -48,19 +51,22 @@ export const messageAlertAndMovement = (targetPiece, selectedPiece, selectedRow,
         cancelButtonText: "No, me retiro antes de que sea demasiado tarde"
       }).then(result => {
         if (result.isConfirmed) {
-          // Evitar ejecutar movimiento prematuro
-          const move = () => {
-            console.log(`Movimiento válido: (${columns[selectedCol]}, ${Math.abs(8 - selectedRow)}) -> (${columns[col]}, ${Math.abs(8 - row)})`);
-            movePiece(selectedRow, selectedCol, row, col);
-            setSelectedSquare(null);
-            setSelectedPiece(null);                            // Limpiar la pieza seleccionada
-            setMovements(prevMovements => prevMovements + 1);  // Actualizar turno usando el valor anterior
-            if (selectedMove.isCapture) {
-              playCaptureSound();                              // Sonido de captura
+          // Llama al combate y espera el resultado antes de proceder
+          startCombat(selectedPiece, targetPiece).then((winner) => {
+            if (winner) {
+              console.log(`${winner} es el ganador`);
+              // Realiza acciones dependiendo del ganador
+              if (winner === selectedPiece.type) {
+                // Atacante ganó, realiza el movimiento
+                ejecutarMovimiento(selectedRow, selectedCol, row, col);
+              } else {
+                console.log("El defensor ganó, no se realiza movimiento.");
+              }
+            } else {
+              console.log("El combate fue cancelado.");
+              console.log("Ninguna pieza se movió.");
             }
-            setValidMoves([]);                                 // Limpiar el resaltado después del movimiento
-          };
-          move();
+          });
         }
       });
       return;  // Salir de la función hasta que se confirme o cancele
@@ -78,18 +84,22 @@ export const messageAlertAndMovement = (targetPiece, selectedPiece, selectedRow,
         cancelButtonText: "No, el caballo necesita un descanso"
       }).then(result => {
         if (result.isConfirmed) {
-          const move = () => {
-            console.log(`Movimiento válido: (${columns[selectedCol]}, ${Math.abs(8 - selectedRow)}) -> (${columns[col]}, ${Math.abs(8 - row)})`);
-            movePiece(selectedRow, selectedCol, row, col);
-            setSelectedSquare(null);
-            setSelectedPiece(null);
-            setMovements(prevMovements => prevMovements + 1);
-            if (selectedMove.isCapture) {
-              playCaptureSound();
+          // Llama al combate y espera el resultado antes de proceder
+          startCombat(selectedPiece, targetPiece).then((winner) => {
+            if (winner) {
+              console.log(`${winner} es el ganador`);
+              // Realiza acciones dependiendo del ganador
+              if (winner === selectedPiece.type) {
+                // Atacante ganó, realiza el movimiento
+                ejecutarMovimiento(selectedRow, selectedCol, row, col);
+              } else {
+                console.log("El defensor ganó, no se realiza movimiento.");
+              }
+            } else {
+              console.log("El combate fue cancelado.");
+              console.log("Ninguna pieza se movió.");
             }
-            setValidMoves([]);
-          };
-          move();
+          });
         }
       });
       return;
@@ -107,18 +117,22 @@ export const messageAlertAndMovement = (targetPiece, selectedPiece, selectedRow,
         cancelButtonText: "No, la torre se queda en su lugar"
       }).then(result => {
         if (result.isConfirmed) {
-          const move = () => {
-            console.log(`Movimiento válido: (${columns[selectedCol]}, ${Math.abs(8 - selectedRow)}) -> (${columns[col]}, ${Math.abs(8 - row)})`);
-            movePiece(selectedRow, selectedCol, row, col);
-            setSelectedSquare(null);
-            setSelectedPiece(null);
-            setMovements(prevMovements => prevMovements + 1);
-            if (selectedMove.isCapture) {
-              playCaptureSound();
+          // Llama al combate y espera el resultado antes de proceder
+          startCombat(selectedPiece, targetPiece).then((winner) => {
+            if (winner) {
+              console.log(`${winner} es el ganador`);
+              // Realiza acciones dependiendo del ganador
+              if (winner === selectedPiece.type) {
+                // Atacante ganó, realiza el movimiento
+                ejecutarMovimiento(selectedRow, selectedCol, row, col);
+              } else {
+                console.log("El defensor ganó, no se realiza movimiento.");
+              }
+            } else {
+              console.log("El combate fue cancelado.");
+              console.log("Ninguna pieza se movió.");
             }
-            setValidMoves([]);
-          };
-          move();
+          });
         }
       });
       return;
@@ -136,18 +150,22 @@ export const messageAlertAndMovement = (targetPiece, selectedPiece, selectedRow,
         cancelButtonText: "No, el alfil se queda en su esquina"
       }).then(result => {
         if (result.isConfirmed) {
-          const move = () => {
-            console.log(`Movimiento válido: (${columns[selectedCol]}, ${Math.abs(8 - selectedRow)}) -> (${columns[col]}, ${Math.abs(8 - row)})`);
-            movePiece(selectedRow, selectedCol, row, col);
-            setSelectedSquare(null);
-            setSelectedPiece(null);
-            setMovements(prevMovements => prevMovements + 1);
-            if (selectedMove.isCapture) {
-              playCaptureSound();
+          // Llama al combate y espera el resultado antes de proceder
+          startCombat(selectedPiece, targetPiece).then((winner) => {
+            if (winner) {
+              console.log(`${winner} es el ganador`);
+              // Realiza acciones dependiendo del ganador
+              if (winner === selectedPiece.type) {
+                // Atacante ganó, realiza el movimiento
+                ejecutarMovimiento(selectedRow, selectedCol, row, col);
+              } else {
+                console.log("El defensor ganó, no se realiza movimiento.");
+              }
+            } else {
+              console.log("El combate fue cancelado.");
+              console.log("Ninguna pieza se movió.");
             }
-            setValidMoves([]);
-          };
-          move();
+          });
         }
       });
       return;
@@ -165,64 +183,60 @@ export const messageAlertAndMovement = (targetPiece, selectedPiece, selectedRow,
         cancelButtonText: "No, la reina se retira"
       }).then(result => {
         if (result.isConfirmed) {
-          const move = () => {
-            console.log(`Movimiento válido: (${columns[selectedCol]}, ${Math.abs(8 - selectedRow)}) -> (${columns[col]}, ${Math.abs(8 - row)})`);
-            movePiece(selectedRow, selectedCol, row, col);
-            setSelectedSquare(null);
-            setSelectedPiece(null);
-            setMovements(prevMovements => prevMovements + 1);
-            if (selectedMove.isCapture) {
-              playCaptureSound();
+          // Llama al combate y espera el resultado antes de proceder
+          startCombat(selectedPiece, targetPiece).then((winner) => {
+            if (winner) {
+              console.log(`${winner} es el ganador`);
+              // Realiza acciones dependiendo del ganador
+              if (winner === selectedPiece.type) {
+                // Atacante ganó, realiza el movimiento
+                ejecutarMovimiento(selectedRow, selectedCol, row, col);
+              } else {
+                console.log("El defensor ganó, no se realiza movimiento.");
+              }
+            } else {
+              console.log("El combate fue cancelado.");
+              console.log("Ninguna pieza se movió.");
             }
-            setValidMoves([]);
-          };
-          move();
+          });
         }
       });
       return;
     }
-
-
-    // Alerta para cualquier otra pieza.
-    Swal.fire({
-      title: "¡Advertencia!",
-      text: "¿Estás seguro de enfrentarte a la bestia del juego?",
-      icon: "warning",
-      showCancelButton: true,
-      confirmButtonText: "Sí, enfrentaré al rey",
-      cancelButtonText: "No, mejor no"
-    }).then(result => {
-      if (result.isConfirmed) {
-        // Evitar ejecutar movimiento prematuro
-        const move = () => {
-          console.log(`Movimiento válido: (${columns[selectedCol]}, ${Math.abs(8 - selectedRow)}) -> (${columns[col]}, ${Math.abs(8 - row)})`);
-          movePiece(selectedRow, selectedCol, row, col);
-          setSelectedSquare(null);
-          setSelectedPiece(null);                            // Limpiar la pieza seleccionada
-          setMovements(prevMovements => prevMovements + 1);  // Actualizar turno usando el valor anterior
-          if (selectedMove.isCapture) {
-            playCaptureSound();                              // Sonido de captura
-          }
-          setValidMoves([]);     
-        };
-        move();
+  } else if (targetPiece) {
+    // Llama al combate y espera el resultado antes de proceder
+    startCombat(selectedPiece, targetPiece).then((winner) => {
+      if (winner) {
+        console.log(`${winner} es el ganador`);
+        // Realiza acciones dependiendo del ganador
+        if (winner === selectedPiece.type) {
+          // Atacante ganó, realiza el movimiento
+          ejecutarMovimiento(selectedRow, selectedCol, row, col);
+        } else {
+          console.log("El defensor ganó, no se realiza movimiento.");
+        }
+      } else {
+        console.log("El combate fue cancelado.");
+        console.log("Ninguna pieza se movió.");
       }
     });
-    return;                                                 // Salir de la función hasta que se confirme o cancele
-  } else if (targetPiece) {
-    console.log("Verificando función startCombat")
-    console.log(`${selectedPiece.type}`)
-    startCombat(selectedPiece, targetPiece);
+  } else {
+    // No hay combate, realiza el movimiento directamente
+    ejecutarMovimiento(selectedRow, selectedCol, row, col);
   }
 
-  console.log(`Movimiento válido: (${columns[selectedCol]}, ${Math.abs(8 - selectedRow)}) -> (${columns[col]}, ${Math.abs(8 - row)})`);
-  movePiece(selectedRow, selectedCol, row, col);
-  if (selectedMove.isCapture) {
-    playCaptureSound();        // Sonido de captura
+  // Función para ejecutar el movimiento
+  function ejecutarMovimiento(fromRow, fromCol, toRow, toCol) {
+    console.log(
+      `Movimiento válido: (${columns[fromCol]}, ${Math.abs(8 - fromRow)}) -> (${columns[toCol]}, ${Math.abs(8 - toRow)})`
+    );
+    movePiece(fromRow, fromCol, toRow, toCol);          // Realiza el movimiento
+    if (selectedMove.isCapture) {
+      playCaptureSound();                               // Sonido de captura
+    }
+    setSelectedSquare(null);
+    setSelectedPiece(null);                             // Limpiar la pieza seleccionada
+    setMovements((prevMovements) => prevMovements + 1); // Actualizar turno
+    setValidMoves([]);                                  // Limpiar el resaltado después del movimiento
   }
-  setSelectedSquare(null);
-  setSelectedPiece(null);      // Limpiar la pieza seleccionada
-  setMovements(movements + 1); // Actualizar turno
-  setValidMoves([]);           // Limpiar el resaltado después del movimiento
-
 };

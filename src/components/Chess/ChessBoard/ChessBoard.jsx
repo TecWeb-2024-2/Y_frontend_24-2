@@ -46,6 +46,7 @@ const ChessBoard = () => {
     return piecesAtribute;
   }) 
   const [combatModalVisible, setCombatModalVisible] = useState(false); // Estado para manejar el modal
+  const [onCombatClose, setOnCombatClose] = useState(null);            // Estado para cerrar el modal
   const [attacker, setAttacker] = useState([null, null]);              // Estado para controlar el atacante
   const [defender, setDefender] = useState([null, null]);              // Estado para controlar el defensor
 
@@ -94,13 +95,23 @@ const ChessBoard = () => {
   };
 
   const startCombat = (attackerPiece, defenderPiece) => {
-    const attackerAttributes = [pieces[attackerPiece.type], attackerPiece.type];
-    const defenderAttributes = [pieces[defenderPiece.type], defenderPiece.type];
+    return new Promise((resolve) => {
+      const attackerAttributes = [pieces[attackerPiece.type], attackerPiece.type];
+      const defenderAttributes = [pieces[defenderPiece.type], defenderPiece.type];
   
-    setAttacker(attackerAttributes);
-    setDefender(defenderAttributes);
-    setCombatModalVisible(true);
+      const handleClose = (winner) => {
+        setCombatModalVisible(false); // Cierra el modal
+        resolve(winner);              // Resuelve la promesa con el ganador
+      };
+  
+      setAttacker(attackerAttributes);
+      setDefender(defenderAttributes);
+      setCombatModalVisible(true);
+  
+      setOnCombatClose(() => handleClose);
+    });
   };
+  
 
   // Mover una pieza en el tablero
   const movePiece = (fromRow, fromCol, toRow, toCol) => {
@@ -385,7 +396,7 @@ const ChessBoard = () => {
           attackerType= {attacker[1]}
           defenderPiece={defender[0]}
           defenderType= {defender[1]}
-          onClose={() => setCombatModalVisible(false)} 
+          onClose={onCombatClose}
         />
         }
       </section>

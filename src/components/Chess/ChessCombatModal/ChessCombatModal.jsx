@@ -5,29 +5,41 @@ const CombatModal = ({ attackerPiece, defenderPiece, attackerType, defenderType,
   const [attackerHealth, setAttackerHealth] = useState(attackerPiece.hp);
   const [defenderHealth, setDefenderHealth] = useState(defenderPiece.hp);
   const [turn, setTurn] = useState('attacker'); // Determina de quién es el turno
+  const [message, setMessage] = useState(`${attackerType} inició el combate con un golpe sorpresa 🎯`); // Mensaje inicial
 
-  useEffect(() => {
-    // Cierra el modal automáticamente cuando una pieza muere
-    if (attackerHealth <= 0 || defenderHealth <= 0) {
-      setTimeout(onClose, 1500); // Espera 1.5s antes de cerrar para mostrar el resultado
-    }
-  }, [attackerHealth, defenderHealth, onClose]);
-
+  // Calcula daño basado en la fórmula proporcionada
   const calculateDamage = (attacker, defender) => {
-    // Fórmula de consumo de vida
     return Math.round(
       attacker.attack * (1 - defender.defense / (defender.defense + 100))
     );
   };
 
+  // Golpe inicial del atacante
+  useEffect(() => {
+    const initialDamage = calculateDamage(attackerPiece, defenderPiece);
+    setDefenderHealth((prev) => Math.max(prev - initialDamage, 0)); // Aplica daño al defensor
+    setMessage(`${attackerType} causó ${initialDamage} de daño con un golpe inicial ⚡`);
+  }, []); // Solo ejecuta una vez al montar el componente
+
+  // Verifica si hay un ganador y cierra el modal con el resultado
+  useEffect(() => {
+    if (attackerHealth <= 0 || defenderHealth <= 0) {
+      const winner = attackerHealth > 0 ? attackerType : defenderType;
+      setTimeout(() => onClose(winner), 1500); // Espera para mostrar el resultado
+    }
+  }, [attackerHealth, defenderHealth, onClose, attackerType, defenderType]);
+
+  // Manejo del ataque
   const handleAttack = () => {
     if (turn === 'attacker') {
       const damage = calculateDamage(attackerPiece, defenderPiece);
-      setDefenderHealth((prev) => Math.max(prev - damage, 0)); // Evita valores negativos
+      setDefenderHealth((prev) => Math.max(prev - damage, 0)); // Actualiza HP del defensor
+      setMessage(`${attackerType} atacó y causó ${damage} de daño ⚔️`);
       setTurn('defender');
     } else {
       const damage = calculateDamage(defenderPiece, attackerPiece);
-      setAttackerHealth((prev) => Math.max(prev - damage, 0)); // Evita valores negativos
+      setAttackerHealth((prev) => Math.max(prev - damage, 0)); // Actualiza HP del atacante
+      setMessage(`${defenderType} contraatacó y causó ${damage} de daño 🛡️`);
       setTurn('attacker');
     }
   };
@@ -36,6 +48,8 @@ const CombatModal = ({ attackerPiece, defenderPiece, attackerType, defenderType,
     <div className="combat-modal-overlay">
       <div className="combat-modal">
         <h2>⚔️ ¡Batalla épica! ⚔️</h2>
+
+        <p className="combat-message">{message}</p> {/* Mensaje dinámico */}
 
         <div className="combat-stats">
           <div className={`combat-participant ${turn === 'attacker' ? 'active' : ''}`}>
@@ -57,7 +71,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, attackerType, defenderType,
             <button className="combat-button attack-button" onClick={handleAttack}>
               {turn === 'attacker' ? '⚔️ Atacar' : '🛡️ Defender'}
             </button>
-            <button className="combat-button exit-button" onClick={onClose}>
+            <button className="combat-button exit-button" onClick={() => onClose(null)}>
               ❌ Salir
             </button>
           </div>
