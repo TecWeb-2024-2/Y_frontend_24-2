@@ -94,7 +94,6 @@ const AdministratorLogin = () => {
             onChange={e => setPassword(e.target.value)}
             required
           />
-          <p>Al menos 6 caracteres</p>
         </fieldset>
 
         <button id="submit_button" type="submit">Login</button>
