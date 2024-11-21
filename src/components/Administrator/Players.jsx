@@ -37,7 +37,7 @@ const Players = () => {
 
     try {
       const response = await axios.delete(`${backendURL}/players/${player_id}`, request_config);
-      console.log(response);
+
       if (response.status === 204) {
         handlePlayers();
       }

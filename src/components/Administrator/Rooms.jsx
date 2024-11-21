@@ -17,7 +17,8 @@ const Rooms = () => {
   const [rooms, setRooms] = useState([]);
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
+
+  function handleRooms() {
     setLoading(true);
     async function setAPIRooms() {
       const response = await axios.get(`${backendURL}/rooms`, request_config);
@@ -25,7 +26,27 @@ const Rooms = () => {
       setLoading(false);
     }
     setAPIRooms();
+  }
+
+  useEffect(() => {
+    handleRooms();
   }, [])
+
+
+  async function deleteRoom(room_id) {
+    if (!confirm(`¿Realmente quieres eliminar la sala ${room_id}?`)) return;
+
+    try {
+      const response = await axios.delete(`${backendURL}/rooms/${room_id}`, request_config);
+
+      if (response.status === 204) {
+        handleRooms();
+      }
+    }
+    catch(error) {
+      console.log(error)
+    }
+  }
 
 
   if (loading) {
@@ -41,6 +62,7 @@ const Rooms = () => {
       <table>
         <thead>
           <tr>
+            <th>ID</th>
             <th>Sala</th>
             <th>ID Jugador 1</th>
             <th>ID Jugador 2</th>
@@ -50,9 +72,11 @@ const Rooms = () => {
         <tbody>
           { rooms.map((room, idx) => (
             <tr key={idx}>
+              <td>{room.id}</td>
               <td>{room.title}</td>
               <td>{room.player1_id ? room.player1_id : '-'}</td>
               <td>{room.player2_id ? room.player2_id : '-'}</td>
+              <td><button onClick={() => deleteRoom(room.id)}>Eliminar</button></td>
             </tr>
           )) }
         </tbody>
