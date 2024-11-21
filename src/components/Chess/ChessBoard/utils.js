@@ -205,6 +205,9 @@ export const messageAlertAndMovement = (targetPiece, selectedPiece, selectedRow,
     }
   } else if (targetPiece) {
     // Llama al combate y espera el resultado antes de proceder
+    console.log("Voy a llamar a iniciar combate")
+    console.log(`SelectedPiece hp: ${selectedPiece.hp}`)
+    console.log(`TargetPiece hp: ${targetPiece.hp}`)
     startCombat(selectedPiece, targetPiece).then((winner) => {
       if (winner) {
         console.log(`${winner} es el ganador`);

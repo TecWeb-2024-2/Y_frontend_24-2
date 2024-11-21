@@ -13,6 +13,19 @@ const ChessBoard = () => {
   /*
   * ESTADOS
   */
+ 
+ // Estado para almacenar atributos temporales de las piezas.
+ const [pieces, setPieces] = useState(() => {    
+   const piecesAtribute = {
+     "pawn":   { hp: 15,  attack: 5,  defense: 5,  specialAbility: true, type: "Peón" },
+     "knight": { hp: 50,  attack: 25, defense: 30, specialAbility: true, type: "Caballo" },
+     "rook":   { hp: 100, attack: 5,  defense: 80, specialAbility: true, type: "Torre" },
+     "bishop": { hp: 30,  attack: 40, defense: 5,  specialAbility: true, type: "Alfíl" },
+     "queen":  { hp: 80,  attack: 35, defense: 40, specialAbility: true, type: "Reina" },
+     "king":   { hp: 70,  attack: 30, defense: 50, specialAbility: true, type: "Rey" }
+   };
+   return piecesAtribute;
+ }) 
 
   // Estado para manejar las piezas en el tablero.
   const [board, setBoard] = useState(() => {
@@ -25,7 +38,12 @@ const ChessBoard = () => {
       const row = 8 - parseInt(position[1], 10);                  // Convertir fila al índice
       const col = position[0].charCodeAt(0) - 'a'.charCodeAt(0);  // Convertir columna al índice
       initialBoard[row][col] = { 
-        color: fullColor, 
+        colorShow: fullColor === 'white' ? 'blanco' : 'negro',
+        color: fullColor,
+        hp: pieces[piece].hp,
+        attack: pieces[piece].attack,
+        defense: pieces[piece].defense,
+        typeShow: pieces[piece].type,
         type: piece,
         isWhite: () => fullColor === 'white',
       };
@@ -33,18 +51,6 @@ const ChessBoard = () => {
     return initialBoard;
   });
 
-  // Estado para almacenar atributos temporales de las piezas.
-  const [pieces, setPieces] = useState(() => {    
-    const piecesAtribute = {
-      "pawn":   { hp: 15,  attack: 5,  defense: 5,  specialAbility: true },
-      "knight": { hp: 50,  attack: 25, defense: 30, specialAbility: true },
-      "rook":   { hp: 100, attack: 5,  defense: 80, specialAbility: true },
-      "bishop": { hp: 30,  attack: 40, defense: 5,  specialAbility: true },
-      "queen":  { hp: 80,  attack: 35, defense: 40, specialAbility: true },
-      "king":   { hp: 70,  attack: 30, defense: 50, specialAbility: true }
-    };
-    return piecesAtribute;
-  }) 
   const [combatModalVisible, setCombatModalVisible] = useState(false); // Estado para manejar el modal
   const [onCombatClose, setOnCombatClose] = useState(null);            // Estado para cerrar el modal
   const [attacker, setAttacker] = useState([null, null]);              // Estado para controlar el atacante
@@ -96,16 +102,13 @@ const ChessBoard = () => {
 
   const startCombat = (attackerPiece, defenderPiece) => {
     return new Promise((resolve) => {
-      const attackerAttributes = [pieces[attackerPiece.type], attackerPiece.type];
-      const defenderAttributes = [pieces[defenderPiece.type], defenderPiece.type];
-  
       const handleClose = (winner) => {
         setCombatModalVisible(false); // Cierra el modal
         resolve(winner);              // Resuelve la promesa con el ganador
       };
   
-      setAttacker(attackerAttributes);
-      setDefender(defenderAttributes);
+      setAttacker(attackerPiece);
+      setDefender(defenderPiece);
       setCombatModalVisible(true);
   
       setOnCombatClose(() => handleClose);
@@ -287,7 +290,9 @@ const ChessBoard = () => {
   
         // Verifica si la casilla destino tiene un rey
         const targetPiece = board[row][col];
-        console.log("Pieza seleccionada:", selectedPiece); // Usamos selectedPiece, no 'piece'
+        console.log("Pieza seleccionada:", selectedPiece);
+        console.log(`Ataque pieza seleccionada: ${selectedPiece.attack}`);
+        console.log(`Defensa pieza seleccionada: ${selectedPiece.defense}`);
         console.log("Pieza objetivo:", targetPiece);
 
         // Función que se encarga de mostrar alertas especiales de acuerdo al movimiento, 
@@ -392,10 +397,8 @@ const ChessBoard = () => {
         {message && <div className="popup-message">{message}</div>}
         {combatModalVisible && 
         <CombatModal 
-          attackerPiece={attacker[0]} 
-          attackerType= {attacker[1]}
-          defenderPiece={defender[0]}
-          defenderType= {defender[1]}
+          attackerPiece={attacker} 
+          defenderPiece= {defender}
           onClose={onCombatClose}
         />
         }
