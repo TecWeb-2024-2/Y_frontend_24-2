@@ -58,10 +58,12 @@ const RoomModal = ({ isOpen, closeModal }) => {
           })
           .catch(error => {
             console.log('Error en request al obtener Rooms:', error);
+            setRoomsLoaded(true);
           });
       }
       catch (error) {
         console.log('Error al obtener Rooms:', error);
+        setRoomsLoaded(true);
       }
     }
   }, []);
