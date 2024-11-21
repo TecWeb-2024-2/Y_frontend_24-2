@@ -32,7 +32,7 @@ const AdministratorPage = () => {
 
   return (
     <article className='vertical_container'>
-      <button onClick={goToPanel}>Panel</button>
+      <button id='go_to_panel_button' className='' onClick={goToPanel}>Panel</button>
       { mainContent && 
         <>
           <h1>Panel de administrador</h1>
