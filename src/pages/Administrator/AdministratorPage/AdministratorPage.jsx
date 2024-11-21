@@ -14,8 +14,8 @@ const AdministratorPage = () => {
   ])
 
   const buttons = [
-    (<button key={0} className='panel_button' onClick={() => clickButton(0)}>Jugadores</button>),
-    (<button key={1} className='panel_button' onClick={() => clickButton(1)}>Salas</button>)
+    (<button key={0} className='panel_button button' onClick={() => clickButton(0)}>Jugadores</button>),
+    (<button key={1} className='panel_button button' onClick={() => clickButton(1)}>Salas</button>)
   ]
 
 

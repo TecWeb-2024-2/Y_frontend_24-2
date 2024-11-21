@@ -42,4 +42,41 @@
   text-orientation: upright;
   font-size: 70%;
   padding: .5%;
+
+  background-color: #836c6c;
+  color: #d9d9d9;
+  border: none;
+}
+#go_to_panel_button:hover {
+  border: 1px solid #250369;
+}
+#go_to_panel_button:active {
+  transform: scale(.9);
+}
+
+.panel {
+  display: flex;
+  justify-content: space-around;
+}
+
+table {
+  border-collapse: collapse;
+}
+table tr {
+  border-bottom: 1px solid #00111f;
+  height: 2.5em;
+}
+
+.delete_button {
+  background-color: #960505;
+  color: #d9d9d9;
+  padding: 3%;
+  border-color: #6a6333;
+}
+.delete_button:hover {
+  border-color: #df8b1b;
+  color: #df8b1b;
+}
+.delete_button:active {
+  border: none;
 }
