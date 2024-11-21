@@ -3,6 +3,12 @@
 - **Nombre Grupo:** Y
 - **Link aplicación:** https://dreamy-dolphin-06cbeb.netlify.app/
 
+## Administrador
+
+- **Rutas administrador:**
+  - **Login:** /akingdrez/administrator/login
+  - **Panel:** /akingdrez/administrator
+
 
 ## Descripción general :thought_balloon:
 
