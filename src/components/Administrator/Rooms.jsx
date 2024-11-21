@@ -21,8 +21,11 @@ const Rooms = () => {
   function handleRooms() {
     setLoading(true);
     async function setAPIRooms() {
-      const response = await axios.get(`${backendURL}/rooms`, request_config);
-      setRooms(response.data);
+      try {
+        const response = await axios.get(`${backendURL}/rooms`, request_config);
+        response.status === 200 ? setRooms(response.data) : setRooms([]);
+      }
+      catch(error) { console.log(error) }
       setLoading(false);
     }
     setAPIRooms();
@@ -76,7 +79,7 @@ const Rooms = () => {
               <td>{room.title}</td>
               <td>{room.player1_id ? room.player1_id : '-'}</td>
               <td>{room.player2_id ? room.player2_id : '-'}</td>
-              <td><button onClick={() => deleteRoom(room.id)}>Eliminar</button></td>
+              <td><button className="delete_button" onClick={() => deleteRoom(room.id)}>Eliminar</button></td>
             </tr>
           )) }
         </tbody>
