@@ -1,6 +1,10 @@
 # E0 :construction:
 
 - **Nombre Grupo:** Y
+- **Miembros:**
+  - Eduardo Sepúlveda - esep@uc.cl
+  - Kael Fernández - kael.fernndez@uc.cl
+  - Jean Fuentes - jhfuentes@uc.cl
 - **Link aplicación:** https://dreamy-dolphin-06cbeb.netlify.app/
 
 ## Administrador
