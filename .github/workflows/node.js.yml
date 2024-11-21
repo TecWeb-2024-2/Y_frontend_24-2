@@ -7,7 +7,7 @@ on:
 jobs: 
   build-and-deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 1
     steps:
       - name: Repository Checkout
         uses: actions/checkout@v4
