@@ -164,9 +164,13 @@ const RoomPage = () => {
               </tr>
             </table>
             { (player1 && player2) ? (
-                <Link to='/game' className="startgame_button">
-                  Iniciar partida
-                </Link>
+                current_player_id == player1.id ? (
+                  <Link to='/game' className="startgame_button">
+                    Iniciar partida
+                  </Link>
+                ) : (
+                  <button className='startgame_button' disabled={true}>Esperando a jugador 1...</button>
+                )
               ) : (
                 <button className='startgame_button' disabled={true}>Iniciar partida</button>
               )
