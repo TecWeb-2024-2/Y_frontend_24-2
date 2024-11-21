@@ -17,11 +17,15 @@ const Players = () => {
   const [players, setPlayers] = useState([]);
   const [loading, setLoading] = useState(false);
 
+  
   function handlePlayers() {
     setLoading(true);
     async function setAPIPlayers() {
-      const response = await axios.get(`${backendURL}/players`, request_config);
-      setPlayers(response.data);
+      try {
+        const response = await axios.get(`${backendURL}/players`, request_config);
+        response.status == 200 ? setPlayers(response.data) : setPlayers([]);
+      }
+      catch(error) { console.log(error) }
       setLoading(false);
     }
     setAPIPlayers();
@@ -73,7 +77,7 @@ const Players = () => {
               <td>{player.id}</td>
               <td>{player.name}</td>
               <td>{player.email}</td>
-              <td><button onClick={() => deletePlayer(player.id)}>Eliminar</button></td>
+              <td><button className="delete_button" onClick={() => deletePlayer(player.id)}>Eliminar</button></td>
             </tr>
           )) }
         </tbody>
