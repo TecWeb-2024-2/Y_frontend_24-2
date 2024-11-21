@@ -41,6 +41,7 @@ const Players = () => {
       <table>
         <thead>
           <tr>
+            <th>ID</th>
             <th>Usuario</th>
             <th>Email</th>
           </tr>
@@ -49,6 +50,7 @@ const Players = () => {
         <tbody>
           { players.map((player, idx) => (
             <tr key={idx}>
+              <td>{player.id}</td>
               <td>{player.name}</td>
               <td>{player.email}</td>
             </tr>
