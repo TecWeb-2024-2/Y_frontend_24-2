@@ -39,7 +39,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
     } else {
       const damage = calculateDamage(defenderPiece, attackerPiece);
       setAttackerHealth((prev) => Math.max(prev - damage, 0)); // Actualiza HP del atacante
-      setMessage(`${defenderType} contraatacó y causó ${damage} de daño 🛡️`);
+      setMessage(`${defenderPiece.typeShow}  ${defenderPiece.colorShow} contraatacó y causó ${damage} de daño 🛡️`);
       setTurn('attacker');
     }
   };
