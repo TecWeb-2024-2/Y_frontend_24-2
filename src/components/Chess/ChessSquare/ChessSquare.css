@@ -71,9 +71,8 @@
 
 .piece {
   z-index: 2;                      /* Asegurar que las piezas estén por encima */
-  position: relative;
-  image-rendering: pixelated;
   will-change: transform;          /* Preparar para transformaciones */
+  image-rendering: pixelated;
   transition: transform 0.2s ease;
 }
 

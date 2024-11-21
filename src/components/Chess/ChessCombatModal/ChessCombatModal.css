@@ -4,7 +4,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.7);
+    background: rgba(0, 0, 0, 0.8);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -12,108 +12,84 @@
   }
   
   .combat-modal {
-    background-color: #2e2e2e;
-    border-radius: 12px;
-    padding: 1vw;
-    max-width: 40vw;
-    width: 100%;
+    background: #222;
+    border: 4px solid #444;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.7);
+    width: 90%;
+    max-width: 800px;
+    padding: 20px;
+    color: #fff;
     text-align: center;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  }
+  
+  .combat-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     position: relative;
-    animation: fadeIn 0.5s ease-in-out;
+    transition: all 0.5s ease;
   }
   
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-      transform: scale(0.95);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
+  .combat-area.swapped .attacker {
+    order: 2;
   }
   
-  .combat-modal h2 {
-    font-size: 3.5vw;
-    color: #ffcc00;
-    margin-bottom: 2vw;
-    font-family: 'Impact', sans-serif;
-    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+  .combat-area.swapped .defender {
+    order: 1;
   }
   
-  .combat-message {
-    font-size: 1.5vw;
-    color: #fff;
-    margin-bottom: 2vw;
-    font-style: italic;
-    text-align: center;
-  }
-  
-  .combat-stats {
+  .combatant {
+    width: 40%;
     display: flex;
-    justify-content: space-around;
-    margin-bottom: 2vw;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
   }
   
-  .combat-participant {
-    background-color: #444;
-    padding: 1vw;
-    border-radius: 8px;
-    width: 45%;
-    color: #fff;
-    text-align: left;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  .piece-3d {
+    transform: perspective(500px) rotateX(20deg);
+    transform: scale(3);
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.6));
+    transition: transform 0.3s ease;
+    will-change: transform;          /* Preparar para transformaciones */
+    image-rendering: pixelated;
+    z-index: 0;
   }
   
-  .combat-participant.active {
-    border: 0.3vw solid #ffcc00;
-  }
-  
-  .combat-actions {
-    margin-top: 20px;
-    display: flex;
-    justify-content: space-evenly;
+  .piece-3d:hover {
+    transform: perspective(500px) rotateX(0deg) scale(3.1);
   }
   
   .combat-button {
-    padding: 1vw 2vw;
-    font-size: 1.5vw;
+    background: #555;
     border: none;
-    border-radius: 8px;
+    padding: 10px 20px;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 1rem;
     cursor: pointer;
-    transition: transform 0.2s;
+    transition: background 0.3s;
   }
   
-  .combat-button:hover {
-    transform: scale(1.1);
+  .combat-button.attack-button:hover {
+    background: #d32f2f;
   }
   
-  .attack-button {
-    background-color: #ff5722;
-    color: #fff;
+  .combat-button.exit-button:hover {
+    background: #444;
   }
   
-  .exit-button {
-    background-color: #9e9e9e;
-    color: #fff;
+  .combat-message {
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    font-style: italic;
   }
   
-  .combat-result {
-    margin-top: 1vw;
-    color: #ffcc00;
-    font-size: 1.5vw;
-    font-weight: bold;
-    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+  .combat-actions {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    z-index: 2; /* Asegura que los botones estén sobre las piezas */
+    position: relative;
   }
-  
-  .combat-participant h3,
-  .combat-participant p {
-    margin: 0.5vw 0;
-  }
-  
-  .combat-stats p {
-    font-size: 1.2vw;
-    margin-bottom: 5px;
-  }
-  

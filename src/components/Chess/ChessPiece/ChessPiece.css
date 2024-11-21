@@ -7,6 +7,14 @@
     transform: scale(1.1);
 }
 
+.modal_piece {
+    image-rendering: pixelated;
+    position: relative;                                    /* Cambia el comportamiento según el diseño del modal */
+    transform: scale(1.5);                                 /* Ajusta el tamaño si es necesario */
+    filter: drop-shadow(0px 2px 5px rgba(0, 0, 0, 0.5)); /* Ejemplo de estilos únicos */
+}
+
+
 .knight_white {
     width: 15vw;
     height: 15vw;

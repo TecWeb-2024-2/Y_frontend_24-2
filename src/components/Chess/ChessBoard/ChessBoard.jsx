@@ -368,12 +368,13 @@ const ChessBoard = () => {
       >
         {piece && (
           <Piece
-            color={piece.color}
-            piece={piece.type}
-            row={row}
-            col={col}
-            spriteRow={1}
-            spriteCol={1}
+          color={piece.color}
+          piece={piece.type}
+          row={row}
+          col={col}
+          spriteRow={1}
+          spriteCol={1}
+          className="piece" // Clase específica para el tablero
           />
         )}
       </ChessSquare>
