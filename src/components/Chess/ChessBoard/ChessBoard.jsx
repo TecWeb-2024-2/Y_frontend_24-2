@@ -1,9 +1,9 @@
 import { playSelectionSound, playCaptureSound } from '../../../utils/soundPieces';
+import { messageAlertAndMovement } from './utils';
 import React, { useState, useEffect } from 'react';
 import ChessSquare from '../ChessSquare/ChessSquare';
 import Piece from '../ChessPiece/ChessPiece';
 import initialLocations from '../../../data/initialLocations.json';
-import Swal from "sweetalert2";
 import './ChessBoard.css';
 
 
@@ -39,6 +39,8 @@ const ChessBoard = () => {
   const [stageTurn, setStageTurn] = useState(0);                    // Etapa del turno
   const [validMoves, setValidMoves] = useState([]);                 // Casillas válidas para el movimiento
   const [message, setMessage] = useState(null);                     // Estado para el mensaje de alerta
+  const [selectedPiece, setSelectedPiece] = useState(null);         // Variable de estado para guardar la pieza seleccionada
+
 
   /*
   * VARIABLES
@@ -239,59 +241,33 @@ const ChessBoard = () => {
         console.log(`Casilla deseleccionada (${columns[col]}, ${Math.abs(8 - row)})`);
         setSelectedSquare(null);
         setValidMoves([]); // Limpiar el resaltado
+        setSelectedPiece(null); // Limpiar la pieza seleccionada
         return;
       }
   
       // Si la casilla destino está en los movimientos válidos, mover la pieza
       if (validMoves.some(move => move.row === row && move.col === col)) {
         const selectedMove = validMoves.find(move => move.row === row && move.col === col);
-      
+  
         // Verifica si la casilla destino tiene un rey
-        const targetPiece = board[row][col]; // Asegúrate de que `board` contiene las piezas en cada casilla.
-        if (targetPiece?.type === "king") {
-          // Alerta de confirmación antes de capturar al rey
-          Swal.fire({
-            title: "¡Advertencia!",
-            text: "¿Estás seguro de enfrentarte a la bestia del juego?",
-            icon: "warning",
-            showCancelButton: true,
-            confirmButtonText: "Sí, enfrentaré al rey",
-            cancelButtonText: "No, mejor no"
-          }).then(result => {
-            if (result.isConfirmed) {
-              console.log(`Movimiento válido: (${columns[selectedCol]}, ${Math.abs(8 - selectedRow)}) -> (${columns[col]}, ${Math.abs(8 - row)})`);
-              movePiece(selectedRow, selectedCol, row, col);
-              setSelectedSquare(null);
-              setMovements(movements + 1);                 // Actualizar turno
-              if (selectedMove.isCapture) {
-                playCaptureSound(piece.type, piece.color); // Sonido de captura
-              }
-              setValidMoves([]);                           // Limpiar el resaltado después del movimiento
-            } else {
-              // Cancelar movimiento
-              setValidMoves([]); 
-            }
-          });
-      
-          return; // Salir de la función hasta que se confirme o cancele
-        }
-      
-        // Si no es el rey, proceder normalmente
-        console.log(`Movimiento válido: (${columns[selectedCol]}, ${Math.abs(8 - selectedRow)}) -> (${columns[col]}, ${Math.abs(8 - row)})`);
-        movePiece(selectedRow, selectedCol, row, col);
-        if (selectedMove.isCapture) {
-          playCaptureSound(); // Sonido de captura
-        }
-        setSelectedSquare(null);
-        setMovements(movements + 1); // Actualizar turno
-        setValidMoves([]); // Limpiar el resaltado después del movimiento
+        const targetPiece = board[row][col];
+        console.log("Pieza seleccionada:", selectedPiece); // Usamos selectedPiece, no 'piece'
+        console.log("Pieza objetivo:", targetPiece);
+
+        // Función que se encarga de mostrar alertas especiales de acuerdo al movimiento, 
+        // como captura de pieza, movimiento especial, etc.
+        messageAlertAndMovement(targetPiece, selectedPiece, selectedRow, selectedCol, row, col, 
+                     movePiece, setSelectedSquare, setSelectedPiece, setMovements, setValidMoves, 
+                     selectedMove, movements, columns);
+  
       }
   
       // Si no es un movimiento válido pero contiene una pieza válida, actualizar selección
       if (piece && piece.color === (isWhiteTurn() ? 'white' : 'black')) {
         console.log(`Nueva pieza seleccionada (${columns[col]}, ${Math.abs(8 - row)}): ${piece.type} (${piece.color})`);
-        playSelectionSound(piece.type, piece.color)
+        playSelectionSound(piece.type, piece.color);
         setSelectedSquare({ row, col });
+        setSelectedPiece(piece); // Guardamos la pieza seleccionada
         setValidMoves(getValidMoves(piece, row, col)); // Calcular movimientos válidos
         return;
       }
@@ -307,8 +283,9 @@ const ChessBoard = () => {
   
       if (isValidPiece) {
         console.log(`Casilla seleccionada (${columns[col]}, ${Math.abs(8 - row)}): ${piece.type} (${piece.color})`);
-        playSelectionSound(piece.type, piece.color)
+        playSelectionSound(piece.type, piece.color);
         setSelectedSquare({ row, col });
+        setSelectedPiece(piece); // Guardamos la pieza seleccionada
         setValidMoves(getValidMoves(piece, row, col)); // Mostrar los movimientos válidos
       } else {
         console.log(

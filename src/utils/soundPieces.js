@@ -33,7 +33,7 @@ export const playSelectionSound = (type, color) => {
 };
 
 // Sonido al capturar una pieza.
-export const playCaptureSound = (type, color) => {
+export const playCaptureSound = () => {
     const audioSelection = `../../../../assets/sounds/capture.mp3`;
     const audio = new Audio(audioSelection);
     audio.volume = 0.5;
