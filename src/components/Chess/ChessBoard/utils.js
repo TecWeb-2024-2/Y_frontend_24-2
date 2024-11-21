@@ -2,7 +2,7 @@ import { playCaptureSound } from '../../../utils/soundPieces';
 import Swal from "sweetalert2";
 
 export const messageAlertAndMovement = (targetPiece, selectedPiece, selectedRow, selectedCol, row, col, 
-  movePiece, setSelectedSquare, setSelectedPiece, setMovements, setValidMoves, selectedMove, movements, columns) => {
+  movePiece, setSelectedSquare, setSelectedPiece, setMovements, setValidMoves, selectedMove, movements, columns, startCombat, pieces) => {
     
   if (targetPiece?.type === "king") {
 
@@ -209,6 +209,10 @@ export const messageAlertAndMovement = (targetPiece, selectedPiece, selectedRow,
       }
     });
     return;                                                 // Salir de la función hasta que se confirme o cancele
+  } else if (targetPiece) {
+    console.log("Verificando función startCombat")
+    console.log(`${selectedPiece.type}`)
+    startCombat(selectedPiece, targetPiece);
   }
 
   console.log(`Movimiento válido: (${columns[selectedCol]}, ${Math.abs(8 - selectedRow)}) -> (${columns[col]}, ${Math.abs(8 - row)})`);

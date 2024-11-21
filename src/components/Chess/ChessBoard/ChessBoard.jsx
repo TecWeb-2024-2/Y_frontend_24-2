@@ -1,6 +1,7 @@
 import { playSelectionSound, playCaptureSound } from '../../../utils/soundPieces';
 import { messageAlertAndMovement } from './utils';
 import React, { useState, useEffect } from 'react';
+import CombatModal from '../ChessCombatModal/ChessCombatModal';
 import ChessSquare from '../ChessSquare/ChessSquare';
 import Piece from '../ChessPiece/ChessPiece';
 import initialLocations from '../../../data/initialLocations.json';
@@ -13,13 +14,12 @@ const ChessBoard = () => {
   * ESTADOS
   */
 
-  // Estado para manejar las piezas en el tablero
+  // Estado para manejar las piezas en el tablero.
   const [board, setBoard] = useState(() => {
     const initialBoard = Array(8)
       .fill(null)
       .map(() => Array(8).fill(null));
 
-    // Inicializar las piezas
     initialLocations.forEach(([color, piece, position]) => {
       const fullColor = color === 'w' ? 'white' : 'black';
       const row = 8 - parseInt(position[1], 10);                  // Convertir fila al índice
@@ -30,16 +30,32 @@ const ChessBoard = () => {
         isWhite: () => fullColor === 'white',
       };
     });
-
     return initialBoard;
   });
-  const [highlightedSquares, setHighlightedSquares] = useState([]); // Estado para manejar las casillas resaltadas
-  const [selectedSquare, setSelectedSquare] = useState(null);       // Estado para la casilla seleccionada
-  const [movements, setMovements] = useState(0);                    // Conteo de movimientos
-  const [stageTurn, setStageTurn] = useState(0);                    // Etapa del turno
-  const [validMoves, setValidMoves] = useState([]);                 // Casillas válidas para el movimiento
-  const [message, setMessage] = useState(null);                     // Estado para el mensaje de alerta
-  const [selectedPiece, setSelectedPiece] = useState(null);         // Variable de estado para guardar la pieza seleccionada
+
+  // Estado para almacenar atributos temporales de las piezas.
+  const [pieces, setPieces] = useState(() => {    
+    const piecesAtribute = {
+      "pawn":   { hp: 15,  attack: 5,  defense: 5,  specialAbility: true },
+      "knight": { hp: 50,  attack: 25, defense: 30, specialAbility: true },
+      "rook":   { hp: 100, attack: 5,  defense: 80, specialAbility: true },
+      "bishop": { hp: 30,  attack: 40, defense: 5,  specialAbility: true },
+      "queen":  { hp: 80,  attack: 35, defense: 40, specialAbility: true },
+      "king":   { hp: 70,  attack: 30, defense: 50, specialAbility: true }
+    };
+    return piecesAtribute;
+  }) 
+  const [combatModalVisible, setCombatModalVisible] = useState(false); // Estado para manejar el modal
+  const [attacker, setAttacker] = useState([null, null]);              // Estado para controlar el atacante
+  const [defender, setDefender] = useState([null, null]);              // Estado para controlar el defensor
+
+  const [highlightedSquares, setHighlightedSquares] = useState([]);   // Estado para manejar las casillas resaltadas
+  const [selectedSquare, setSelectedSquare] = useState(null);         // Estado para la casilla seleccionada
+  const [movements, setMovements] = useState(0);                      // Conteo de movimientos
+  const [stageTurn, setStageTurn] = useState(0);                      // Etapa del turno
+  const [validMoves, setValidMoves] = useState([]);                   // Casillas válidas para el movimiento
+  const [message, setMessage] = useState(null);                       // Estado para el mensaje de alerta
+  const [selectedPiece, setSelectedPiece] = useState(null);           // Variable de estado para guardar la pieza seleccionada
 
 
   /*
@@ -75,6 +91,15 @@ const ChessBoard = () => {
   // Obtener una pieza de una casilla
   const getPiece = (row, col) => {
     return board[row][col];
+  };
+
+  const startCombat = (attackerPiece, defenderPiece) => {
+    const attackerAttributes = [pieces[attackerPiece.type], attackerPiece.type];
+    const defenderAttributes = [pieces[defenderPiece.type], defenderPiece.type];
+  
+    setAttacker(attackerAttributes);
+    setDefender(defenderAttributes);
+    setCombatModalVisible(true);
   };
 
   // Mover una pieza en el tablero
@@ -258,7 +283,7 @@ const ChessBoard = () => {
         // como captura de pieza, movimiento especial, etc.
         messageAlertAndMovement(targetPiece, selectedPiece, selectedRow, selectedCol, row, col, 
                      movePiece, setSelectedSquare, setSelectedPiece, setMovements, setValidMoves, 
-                     selectedMove, movements, columns);
+                     selectedMove, movements, columns, startCombat, pieces);
   
       }
   
@@ -353,7 +378,16 @@ const ChessBoard = () => {
       <div className="end left">8 7 6 5 4 3 2 1</div>
       <section className="chessboard">
         {renderBoard()}
-        {message && <div className="popup-message">{message}</div>} {/* Mover aquí */}
+        {message && <div className="popup-message">{message}</div>}
+        {combatModalVisible && 
+        <CombatModal 
+          attackerPiece={attacker[0]} 
+          attackerType= {attacker[1]}
+          defenderPiece={defender[0]}
+          defenderType= {defender[1]}
+          onClose={() => setCombatModalVisible(false)} 
+        />
+        }
       </section>
       <div className="end right">8 7 6 5 4 3 2 1</div>
       <div className="end bottom">a b c d e f g h</div>

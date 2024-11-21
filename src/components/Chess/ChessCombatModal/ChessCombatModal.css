@@ -1,0 +1,113 @@
+/* Fondo del overlay */
+.combat-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+  
+  /* Modal principal */
+  .combat-modal {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 0.5s ease-in-out;
+    max-width: 400px;
+    width: 90%;
+  }
+  
+  /* Títulos y texto */
+  .combat-modal h2 {
+    margin-bottom: 20px;
+    color: #333;
+  }
+  
+  .combat-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  
+  /* Participantes */
+  .combat-participant {
+    text-align: left;
+    width: 45%;
+  }
+  
+  .combat-participant.active {
+    border: 2px solid gold;
+    border-radius: 8px;
+    padding: 5px;
+    background-color: #fffbec;
+  }
+  
+  .combat-participant h3 {
+    margin: 5px 0;
+  }
+  
+  .combat-participant p {
+    margin: 0;
+    font-size: 16px;
+  }
+  
+  /* Botones */
+  .combat-actions {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 10px;
+  }
+  
+  .combat-button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+  }
+  
+  .attack-button {
+    background-color: #f05454;
+    color: white;
+  }
+  
+  .attack-button:hover {
+    background-color: #ff7171;
+  }
+  
+  .exit-button {
+    background-color: #6c757d;
+    color: white;
+  }
+  
+  .exit-button:hover {
+    background-color: #adb5bd;
+  }
+  
+  /* Resultado */
+  .combat-result {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+  }
+  
+  /* Animaciones */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  
