@@ -41,10 +41,7 @@ const Rooms = () => {
 
     try {
       const response = await axios.delete(`${backendURL}/rooms/${room_id}`, request_config);
-
-      if (response.status === 204) {
-        handleRooms();
-      }
+      handleRooms();
     }
     catch(error) {
       console.log(error)
