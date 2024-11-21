@@ -17,7 +17,7 @@ const Players = () => {
   const [players, setPlayers] = useState([]);
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
+  function handlePlayers() {
     setLoading(true);
     async function setAPIPlayers() {
       const response = await axios.get(`${backendURL}/players`, request_config);
@@ -25,7 +25,27 @@ const Players = () => {
       setLoading(false);
     }
     setAPIPlayers();
+  }
+
+  useEffect(() => {
+    handlePlayers();
   }, [])
+
+
+  async function deletePlayer(player_id) {
+    if (!confirm(`¿Realmente quieres eliminar al usuario ${player_id}?`)) return;
+
+    try {
+      const response = await axios.delete(`${backendURL}/players/${player_id}`, request_config);
+      console.log(response);
+      if (response.status === 204) {
+        handlePlayers();
+      }
+    }
+    catch(error) {
+      console.log(error)
+    }
+  }
 
 
   if (loading) {
@@ -53,6 +73,7 @@ const Players = () => {
               <td>{player.id}</td>
               <td>{player.name}</td>
               <td>{player.email}</td>
+              <td><button onClick={() => deletePlayer(player.id)}>Eliminar</button></td>
             </tr>
           )) }
         </tbody>

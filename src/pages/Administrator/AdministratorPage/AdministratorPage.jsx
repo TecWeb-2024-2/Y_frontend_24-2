@@ -2,6 +2,7 @@ import { useState } from 'react';
 import '../AdministratorStyle.css'
 import Players from '../../../components/Administrator/Players';
 import Rooms from '../../../components/Administrator/Rooms';
+import axios from 'axios';
 
 const AdministratorPage = () => {
   const [mainContent, setMainContent] = useState(true);
