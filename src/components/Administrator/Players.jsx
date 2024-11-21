@@ -47,8 +47,8 @@ const Players = () => {
         </thead>
 
         <tbody>
-          { players.map((player) => (
-            <tr>
+          { players.map((player, idx) => (
+            <tr key={idx}>
               <td>{player.name}</td>
               <td>{player.email}</td>
             </tr>

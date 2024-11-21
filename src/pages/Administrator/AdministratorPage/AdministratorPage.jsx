@@ -6,21 +6,31 @@ const AdministratorPage = () => {
   const [mainContent, setMainContent] = useState(true);
   const [displayJugadores, setDisplayJugadores] = useState(false);
   const [displaySalas, setDisplaySalas] = useState(false);
+  const [displayButtonKey, setDisplayButtonKey] = useState([
+    false,  // Jugadores
+    false   // Salas
+  ])
 
   const buttons = [
-    (<button key={0} className='panel_button' onClick={() => clickButton(setDisplayJugadores)}>Jugadores</button>),
-    (<button key={1} className='panel_button' onClick={() => clickButton(setDisplaySalas)}>Salas</button>)
+    (<button key={0} className='panel_button' onClick={() => clickButton(0)}>Jugadores</button>),
+    (<button key={1} className='panel_button' onClick={() => clickButton(1)}>Salas</button>)
   ]
 
 
-  function clickButton(setDisplay) {
+  function clickButton(key) {
     setMainContent(false);
-    setDisplay(true);
+    setDisplayButtonKey(prevState => prevState.map((bool, index) => index == key ? true : false));
+  }
+
+  function goToPanel() {
+    setDisplayButtonKey(prevState => prevState.map((bool) => false));
+    setMainContent(true);
   }
 
 
   return (
     <article className='vertical_container'>
+      <button onClick={goToPanel}>Panel</button>
       { mainContent && 
         <>
           <h1>Panel de administrador</h1>
@@ -33,7 +43,7 @@ const AdministratorPage = () => {
         </>
       }
 
-      { displayJugadores && 
+      { displayButtonKey[0] && 
         <>
           <h1>Jugadores</h1>
           <Players/>
