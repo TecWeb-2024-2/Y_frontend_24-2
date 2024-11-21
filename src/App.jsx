@@ -7,6 +7,8 @@ import AuthProvider from '../auth/AuthProvider'
 export const SessionContext = createContext(null);
 export const PathsContext = createContext(null);
 
+const adminPanel = '/akingdrez/administrator'
+const adminLogin = '/akingdrez/administrator/login'
 const aboutUsPath = '/nosotros';
 const rulesPath = '/rules';
 const guidePath = '/guide';
@@ -15,7 +17,8 @@ const loginPath = '/login';
 const registerPath = '/register';
 const gamePath = '/game';
 const roomPath = '/rooms/:id';
-const backendURL = 'https://y-backend-24-2.onrender.com';
+// const backendURL = 'https://y-backend-24-2.onrender.com';
+const backendURL = 'http://localhost:3000';
 
 function App() {
   const [userConnected, setUserConnected] = useState(false);
@@ -54,6 +57,8 @@ function App() {
     <AuthProvider>
       <SessionContext.Provider value={{ userConnected, setUserConnected, isRegisterOpen, openRegisterModal, closeRegisterModal, isLoginOpen, openLoginModal, closeLoginModal }}>
         <PathsContext.Provider value={{ 
+          adminPanel,
+          adminLogin,
           mainPagePath,
           loginPath,
           registerPath,
