@@ -1,3 +1,4 @@
+import '../AdministratorStyle.css'
 
 const AdministratorPage = () => {
   return (

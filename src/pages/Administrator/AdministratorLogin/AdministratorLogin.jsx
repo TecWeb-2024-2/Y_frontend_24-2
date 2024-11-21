@@ -2,6 +2,7 @@ import { useContext, useEffect, useState } from "react";
 import { PathsContext, SessionContext } from "../../../App";
 import axios from "axios";
 import { AuthContext } from "../../../../auth/AuthContext";
+import '../AdministratorStyle.css'
 
 
 const AdministratorLogin = () => {
@@ -33,6 +34,9 @@ const AdministratorLogin = () => {
 
     console.log("Apretaste el form");
 
+    const button = document.getElementById('submit_button');
+    button.disabled = true;
+
     try {
       const response = await axios.post(`${backendURL}/administrators/login`, {
         email,
@@ -52,21 +56,25 @@ const AdministratorLogin = () => {
         localStorage.setItem("admin_id", admin_id); // Guarda player_id en localStorage
         window.location.href = adminPanel; // Redirigimos a panel
       }
+      else {
+        button.disabled = false;
+      }
 
       console.log(response)
 
     } catch (error) {
       console.log("Error al iniciar sesión:", error);
+      button.disabled = false;
     }
   }
 
   return (
-    <>
-      <h1>Login Administrator</h1>
-      <p>Por favor ingrese credenciales</p>
+    <article className="vertical_container">
+      <h1>Bienvenido Administrator</h1>
+      <p>Por favor ingrese sus credenciales</p>
 
-      <form onSubmit={handleSubmit}>
-        <fieldset className="">
+      <form className="vertical_container" onSubmit={handleSubmit}>
+        <fieldset className="field">
           <input
             type="email"
             name='email'
@@ -77,7 +85,7 @@ const AdministratorLogin = () => {
           />
         </fieldset>
 
-        <fieldset className="">
+        <fieldset className="field">
           <input
             type="password"
             name='password'
@@ -86,11 +94,12 @@ const AdministratorLogin = () => {
             onChange={e => setPassword(e.target.value)}
             required
           />
+          <p>Al menos 6 caracteres</p>
         </fieldset>
 
-        <button type="submit">Login</button>
+        <button id="submit_button" type="submit">Login</button>
       </form>
-    </>
+    </article>
   )
 }
 
