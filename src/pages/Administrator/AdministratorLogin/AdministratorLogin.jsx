@@ -1,4 +1,4 @@
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { PathsContext, SessionContext } from "../../../App";
 import axios from "axios";
 import { AuthContext } from "../../../../auth/AuthContext";
@@ -10,10 +10,22 @@ const AdministratorLogin = () => {
     backendURL
   } = useContext(PathsContext);
   const { setUserConnected } = useContext(SessionContext);
-  const {token, setToken} = useContext(AuthContext);
+  const {
+    token, 
+    setToken,
+    logout
+  } = useContext(AuthContext);
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+
+  // Cerrar sesión al entrar al login
+  useEffect(() => {
+    logout();
+    localStorage.removeItem("player_id");
+    localStorage.removeItem("admin_id");
+    setUserConnected(false);
+  }, [])
 
   
   const handleSubmit = async (event) => {
