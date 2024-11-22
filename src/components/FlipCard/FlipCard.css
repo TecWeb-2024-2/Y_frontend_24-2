@@ -23,8 +23,9 @@
     height: 100%;
     backface-visibility: hidden;
     background-color: #6A6333;
-    background-image: url('https://freepngimg.com/save/158370-battle-chess-pieces-free-download-image/1200x400');
-    background-size: 600% 200%;
+    background-image: url('/public/pieces/CardPieces.png');
+    image-rendering: pixelated;
+    background-size: 200% 600%;
     border-radius: 30px;
     color: #333;
     font-size: 1vw;
@@ -36,11 +37,20 @@
     width: 100%;
     height: 100%;
     backface-visibility: hidden;
-    background: #836C6C;
+    background-color: #836C6C;
+    background-image: url('/public/pieces/CardPieces.png');
+    image-rendering: pixelated;
+    background-size: 200% 600%;
     color: #FFF;
     border-radius: 30px;
     transform: rotateY(180deg);
     font-size: 1.5vh;
+}
+.theback div {
+    width: inherit;
+    height: inherit;
+    border-radius: inherit;
+    background-color: #00000050;
 }
 
 .theback li ul {
