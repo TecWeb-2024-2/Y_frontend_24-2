@@ -116,9 +116,24 @@
   .combat-button.attack-button {
     background: #d32f2f;
   }
-  
   .combat-button.attack-button:hover {
     background: #c62828;
+    transform: translateY(-2px);
+  }
+
+  .combat-button.resilience-button {
+    background: #224bff;
+  }
+  .combat-button.resilience-button:hover {
+    background: #2a30c6;
+    transform: translateY(-2px);
+  }
+
+  .combat-button.breaker-button {
+    background: #857a14;
+  }
+  .combat-button.breaker-button:hover {
+    background: #726912;
     transform: translateY(-2px);
   }
   
