@@ -4,25 +4,25 @@ import './ChessCombatModal.css';
 
 const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
   const [message, setMessage] = useState(`${attackerPiece.typeShow} ${attackerPiece.colorShow} inició el combate con un golpe sorpresa 🎯`);
-  const [turn, setTurn] = useState('attacker');                                // Determina de quién es el turno
-  const [attackerHealth, setAttackerHealth] = useState(attackerPiece.hp);      // Controla vida del atacante
-  const [defenderHealth, setDefenderHealth] = useState(defenderPiece.hp);      // Controla vida del defensor
-  const [attackerDefenseBuff, setAttackerDefenseBuff] = useState(0);           // Buff de defensa del atacante
-  const [defenderDefenseBuff, setDefenderDefenseBuff] = useState(0);           // Buff de defensa del defensor
-  const [attackerResilienceUsed, setAttackerResilienceUsed] = useState(false); // Controla uso de Resiliencia
-  const [defenderResilienceUsed, setDefenderResilienceUsed] = useState(false); // Controla uso de Resiliencia
-  const [attackerBreakerUsed, setAttackerBreakerUsed] = useState(false);       // Controla uso de Quebranta hombres
-  const [defenderBreakerUsed, setDefenderBreakerUsed] = useState(false);       // Controla uso de Quebranta hombres
+  const [turn, setTurn] = useState('attacker');                                        // Determina de quién es el turno
+  const [turnCount, setTurnCount] = useState(1)                                        // Contador de turnos
+  const [attackerHealth, setAttackerHealth] = useState(attackerPiece.hp);              // Controla vida del atacante
+  const [defenderHealth, setDefenderHealth] = useState(defenderPiece.hp);              // Controla vida del defensor
+  const [attackerDefense, setAttackerDefense] = useState(attackerPiece.defense)        // Controla la defensa del atacante
+  const [defenderDefense, setDefenderDefense] = useState(defenderPiece.defense)        // Controla la defensa del defensor
+  const [attackerResilienceUsed, setAttackerResilienceUsed] = useState([false, null]); // Controla uso de Resiliencia
+  const [defenderResilienceUsed, setDefenderResilienceUsed] = useState([false, null]); // Controla uso de Resiliencia
+  const [attackerBreakerUsed, setAttackerBreakerUsed] = useState([false, null]);       // Controla uso de Quebranta hombres
+  const [defenderBreakerUsed, setDefenderBreakerUsed] = useState([false, null]);       // Controla uso de Quebranta hombres
 
   // Calcula daño basado en la fórmula proporcionada
-  const calculateDamage = (attacker, defender, defenderBuff) => {
-    const defense = defender.defense + defenderBuff;
-    return Math.round(attacker.attack * (1 - defense / (defense + 100)));
+  const calculateDamage = (attacker, defender) => {
+    return Math.round(attacker.attack * (1 - defender.defense / (defender.defense + 100)));
   };
 
   // Golpe inicial del atacante
   useEffect(() => {
-    const initialDamage = calculateDamage(attackerPiece, defenderPiece, defenderDefenseBuff);
+    const initialDamage = calculateDamage(attackerPiece, defenderPiece);
     setDefenderHealth((prev) => Math.max(prev - initialDamage, 0)); // Aplica daño al defensor
     setMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} causó ${initialDamage} de daño con un golpe inicial ⚡`);
   }, []);
@@ -38,47 +38,76 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
   // Manejo del ataque
   const handleAttack = () => {
     if (turn === 'attacker') {
-      const damage = calculateDamage(attackerPiece, defenderPiece, defenderDefenseBuff);
+      const damage = calculateDamage(attackerPiece, defenderPiece);
       setDefenderHealth((prev) => Math.max(prev - damage, 0)); // Actualiza HP del defensor
       setMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} atacó y causó ${damage} de daño ⚔️`);
       setTurn('defender');
     } else {
-      const damage = calculateDamage(defenderPiece, attackerPiece, attackerDefenseBuff);
+      const damage = calculateDamage(defenderPiece, attackerPiece);
       setAttackerHealth((prev) => Math.max(prev - damage, 0)); // Actualiza HP del atacante
       setMessage(`${defenderPiece.typeShow} ${defenderPiece.colorShow} contraatacó y causó ${damage} de daño 🛡️`);
       setTurn('attacker');
     }
+    console.log(`Atacando, aumentaré el turno: ${turnCount}`)
+    setTurnCount((prev) => prev + 1); // Incrementamos el contador de turnos
   };
 
   // Manejo de Resiliencia
   const handleResilience = () => {
-    if (turn === 'attacker' && !attackerResilienceUsed) {
-      setAttackerDefenseBuff(15); // Aumenta defensa 15%
-      setAttackerResilienceUsed(true);
+    if (turn === 'attacker' && !attackerResilienceUsed[0]) {
+      setAttackerDefense(Math.floor(attackerDefense * 1.15));  // Aumenta defensa 15%
+      setAttackerResilienceUsed([true, turnCount]);            // Habilidad es activada, y guarda el turno de activación.
       setMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} usó Resiliencia y aumentó su defensa 🛡️`);
       setTurn('defender');
-    } else if (turn === 'defender' && !defenderResilienceUsed) {
-      setDefenderDefenseBuff(15); // Aumenta defensa 15%
-      setDefenderResilienceUsed(true);
+    } else if (turn === 'defender' && !defenderResilienceUsed[0]) {
+      setDefenderDefense(Math.floor(defenderDefense * 1.15));  // Aumenta defensa 15%
+      setDefenderResilienceUsed([true, turnCount]);            // Habilidad es activada, y guarda el turno de activación.
       setMessage(`${defenderPiece.typeShow} ${defenderPiece.colorShow} usó Resiliencia y aumentó su defensa 🛡️`);
       setTurn('attacker');
     }
+    setTurnCount((prev) => prev + 1);
   };
 
   // Manejo de Quebranta hombres
   const handleBreaker = () => {
-    if (turn === 'attacker' && !attackerBreakerUsed) {
-      setDefenderDefenseBuff((prev) => prev - 15); // Reduce defensa del defensor
-      setAttackerBreakerUsed(true);
+    if (turn === 'attacker' && !attackerBreakerUsed[0]) {
+      setDefenderDefense(Math.floor(defenderDefense * 0.85));  // Reduce defensa del defensor 15%
+      setAttackerBreakerUsed([true, turnCount]);               // Habilidad es activada, y guarda el turno de activación.
       setMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} usó Quebranta hombres y redujo la defensa del enemigo 🪓`);
       setTurn('defender');
-    } else if (turn === 'defender' && !defenderBreakerUsed) {
-      setAttackerDefenseBuff((prev) => prev - 15); // Reduce defensa del atacante
-      setDefenderBreakerUsed(true);
+    } else if (turn === 'defender' && !defenderBreakerUsed[0]) {
+      setAttackerDefense(Math.floor(attackerDefense * 0.85));  // Reduce defensa del atacante 15%
+      setDefenderBreakerUsed([true, turnCount]);               // Habilidad es activada, y guarda el turno de activación.
       setMessage(`${defenderPiece.typeShow} ${defenderPiece.colorShow} usó Quebranta hombres y redujo la defensa del enemigo 🪓`);
       setTurn('attacker');
     }
+    setTurnCount((prev) => prev + 1);
   };
+
+  // Resetea los efectos de las habilidades temporales.
+  useEffect(() => {
+    if (turnCount - attackerResilienceUsed[1] > 4) {
+      // Si el Quebranta Hombres del defensor está activa, y fue activada turnos después.
+      // if (!defenderBreakerUsed[0] && (defenderBreakerUsed[1] > attackerResilienceUsed[1])){
+      // }
+      setAttackerDefense(attackerPiece.defense);
+    }
+    if (turnCount - defenderResilienceUsed[1] > 4) {
+      setDefenderDefense(defenderPiece.defense);
+    }
+    if (turnCount - attackerBreakerUsed[1] > 4) {
+      // Si la Resiliencia del defensor está activa, y fue activada turnos después.
+      if (!defenderResilienceUsed[0] && (defenderResilienceUsed[1] > attackerBreakerUsed[1])) {
+        setDefenderDefense(defenderPiece.defense);
+      }
+    }
+    if (turnCount - defenderBreakerUsed[1] > 4) {
+      // Si la Resiliencia del atacante está activa, y fue activada turnos después.
+      if (!attackerResilienceUsed[0] && (attackerResilienceUsed[1] >defenderBreakerUsed[1])) {
+        setAttackerDefense(attackerPiece.defense);
+      }
+    }
+  }, [turnCount]);
 
   return (
     <div className="combat-modal-overlay">
@@ -108,7 +137,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
               </div>
               <div className="combat-stat">
                 <span>Defensa:</span>
-                <span>{attackerPiece.defense + attackerDefenseBuff}</span>
+                <span>{attackerDefense}</span>
               </div>
             </div>
           </div>
@@ -133,7 +162,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
               </div>
               <div className="combat-stat">
                 <span>Defensa:</span>
-                <span>{defenderPiece.defense + defenderDefenseBuff}</span>
+                <span>{defenderDefense}</span>
               </div>
             </div>
           </div>
@@ -148,8 +177,8 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
               className="combat-button resilience-button"
               onClick={handleResilience}
               disabled={
-                (turn === 'attacker' && attackerResilienceUsed) ||
-                (turn === 'defender' && defenderResilienceUsed)
+                (turn === 'attacker' && attackerResilienceUsed[0]) ||
+                (turn === 'defender' && defenderResilienceUsed[0])
               }
             >
               🛡️ Resiliencia
@@ -158,8 +187,8 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
               className="combat-button breaker-button"
               onClick={handleBreaker}
               disabled={
-                (turn === 'attacker' && attackerBreakerUsed) ||
-                (turn === 'defender' && defenderBreakerUsed)
+                (turn === 'attacker' && attackerBreakerUsed[0]) ||
+                (turn === 'defender' && defenderBreakerUsed[0])
               }
             >
               ⚒️ Quebranta hombres
