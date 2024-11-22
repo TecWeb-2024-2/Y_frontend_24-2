@@ -1,0 +1,190 @@
+.combat-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Fondo oscuro con transparencia */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+  }
+  
+  .combat-modal {
+    background: linear-gradient(145deg, #2c2f36, #333d46); /* Fondo elegante */
+    border: 4px solid #c29b6a; /* Borde dorado */
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5); /* Sombra ligera */
+    width: 70%; /* Reduce el ancho general */
+    max-width: 600px; /* Limita el tamaño máximo */
+    padding: 20px; /* Reduce el espacio interno */
+    color: #fff;
+    text-align: center;
+    font-family: 'Georgia', serif; /* Fuente royal */
+  }
+  
+  
+  .combat-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.5s ease;
+  }
+  
+  
+  .combat-area.swapped .attacker {
+    order: 2;
+  }
+  
+  .combat-area.swapped .defender {
+    order: 1;
+  }
+  
+  .combatant {
+    width: 35vw; /* Contenedor más compacto */
+    max-width: 40%; /* Ajusta el tamaño máximo */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5vh; /* Espaciado reducido */
+  }
+
+  .piece-3d-container {
+    width: 15vw; /* Define el espacio fijo para cada sprite */
+    height: 15vw; /* Asegura que el div sea cuadrado */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative; /* Permite posicionar el sprite con flexibilidad */
+    background: transparent; /* Fondo opcional para depuración o estética */
+    overflow: hidden; /* Asegura que el sprite no se salga del contenedor */
+    image-rendering: pixelated;
+  }
+
+  .piece-3d:hover {
+    transform: scale(1.7); /* Escala al pasar el cursor */
+  }
+  
+  .combat-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    background: #242a33;
+    border-radius: 12px;
+    border: 2px solid #c29b6a;
+    width: 100%;
+  }
+  
+  .combat-stat {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.1rem;
+    color: #fff;
+    padding: 8px 0;
+    border-bottom: 1px solid #444;
+  }
+  
+  .combat-stat span {
+    font-weight: bold;
+    color: #c29b6a; /* Color dorado para detalles */
+  }
+  
+  .combat-actions {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    z-index: 2;
+    position: relative;
+    margin-top: 20px;
+  }
+  
+  .combat-button {
+    background: #a57c40; /* Un tono dorado brillante */
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s ease;
+  }
+  
+  .combat-button.attack-button {
+    background: #d32f2f;
+  }
+  
+  .combat-button.attack-button:hover {
+    background: #c62828;
+    transform: translateY(-2px);
+  }
+  
+  .combat-button.exit-button {
+    background: #616161;
+  }
+  
+  .combat-button.exit-button:hover {
+    background: #555;
+    transform: translateY(-2px);
+  }
+  
+  .combat-message {
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: #c29b6a;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  }
+  
+  .combat-actions {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    z-index: 2;
+    position: relative;
+  }
+  
+  .combat-stats .combat-stat:hover {
+    background-color: #444; /* Resaltar estadísticas al pasar el mouse */
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  
+  /* Agregar algunos efectos de hover para las piezas */
+  .piece-3d:hover {
+    filter: brightness(1.2);
+    transform: scale(1.2);
+  }
+  
+  .piece-3d.attacker {
+    transform: scale(2.2) rotateX(25deg); /* Aumenta un poco el tamaño para el atacante */
+  }
+  
+  .piece-3d.defender {
+    transform: scale(2.2) rotateX(15deg); /* Defensores un poco más pequeños */
+  }
+  
+  .combat-result {
+    font-size: 1.5vw;
+    padding-top: 2vw;
+  }
+
+@media (max-width: 768px) {
+    .combat-modal {
+        width: 85%;       /* Modal más pequeño en pantallas pequeñas */
+        max-width: 500px;
+        padding: 15px;    /* Espaciado más compacto */
+    }
+
+    .piece-3d-container {
+        width: 18vw;
+        height: 18vw;
+    }
+
+        .piece-3d {
+        width: 14vw;
+    }
+}

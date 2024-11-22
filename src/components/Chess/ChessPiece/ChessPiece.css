@@ -1,9 +1,18 @@
 .piece {
-    /* border: 1px solid #000; */
     position: absolute;
     pointer-events: none; /* Evita interferir con el clic en la casilla */
+    transform: scale(1.05);
     image-rendering: pixelated;
+    transform: scale(1.1);
 }
+
+.modal_piece {
+    image-rendering: pixelated;
+    position: relative;                                    /* Cambia el comportamiento según el diseño del modal */
+    transform: scale(1.5);                                 /* Ajusta el tamaño si es necesario */
+    filter: drop-shadow(0px 2px 5px rgba(0, 0, 0, 0.5)); /* Ejemplo de estilos únicos */
+}
+
 
 .knight_white {
     width: 15vw;
@@ -18,6 +27,7 @@
 }
 
 .pawn_white {
+    margin-bottom: 0.9vw;
     background-size: 1100% 870%;
     width: 18vw;
     height: 18vw;
@@ -55,33 +65,31 @@
 
 
 .king_white {
-    background-size: 800% 100%;
-    width: 19vw;
-    height: 9vw;
-    transform: scale(1.2) translateY(-28%);
+    margin-bottom: 1.1vw;
+    background-size: 800% 70%;
+    width: 21vw;
+    height: 15vw;
     filter: drop-shadow(0.2vw 0.2vw 0 black) drop-shadow(-1px -1px 0 black);
 }
 
 .king_black {
-    background-size: 1000% 150%;
+    background-size: 1000% 95%;
     width: 19vw;
-    height: 9vw;
-    transform: scale(1.2) translateY(-28%);
+    height: 18vw;
     filter: drop-shadow(0.2vw 0.2vw 0 black) drop-shadow(-1px -1px 0 black);
 }
 
 .queen_white {
-    background-size: 800% 1200%;
-    width: 7vw;
-    height: 8vw;
-    transform: scale(1.2);
+    margin-bottom: 0.5vw;
+    background-size: 800% 1290%;
+    width: 8vw;
+    height: 9vw;
     filter: drop-shadow(0.1vw 0.2vw 0 black) drop-shadow(-1px 0px 0 black);
 }
 
 .queen_black {
     background-size: 1050% 93%;
-    width: 10vw;
-    height: 11vw;
-    transform: scale(1.8);
+    width: 16vw;
+    height: 19vw;
     filter: drop-shadow(0.1vw 0.2vw 0 black) drop-shadow(-1px 0px 0 black);
 }

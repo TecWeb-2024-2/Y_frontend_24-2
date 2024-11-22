@@ -1,10 +1,10 @@
 [
-    ["w", "knight", "b8"], ["w", "knight", "g8"], ["w", "rook", "a8"], ["w", "rook", "h8"],
-    ["w", "bishop", "c8"], ["w", "bishop", "f8"], ["w", "king", "e8"], ["w", "queen", "d8"],
-    ["w", "pawn", "a7"],   ["w", "pawn", "b7"],   ["w", "pawn", "c7"], ["w", "pawn", "d7"],
-    ["w", "pawn", "e7"],   ["w", "pawn", "f7"],   ["w", "pawn", "g7"], ["w", "pawn", "h7"],
-    ["b", "knight", "b1"], ["b", "knight", "g1"], ["b", "rook", "a1"], ["b", "rook", "h1"],
-    ["b", "bishop", "c1"], ["b", "bishop", "f1"], ["b", "king", "e1"], ["b", "queen", "d1"],
-    ["b", "pawn", "a2"],   ["b", "pawn", "b2"],   ["b", "pawn", "c2"], ["b", "pawn", "d2"],
-    ["b", "pawn", "e2"],   ["b", "pawn", "f2"],   ["b", "pawn", "g2"], ["b", "pawn", "h2"]
+    ["w", "knight", "b1"], ["w", "knight", "g1"], ["w", "rook", "a1"], ["w", "rook", "h1"],
+    ["w", "bishop", "c1"], ["w", "bishop", "f1"], ["w", "king", "e1"], ["w", "queen", "d1"],
+    ["w", "pawn", "a2"],   ["w", "pawn", "b2"],   ["w", "pawn", "c2"], ["w", "pawn", "d2"],
+    ["w", "pawn", "e2"],   ["w", "pawn", "f2"],   ["w", "pawn", "g2"], ["w", "pawn", "h2"],
+    ["b", "knight", "b8"], ["b", "knight", "g8"], ["b", "rook", "a8"], ["b", "rook", "h8"],
+    ["b", "bishop", "c8"], ["b", "bishop", "f8"], ["b", "king", "e8"], ["b", "queen", "d8"],
+    ["b", "pawn", "a7"],   ["b", "pawn", "b7"],   ["b", "pawn", "c7"], ["b", "pawn", "d7"],
+    ["b", "pawn", "e7"],   ["b", "pawn", "f7"],   ["b", "pawn", "g7"], ["b", "pawn", "h7"]
 ]
