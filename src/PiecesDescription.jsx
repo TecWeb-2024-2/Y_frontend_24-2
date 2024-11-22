@@ -1,6 +1,6 @@
 
 const pieces_description = [
-    [100, <p>
+    [0, <p>
     {/* Peon */}
     <li>
         <h3>Peón</h3>
@@ -29,7 +29,7 @@ const pieces_description = [
     </li>
     </p>],
 
-    [400, <p>
+    [100, <p>
     {/* Alfil */}
     <li>
         <h3>Alfíl</h3>
@@ -56,7 +56,7 @@ const pieces_description = [
     </li>
     </p>],
 
-    [300, <p>
+    [200, <p>
     {/* Caballo */}
     <li>
         <h3>Caballo</h3>
@@ -83,7 +83,7 @@ const pieces_description = [
     </li>
     </p>],
 
-    [0, <p>
+    [300, <p>
     {/* Rey */}
     <li>
         <h3>Rey</h3>
@@ -111,7 +111,7 @@ const pieces_description = [
     </li>
     </p>],
 
-    [500, <p>
+    [400, <p>
     {/* Reina */}
     <li>
         <h3>Reina</h3>
@@ -139,7 +139,7 @@ const pieces_description = [
     </li>
     </p>],
 
-    [200, <p>
+    [500, <p>
     {/* Torre */}
     <li>
         <h3>Torre</h3>
