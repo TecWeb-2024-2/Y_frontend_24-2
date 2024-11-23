@@ -55,12 +55,12 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
   // Manejo de Resiliencia
   const handleResilience = () => {
     if (turn === 'attacker' && !attackerResilienceUsed[0]) {
-      setAttackerDefense(Math.floor(attackerDefense * 1.15));  // Aumenta defensa 15%
+      setAttackerDefense(Math.ceil(attackerDefense * 1.15));  // Aumenta defensa 15%
       setAttackerResilienceUsed([true, turnCount]);            // Habilidad es activada, y guarda el turno de activación.
       setMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} usó Resiliencia y aumentó su defensa 🛡️`);
       setTurn('defender');
     } else if (turn === 'defender' && !defenderResilienceUsed[0]) {
-      setDefenderDefense(Math.floor(defenderDefense * 1.15));  // Aumenta defensa 15%
+      setDefenderDefense(Math.ceil(defenderDefense * 1.15));  // Aumenta defensa 15%
       setDefenderResilienceUsed([true, turnCount]);            // Habilidad es activada, y guarda el turno de activación.
       setMessage(`${defenderPiece.typeShow} ${defenderPiece.colorShow} usó Resiliencia y aumentó su defensa 🛡️`);
       setTurn('attacker');
@@ -96,7 +96,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
       setDefenderDefense(defenderPiece.defense);
     }
     if (turnCount - attackerBreakerUsed[1] > 4) {
-      // Si la Resiliencia del defensor está activa, y fue activada turnos después.
+      // Si la Resiliencia del defensor está activa, y fue activada turnos después.}
       if (!defenderResilienceUsed[0] && (defenderResilienceUsed[1] > attackerBreakerUsed[1])) {
         setDefenderDefense(defenderPiece.defense);
       }
