@@ -111,9 +111,11 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
 
   return (
     <div className="combat-modal-overlay">
-      <h2>⚔️ ¡Batalla épica! ⚔️</h2>
-      <p className="combat-message">{message}</p>
-      <div className="combat-modal">
+      <div className="initial-message-container">
+        <h2>⚔️ ¡Batalla épica! ⚔️</h2>
+        {/* <p className="combat-message">{message}</p> */}
+      </div>
+      <div className="grid-combat-modal">
         
         <div className="grid-item attacker">
           <h3>Atacante: {attackerPiece.typeShow} {attackerPiece.colorShow}</h3>

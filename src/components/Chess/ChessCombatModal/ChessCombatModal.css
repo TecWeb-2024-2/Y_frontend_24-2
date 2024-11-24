@@ -12,23 +12,21 @@
   z-index: 9999;
 }
 
-.combat-modal {
+.grid-combat-modal {
   background-color: #eee;
   /* background-image: url('../../../../background/horse-6145956_1280.jpg'); */
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   grid-template-rows:    repeat(2, 1fr);
-  gap: 0.5vw;
-  max-height: 80%;
+  height: 70%;
+  width: 50%;
 }
 
 .grid-item {
-  border: 1px #000 solid;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  max-height: 30vh;
 }
 
 
@@ -41,8 +39,10 @@
   grid-row: 2 / 3;    /* Última fila */
   display: flex;
   flex-direction: column;
-  justify-content: space-evenly;
-  padding-bottom: 6vw;
+  margin-bottom: 3vw;
+
+  /* justify-content: space-evenly;
+  padding-bottom: 4vw; */
 }
 
 .defender {
@@ -64,22 +64,46 @@
 */
 
 .piece-container {
-  /* display: flex;
-  flex-direction: column;
-  justify-content: end; */
-  /* max-height: 20vh; */
+  position: relative;
+  display: inline-block;
   image-rendering: pixelated;
 }
 
 .piece-attacker {
-  border: 1px #000 solid;
-  transform: scale(10);
-  max-height: 5vh;
+  transform: scale(6.5);
+  max-height: 5vw;
   max-width: 5vw;
+  display: block;
+  pointer-events: none;  /* De lo contrario el hover se activará antes */
+}
+
+.piece-container:hover {
+  transform: scale(1.1);
 }
 
 .piece-defender {
-  transform: scaleX(-1) scale(1.5);
+  /* border: 1px #000 solid; */
+  transform: scaleX(-1) scale(4.5);
+  max-height: 5vw;
+  max-width: 5vw;
+  pointer-events: none;
+}
+
+/* Casos específicos en piezas. */
+
+.piece-container .king_white {
+  /* border: 1px #000 solid; */
+  filter: drop-shadow(0 0 0 white) drop-shadow(0 0 0 rgb(0, 0, 0));
+  margin-top: 1vw;
+  max-height: 5vw;
+  max-width: 5vw;
+}
+
+.piece-container .king_black {
+  /* border: 1px #000 solid; */
+  filter: drop-shadow(0 0 0 white) drop-shadow(0 0 0 rgb(0, 0, 0));
+  max-height: 5vw;
+  max-width: 5vw;
 }
 
 /*
@@ -91,17 +115,17 @@
   cursor: pointer;
   font-size: 1vw;
   color: #fff;
-  background: linear-gradient(145deg, #837629, #333d466e);
+  background: linear-gradient(145deg, #000000a7, #333d4630);
   border-radius: 1vw 0vw 0vw 1vw;
   border-right: 0;
-  width: 80%;
-  height: 10%;
+  width: 14vw;
+  height: 2.3vw;
   padding: 0;
   z-index: 1;
 }
 
 .combat-button:hover {
-  background: linear-gradient(145deg, #54490aa7, #333d4630);
+  background: linear-gradient(145deg, #00000073, #333d4650);
   transform: scale(1.02);
   margin-right: 0.1vw;
 }
@@ -110,8 +134,19 @@
 * MENSAJES
 */
 
-.grid-item h3 {
+.initial-message-container {
+  background: linear-gradient(145deg, #000000a7, #333d4630);
+  /* border: 0.1vw #000 solid; */
+}
 
+.initial-message-container h2 {
+  font-size: 3vw;
+  color: #fff;
+}
+
+.grid-item h3 {
+  font-size: 1.5vw;
+  margin-bottom: 18px;
 }
 
 /* ... */
