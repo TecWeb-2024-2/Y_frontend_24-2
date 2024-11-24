@@ -4,6 +4,7 @@
     transform: scale(1.05);
     image-rendering: pixelated;
     transform: scale(1.1);
+    z-index: 0;
 }
 
 .modal_piece {

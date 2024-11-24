@@ -111,101 +111,70 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
 
   return (
     <div className="combat-modal-overlay">
+      <h2>⚔️ ¡Batalla épica! ⚔️</h2>
+      <p className="combat-message">{message}</p>
       <div className="combat-modal">
-        <h2>⚔️ ¡Batalla épica! ⚔️</h2>
-
-        <p className="combat-message">{message}</p>
-
-        <div className="combat-area">
-          <div className={`combatant ${turn === 'attacker' ? 'active' : ''}`}>
-            <h3>Atacante: {attackerPiece.typeShow} {attackerPiece.colorShow}</h3>
-            <div className="piece-3d-container">
-              <Piece
-                color={attackerPiece.color}
-                piece={attackerPiece.type}
-                className="piece-3d attacker"
-              />
-            </div>
-            <div className="combat-stats">
-              <div className="combat-stat">
-                <span>HP:</span>
-                <span>{attackerHealth}</span>
-              </div>
-              <div className="combat-stat">
-                <span>Ataque:</span>
-                <span>{attackerPiece.attack}</span>
-              </div>
-              <div className="combat-stat">
-                <span>Defensa:</span>
-                <span>{attackerDefense}</span>
-              </div>
-            </div>
-          </div>
-
-          <div className={`combatant ${turn === 'defender' ? 'active' : ''}`}>
-            <h3>Defensor: {defenderPiece.typeShow} {defenderPiece.colorShow}</h3>
-            <div className="piece-3d-container">
-              <Piece
-                color={defenderPiece.color}
-                piece={defenderPiece.type}
-                className="piece-3d defender"
-              />
-            </div>
-            <div className="combat-stats">
-              <div className="combat-stat">
-                <span>HP:</span>
-                <span>{defenderHealth}</span>
-              </div>
-              <div className="combat-stat">
-                <span>Ataque:</span>
-                <span>{defenderPiece.attack}</span>
-              </div>
-              <div className="combat-stat">
-                <span>Defensa:</span>
-                <span>{defenderDefense}</span>
-              </div>
-            </div>
+        
+        <div className="grid-item attacker">
+          <h3>Atacante: {attackerPiece.typeShow} {attackerPiece.colorShow}</h3>
+          <div className="piece-container">
+            <Piece
+              color={attackerPiece.color}
+              piece={attackerPiece.type}
+              className="piece-attacker"
+            />
           </div>
         </div>
 
-        {attackerHealth > 0 && defenderHealth > 0 ? (
-          <div className="combat-actions">
-            <button className="combat-button attack-button" onClick={handleAttack}>
-              {turn === 'attacker' ? '⚔️ Atacar' : '🛡️ Defender'}
-            </button>
-            <button
-              className="combat-button resilience-button"
-              onClick={handleResilience}
-              disabled={
-                (turn === 'attacker' && attackerResilienceUsed[0]) ||
-                (turn === 'defender' && defenderResilienceUsed[0])
-              }
-            >
-              🛡️ Resiliencia
-            </button>
-            <button
-              className="combat-button breaker-button"
-              onClick={handleBreaker}
-              disabled={
-                (turn === 'attacker' && attackerBreakerUsed[0]) ||
-                (turn === 'defender' && defenderBreakerUsed[0])
-              }
-            >
-              ⚒️ Quebranta hombres
-            </button>
-            <button className="combat-button exit-button" onClick={() => onClose(null)}>
-              ❌ Salir
-            </button>
+        <div className="grid-item defender">
+          <h3>Defensor: {defenderPiece.typeShow} {defenderPiece.colorShow}</h3>
+          <div className="piece-container">
+            <Piece
+              color={defenderPiece.color}
+              piece={defenderPiece.type}
+              className="piece-defender"
+            />
           </div>
-        ) : (
-          <div className="combat-result">
-            <h3>
-              {attackerHealth <= 0
-                ? `${defenderPiece.typeShow} ${defenderPiece.colorShow} ganó 🏆`
-                : `${attackerPiece.typeShow} ${attackerPiece.colorShow} ganó 🏆`}
-            </h3>
-          </div>
-        )}
+        </div>
+          {attackerHealth > 0 && defenderHealth > 0 ? (
+            <div className="grid-item actions">
+              <button className="combat-button attack-button" onClick={handleAttack}>
+                {turn === 'attacker' ? '⚔️ Atacar' : '🛡️ Defender'}
+              </button>
+              <button
+                className="combat-button resilience-button"
+                onClick={handleResilience}
+                disabled={
+                  (turn === 'attacker' && attackerResilienceUsed[0]) ||
+                  (turn === 'defender' && defenderResilienceUsed[0])
+                }
+              >
+                🛡️ Resiliencia
+              </button>
+              <button
+                className="combat-button breaker-button"
+                onClick={handleBreaker}
+                disabled={
+                  (turn === 'attacker' && attackerBreakerUsed[0]) ||
+                  (turn === 'defender' && defenderBreakerUsed[0])
+                }
+              >
+                ⚒️ Quebranta hombres
+              </button>
+              <button className="combat-button exit-button" onClick={() => onClose(null)}>
+                💀 Huir
+              </button>
+            </div>
+          ) : (
+            <div className="combat-result">
+              <h3>
+                {attackerHealth <= 0
+                  ? `${defenderPiece.typeShow} ${defenderPiece.colorShow} ganó 🏆`
+                  : `${attackerPiece.typeShow} ${attackerPiece.colorShow} ganó 🏆`}
+              </h3>
+            </div>
+          )}
+
       </div>
     </div>
   );
