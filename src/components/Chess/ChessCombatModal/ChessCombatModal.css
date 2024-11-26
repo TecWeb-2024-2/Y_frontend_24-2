@@ -14,7 +14,8 @@
 
 .grid-combat-modal {
   background-color: #eee;
-  /* background-image: url('../../../../background/horse-6145956_1280.jpg'); */
+  background-image: url('../../../../background/background.jpeg');
+  background-size: cover;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   grid-template-rows:    repeat(2, 1fr);
@@ -28,7 +29,6 @@
   align-items: center;
   justify-content: center;
 }
-
 
 /* 
 * POSICIONES ESPECÍFICAS. 
@@ -48,6 +48,8 @@
 .defender {
   grid-column: 2 / 3; /* Última columna */
   grid-row: 1 / 2;    /* Primera fila */
+  justify-content: flex-end;
+  align-items: center;
 }
 
 .actions {
@@ -78,7 +80,14 @@
 }
 
 .piece-container:hover {
-  transform: scale(1.1);
+  transform: scale(1.05);
+}
+
+/* Mostrar tooltip al hacer hover */
+.piece-container:hover .combat-stats-tooltip {
+  visibility: visible;
+  opacity: 1; /* Aparece */
+  transform: translateY(0); /* Vuelve a su posición normal */
 }
 
 .piece-defender {
@@ -89,14 +98,14 @@
   pointer-events: none;
 }
 
-/* Casos específicos en piezas. */
+/* CASOS ESPECÍFICOS. */
 
 .piece-container .king_white {
   /* border: 1px #000 solid; */
-  filter: drop-shadow(0 0 0 white) drop-shadow(0 0 0 rgb(0, 0, 0));
-  margin-top: 1vw;
+  filter: drop-shadow(0.20vw 0.1svw 0.5vw white) drop-shadow(-0.5px 0.5px 0 black);
   max-height: 5vw;
   max-width: 5vw;
+  margin-top: 1vw;
 }
 
 .piece-container .king_black {
@@ -105,6 +114,37 @@
   max-height: 5vw;
   max-width: 5vw;
 }
+
+/*
+* ESTADÍSTICAS TOOLTIP.
+*/
+.combat-stats-tooltip {
+  position: absolute;
+  top: -0.5vw;
+  left: 130%;
+  background-color: rgba(0, 0, 0, 0.8); /* Fondo oscuro */
+  color: #fff;   /* Texto blanco */
+  padding: 1vw; /* Espacio interno */
+  border-radius: 1vw; /* Bordes redondeados */
+  font-size: 1vw; /* Texto pequeño */
+  border-collapse: collapse; /* Elimina el espacio entre celdas */
+  table-layout: fixed;   /* Fija el ancho de las columnas */
+  visibility: hidden; /* Oculta inicialmente */
+  opacity: 0; /* Transparente inicialmente */ 
+  transform: translateY(-5vw); /* Ligeramente elevado para animación */
+  transition: opacity 0.2s ease, transform 0.2s ease; /* Suaviza la aparición */
+}
+
+.combat-stats-tooltip td {
+  text-align: left; /* Alinea el texto a la izquierda */
+  padding: 0.5vw;   /* Espacio interno */
+}
+
+.combat-stats-tooltip tr:hover {
+  background-color: rgba(221, 214, 214, 0.208); 
+  cursor: pointer;
+}
+
 
 /*
 * BOTONES. 

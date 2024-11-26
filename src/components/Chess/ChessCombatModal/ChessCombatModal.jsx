@@ -125,9 +125,23 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
               piece={attackerPiece.type}
               className="piece-attacker"
             />
+            <table className="combat-stats-tooltip">
+              <tr>
+                <td>Vida:</td>
+                <td>{attackerHealth}</td>
+              </tr>
+              <tr>
+                <td>Defensa:</td>
+                <td>{attackerDefense}</td>
+              </tr>
+              <tr>
+                <td>Daño:</td>
+                <td>{attackerPiece.attack}</td>
+              </tr>
+            </table>
           </div>
         </div>
-
+        
         <div className="grid-item defender">
           <h3>Defensor: {defenderPiece.typeShow} {defenderPiece.colorShow}</h3>
           <div className="piece-container">
@@ -136,6 +150,20 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
               piece={defenderPiece.type}
               className="piece-defender"
             />
+            <table className="combat-stats-tooltip">
+              <tr>
+                <td>Vida:</td>
+                <td>{defenderHealth}</td>
+              </tr>
+              <tr>
+                <td>Defensa:</td>
+                <td>{defenderPiece.attack}</td>
+              </tr>
+              <tr>
+                <td>Daño:</td>
+                <td>{defenderDefense}</td>
+              </tr>
+            </table>
           </div>
         </div>
           {attackerHealth > 0 && defenderHealth > 0 ? (
