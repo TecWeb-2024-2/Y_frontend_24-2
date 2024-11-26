@@ -30,6 +30,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  position: relative;
 }
 
 /* 
@@ -71,6 +72,11 @@
   position: relative;
   display: inline-block;
   image-rendering: pixelated;
+}
+
+.defender .piece-container {
+  align-self: baseline;
+  margin-left: 20%;
 }
 
 .piece-attacker {
@@ -189,6 +195,12 @@
 .grid-item h3 {
   font-size: 1.5vw;
   margin-bottom: 18px;
+}
+
+.defender h3 {
+  margin-bottom: 0;
+  position: absolute;
+  bottom: -10%;
 }
 
 /* ... */
