@@ -110,17 +110,25 @@
 
 .piece-container .king_white {
   /* border: 1px #000 solid; */
-  filter: drop-shadow(0.20vw 0.1svw 0.5vw white) drop-shadow(-0.5px 0.5px 0 black);
+  filter: drop-shadow(1px .5px .5px black) drop-shadow(0px .5px 2px white);
   max-height: 5vw;
   max-width: 5vw;
   margin-top: 1vw;
+  transform: scale(5.5) scaleX(-1) translateY(-2%);
+}
+.piece-attacker.king_white {
+  transform: scale(7) translateY(0);
 }
 
 .piece-container .king_black {
   /* border: 1px #000 solid; */
-  filter: drop-shadow(0 0 0 white) drop-shadow(0 0 0 rgb(0, 0, 0));
+  filter: drop-shadow(0 0 1px white) drop-shadow(1px 1px 1px rgb(0, 0, 0));
   max-height: 5vw;
   max-width: 5vw;
+  transform: scale(7) rotateY(180deg) translateY(-2%);
+}
+.piece-attacker.king_black {
+  transform: scale(7.5) rotateY(0);
 }
 
 .piece-container .queen_white {
