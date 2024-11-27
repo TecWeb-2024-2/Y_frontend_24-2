@@ -92,7 +92,8 @@
 }
 
 
-/* Animación para el peon */
+/* * * * * Animaciones * * * * * */
+
 @keyframes pawn_attack {
   to {
     background-position-x: -700%;
@@ -118,6 +119,17 @@
 @keyframes black_knight_attack {
   to {
     background-position-x: -900%;
+  }
+}
+
+@keyframes white_rook_attack {
+  to {
+    background-position-x: -900%;
+  }
+}
+@keyframes black_rook_attack {
+  to {
+    background-position-x: -700%;
   }
 }
 
@@ -165,6 +177,23 @@
   animation-timing-function: steps(9);
   animation-iteration-count: 1;
 }
+
+.rook_white_attack_animation {
+  background-position: -0% -197%;
+  animation-name: white_rook_attack;
+  animation-duration: 1s;
+  animation-timing-function: steps(9);
+  animation-iteration-count: 1;
+}
+.rook_black_attack_animation {
+  background-position: -0% -198%;
+  animation-name: black_rook_attack;
+  animation-duration: 1s;
+  animation-timing-function: steps(7);
+  animation-iteration-count: 1;
+}
+
+/* * * * * * * * * * * *  * * * * * * */
 
 /* Mostrar tooltip al hacer hover */
 .piece-container:hover .combat-stats-tooltip {
