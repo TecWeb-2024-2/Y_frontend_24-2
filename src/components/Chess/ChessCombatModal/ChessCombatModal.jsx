@@ -26,7 +26,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
     const actions = document.getElementsByClassName('actions')[0];
     actions.style.display = 'none';
     // Ejecutar animación
-    const piece_element = document.getElementById(`${attackerPiece.type}`);
+    const piece_element = document.getElementById(`${attackerPiece.type}_${attackerPiece.color}`);
     piece_element.classList.add(`${attackerPiece.type}_${attackerPiece.color}_attack_animation`);
     setTimeout(() => {
       piece_element.classList.remove(`${attackerPiece.type}_${attackerPiece.color}_attack_animation`);
@@ -52,8 +52,8 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
     actions.style.display = 'none';
     // Ejecutar animación
     const piece = turn === 'attacker' ? attackerPiece : defenderPiece;
-    console.log(`Pieza: ${piece}. Type: ${piece.type}`)
-    const piece_element = document.getElementById(`${piece.type}`);
+    console.log(`Pieza: ${piece}. Type: ${piece.type}. Color: ${piece.color}`)
+    const piece_element = document.getElementById(`${piece.type}_${piece.color}`);
     piece_element.classList.add(`${piece.type}_${piece.color}_attack_animation`);
     setTimeout(() => {
       piece_element.classList.remove(`${piece.type}_${piece.color}_attack_animation`);
@@ -143,7 +143,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
           <h3>Atacante: {attackerPiece.typeShow} {attackerPiece.colorShow}</h3>
           <div className="piece-container">
             <Piece
-              id={attackerPiece.type}
+              id={`${attackerPiece.type}_${attackerPiece.color}`}
               color={attackerPiece.color}
               piece={attackerPiece.type}
               className="piece-attacker"
@@ -169,7 +169,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
           <h3>Defensor: {defenderPiece.typeShow} {defenderPiece.colorShow}</h3>
           <div className="piece-container">
             <Piece
-              id={defenderPiece.type}
+              id={`${defenderPiece.type}_${defenderPiece.color}`}
               color={defenderPiece.color}
               piece={defenderPiece.type}
               className="piece-defender"
