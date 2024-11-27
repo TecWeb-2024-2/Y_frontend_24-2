@@ -22,6 +22,10 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
 
   // Golpe inicial del atacante
   useEffect(() => {
+    // Ocultar acciones
+    const actions = document.getElementsByClassName('actions')[0];
+    actions.style.display = 'none';
+    // Ejecutar animación
     const piece_element = document.getElementById(`${attackerPiece.type}`);
     piece_element.classList.add(`${attackerPiece.type}_${attackerPiece.color}_attack_animation`);
     setTimeout(() => {
@@ -29,6 +33,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
       const initialDamage = calculateDamage(attackerPiece, defenderPiece);
       setDefenderHealth((prev) => Math.max(prev - initialDamage, 0)); // Aplica daño al defensor
       setMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} causó ${initialDamage} de daño con un golpe inicial ⚡`);
+      actions.style.display = 'flex';
     }, 1000)
   }, []);
 
@@ -42,6 +47,9 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
 
   // Manejo del ataque
   const handleAttack = () => {
+    // Ocultar acciones
+    const actions = document.getElementsByClassName('actions')[0];
+    actions.style.display = 'none';
     // Ejecutar animación
     const piece = turn === 'attacker' ? attackerPiece : defenderPiece;
     console.log(`Pieza: ${piece}. Type: ${piece.type}`)
@@ -62,6 +70,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
       }
       console.log(`Atacando, aumentaré el turno: ${turnCount}`)
       setTurnCount((prev) => prev + 1); // Incrementamos el contador de turnos
+      actions.style.display = 'flex';
     }, 1000)
   };
 
