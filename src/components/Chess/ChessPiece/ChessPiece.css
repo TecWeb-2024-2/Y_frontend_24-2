@@ -81,10 +81,15 @@
 }
 
 .queen_white {
-    margin-bottom: 0.5vw;
+    /* margin-bottom: 0.5vw;
     background-size: 800% 1290%;
     width: 8vw;
-    height: 9vw;
+    height: 9vw; */
+    background-size: 600% 1700%;
+    width: 11vw;
+    height: 7vw;
+    margin-left: 2.5vw;
+    margin-bottom: 3vw;
     filter: drop-shadow(0.1vw 0.2vw 0 black) drop-shadow(-1px 0px 0 black);
 }
 
