@@ -135,7 +135,7 @@
 
 @keyframes white_queen_attack {
   to {
-    background-position-x: -600%;
+    background-position-x: -1200%;
   }
 }
 
@@ -200,10 +200,10 @@
 }
 
 .queen_white_attack_animation {
-  background-position: -0% 400%;
+  background-position: -0% -200%;
   animation-name: white_queen_attack;
   animation-duration: 1s;
-  animation-timing-function: steps(6);
+  animation-timing-function: steps(12);
   animation-iteration-count: 1;
 }
 
@@ -234,7 +234,7 @@
   transform: scale(5) scaleX(-1) translateY(-7%);
 }
 .piece-attacker.king_white {
-  transform: scale(7) translateY(0);
+  transform: scale(5) translateY(0);
 }
 
 .piece-container .king_black {
@@ -245,16 +245,16 @@
   transform: scale(7) rotateY(180deg) translateY(-2%);
 }
 .piece-attacker.king_black {
-  transform: scale(7.5) rotateY(0);
+  transform: scale(7) rotateY(0);
 }
 
 .piece-container .queen_white {
   /* transform: scale(3) rotateY(180deg) translateY(-10%); */
-  transform: scale(2.5) rotateY(180deg) translateY(-10%);
+  transform: scale(2.8) rotateY(180deg) translateY(-10%);
 }
 .piece-attacker.queen_white {
   /* transform: scale(3) rotateY(0) translateY(-10%); */
-  transform: scale(2.5) rotateY(0) translateY(-10%);
+  transform: scale(2.8) translateY(-10%);
 }
 
 .piece-container .queen_black {
