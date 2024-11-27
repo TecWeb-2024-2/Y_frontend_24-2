@@ -133,6 +133,12 @@
   }
 }
 
+@keyframes white_queen_attack {
+  to {
+    background-position-x: -600%;
+  }
+}
+
 .pawn_white_attack_animation {
   background-position: -0% -198%;
   animation-name: pawn_attack;
@@ -193,6 +199,14 @@
   animation-iteration-count: 1;
 }
 
+.queen_white_attack_animation {
+  background-position: -0% 400%;
+  animation-name: white_queen_attack;
+  animation-duration: 1s;
+  animation-timing-function: steps(6);
+  animation-iteration-count: 1;
+}
+
 /* * * * * * * * * * * *  * * * * * * */
 
 /* Mostrar tooltip al hacer hover */
@@ -236,10 +250,12 @@
 }
 
 .piece-container .queen_white {
-  transform: scale(3) rotateY(180deg) translateY(-10%);
+  /* transform: scale(3) rotateY(180deg) translateY(-10%); */
+  transform: scale(2.5) rotateY(180deg) translateY(-10%);
 }
 .piece-attacker.queen_white {
-  transform: scale(3) rotateY(0) translateY(-10%);
+  /* transform: scale(3) rotateY(0) translateY(-10%); */
+  transform: scale(2.5) rotateY(0) translateY(-10%);
 }
 
 .piece-container .queen_black {
