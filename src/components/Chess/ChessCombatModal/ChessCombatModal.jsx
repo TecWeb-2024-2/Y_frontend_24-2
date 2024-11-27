@@ -27,9 +27,16 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
     actions.style.display = 'none';
     // Ejecutar animación
     const piece_element = document.getElementById(`${attackerPiece.type}_${attackerPiece.color}`);
+    const hitted_piece_element = document.getElementById(`${defenderPiece.type}_${defenderPiece.color}`);
     piece_element.classList.add(`${attackerPiece.type}_${attackerPiece.color}_attack_animation`);
     setTimeout(() => {
+      hitted_piece_element.classList.add(`${defenderPiece.type}_${defenderPiece.color}_hit_animation`, 'hit_animation');
+    })
+    setTimeout(() => {
       piece_element.classList.remove(`${attackerPiece.type}_${attackerPiece.color}_attack_animation`);
+      setTimeout(() => {
+        hitted_piece_element.classList.remove(`${defenderPiece.type}_${defenderPiece.color}_hit_animation`, 'hit_animation');
+      })
       const initialDamage = calculateDamage(attackerPiece, defenderPiece);
       setDefenderHealth((prev) => Math.max(prev - initialDamage, 0)); // Aplica daño al defensor
       setMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} causó ${initialDamage} de daño con un golpe inicial ⚡`);
@@ -50,13 +57,28 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
     // Ocultar acciones
     const actions = document.getElementsByClassName('actions')[0];
     actions.style.display = 'none';
+    let piece;
+    let hitted_piece;
     // Ejecutar animación
-    const piece = turn === 'attacker' ? attackerPiece : defenderPiece;
-    console.log(`Pieza: ${piece}. Type: ${piece.type}. Color: ${piece.color}`)
+    if (turn === 'attacker') {
+      piece = attackerPiece;
+      hitted_piece = defenderPiece;
+    }
+    else {
+      piece = defenderPiece;
+      hitted_piece = attackerPiece;
+    }
     const piece_element = document.getElementById(`${piece.type}_${piece.color}`);
+    const hitted_piece_element = document.getElementById(`${hitted_piece.type}_${hitted_piece.color}`);
     piece_element.classList.add(`${piece.type}_${piece.color}_attack_animation`);
     setTimeout(() => {
+      hitted_piece_element.classList.add(`${hitted_piece.type}_${hitted_piece.color}_hit_animation`, 'hit_animation');
+    }, 500)
+    setTimeout(() => {
       piece_element.classList.remove(`${piece.type}_${piece.color}_attack_animation`);
+      setTimeout(() => {
+        hitted_piece_element.classList.remove(`${hitted_piece.type}_${hitted_piece.color}_hit_animation`, 'hit_animation');
+      })
       if (turn === 'attacker') {
         const damage = calculateDamage(attackerPiece, defenderPiece);
         setDefenderHealth((prev) => Math.max(prev - damage, 0)); // Actualiza HP del defensor

@@ -94,6 +94,18 @@
 
 /* * * * * Animaciones * * * * * */
 
+@keyframes hit_animation {
+  to {
+    background-position-x: -400%;
+  }
+}
+
+@keyframes black_king_hit_animation {
+  to {
+    background-position-x: -300%;
+  }
+}
+
 @keyframes pawn_attack {
   to {
     background-position-x: -700%;
@@ -153,6 +165,28 @@
   to {
     background-position-x: -700%;
   }
+}
+
+.hit_animation {
+  background-position: -0% 199%;
+  animation-name: hit_animation;
+  animation-duration: 1s;
+  animation-timing-function: steps(4);
+  animation-iteration-count: 1;
+}
+.hit_animation.king_white_hit_animation {
+  background-position: -0% 200%;
+}
+.hit_animation.king_black_hit_animation {
+  background-position: -0% 200%;
+  animation-name: black_king_hit_animation;
+  animation-timing-function: steps(3);
+}
+.hit_animation.queen_white_hit_animation {
+  background-position: -0% 400%;
+}
+.hit_animation.queen_black_hit_animation {
+  background-position: -0% 200%;
 }
 
 .pawn_white_attack_animation {
