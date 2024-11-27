@@ -99,11 +99,44 @@
   }
 }
 
-.pawn_attack_animation {
+@keyframes white_bishop_attack {
+  to {
+    background-position-x: -700%;
+  }
+}
+@keyframes black_bishop_attack {
+  to {
+    background-position-x: -900%;
+  }
+}
+
+.pawn_white_attack_animation {
   background-position: -0% -198%;
   animation-name: pawn_attack;
   animation-duration: 1s;
   animation-timing-function: steps(7);
+  animation-iteration-count: 1;
+}
+.pawn_black_attack_animation {
+  background-position: -0% -198%;
+  animation-name: pawn_attack;
+  animation-duration: 1s;
+  animation-timing-function: steps(7);
+  animation-iteration-count: 1;
+}
+
+.bishop_white_attack_animation {
+  background-position: -0% -297%;
+  animation-name: white_bishop_attack;
+  animation-duration: 1s;
+  animation-timing-function: steps(7);
+  animation-iteration-count: 1;
+}
+.bishop_black_attack_animation {
+  background-position: -0% -198%;
+  animation-name: black_bishop_attack;
+  animation-duration: 1s;
+  animation-timing-function: steps(9);
   animation-iteration-count: 1;
 }
 

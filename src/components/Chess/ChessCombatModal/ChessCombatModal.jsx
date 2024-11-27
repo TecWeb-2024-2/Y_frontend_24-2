@@ -40,9 +40,9 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
     // Ejecutar animación
     const piece = turn === 'attacker' ? attackerPiece : defenderPiece;
     console.log(`Pieza: ${piece}. Type: ${piece.type}`)
-    document.getElementById(`${piece.type}`).classList.add(`${piece.type}_attack_animation`);
+    document.getElementById(`${piece.type}`).classList.add(`${piece.type}_${piece.color}_attack_animation`);
     setTimeout(() => {
-      document.getElementById(`${piece.type}`).classList.remove(`${piece.type}_attack_animation`);
+      document.getElementById(`${piece.type}`).classList.remove(`${piece.type}_${piece.color}_attack_animation`);
       if (turn === 'attacker') {
         const damage = calculateDamage(attackerPiece, defenderPiece);
         setDefenderHealth((prev) => Math.max(prev - damage, 0)); // Actualiza HP del defensor
