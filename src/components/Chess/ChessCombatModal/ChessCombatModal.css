@@ -93,7 +93,7 @@
 
 
 /* Animación para el peon */
-@keyframes white_pawn_attack {
+@keyframes pawn_attack {
   to {
     background-position-x: -700%;
   }
@@ -101,7 +101,7 @@
 
 .pawn_attack_animation {
   background-position: -0% -198%;
-  animation-name: white_pawn_attack;
+  animation-name: pawn_attack;
   animation-duration: 1s;
   animation-timing-function: steps(7);
   animation-iteration-count: 1;

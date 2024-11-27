@@ -38,9 +38,11 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
   // Manejo del ataque
   const handleAttack = () => {
     // Ejecutar animación
-    document.getElementById(`${attackerPiece.type}`).classList.add('pawn_attack_animation');
+    const piece = turn === 'attacker' ? attackerPiece : defenderPiece;
+    console.log(`Pieza: ${piece}. Type: ${piece.type}`)
+    document.getElementById(`${piece.type}`).classList.add(`${piece.type}_attack_animation`);
     setTimeout(() => {
-      document.getElementById(`${attackerPiece.type}`).classList.remove('pawn_attack_animation');
+      document.getElementById(`${piece.type}`).classList.remove(`${piece.type}_attack_animation`);
       if (turn === 'attacker') {
         const damage = calculateDamage(attackerPiece, defenderPiece);
         setDefenderHealth((prev) => Math.max(prev - damage, 0)); // Actualiza HP del defensor
@@ -152,6 +154,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
           <h3>Defensor: {defenderPiece.typeShow} {defenderPiece.colorShow}</h3>
           <div className="piece-container">
             <Piece
+              id={defenderPiece.type}
               color={defenderPiece.color}
               piece={defenderPiece.type}
               className="piece-defender"
