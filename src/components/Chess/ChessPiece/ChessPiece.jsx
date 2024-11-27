@@ -2,7 +2,7 @@ import React from 'react';
 import './ChessPiece.css'
 
 
-const Piece = ({ color, piece, row, col, spriteRow = 1, spriteCol = 1, className = '' }) => {
+const Piece = ({ id = '', color, piece, row, col, spriteRow = 1, spriteCol = 1, className = '' }) => {
   /*
   * VARIABLES
   */
@@ -11,6 +11,7 @@ const Piece = ({ color, piece, row, col, spriteRow = 1, spriteCol = 1, className
   
   return (
     <div
+      id={`${id}`}
       className={`${className} ${piece}_${color}`} // Agregar clase adicional
       style={{
         backgroundImage: `url(${type_piece})`,

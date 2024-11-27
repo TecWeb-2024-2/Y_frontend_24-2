@@ -37,19 +37,24 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
 
   // Manejo del ataque
   const handleAttack = () => {
-    if (turn === 'attacker') {
-      const damage = calculateDamage(attackerPiece, defenderPiece);
-      setDefenderHealth((prev) => Math.max(prev - damage, 0)); // Actualiza HP del defensor
-      setMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} atacó y causó ${damage} de daño ⚔️`);
-      setTurn('defender');
-    } else {
-      const damage = calculateDamage(defenderPiece, attackerPiece);
-      setAttackerHealth((prev) => Math.max(prev - damage, 0)); // Actualiza HP del atacante
-      setMessage(`${defenderPiece.typeShow} ${defenderPiece.colorShow} contraatacó y causó ${damage} de daño 🛡️`);
-      setTurn('attacker');
-    }
-    console.log(`Atacando, aumentaré el turno: ${turnCount}`)
-    setTurnCount((prev) => prev + 1); // Incrementamos el contador de turnos
+    // Ejecutar animación
+    document.getElementById(`${attackerPiece.type}`).classList.add('pawn_attack_animation');
+    setTimeout(() => {
+      document.getElementById(`${attackerPiece.type}`).classList.remove('pawn_attack_animation');
+      if (turn === 'attacker') {
+        const damage = calculateDamage(attackerPiece, defenderPiece);
+        setDefenderHealth((prev) => Math.max(prev - damage, 0)); // Actualiza HP del defensor
+        setMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} atacó y causó ${damage} de daño ⚔️`);
+        setTurn('defender');
+      } else {
+        const damage = calculateDamage(defenderPiece, attackerPiece);
+        setAttackerHealth((prev) => Math.max(prev - damage, 0)); // Actualiza HP del atacante
+        setMessage(`${defenderPiece.typeShow} ${defenderPiece.colorShow} contraatacó y causó ${damage} de daño 🛡️`);
+        setTurn('attacker');
+      }
+      console.log(`Atacando, aumentaré el turno: ${turnCount}`)
+      setTurnCount((prev) => prev + 1); // Incrementamos el contador de turnos
+    }, 1000)
   };
 
   // Manejo de Resiliencia
@@ -121,6 +126,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
           <h3>Atacante: {attackerPiece.typeShow} {attackerPiece.colorShow}</h3>
           <div className="piece-container">
             <Piece
+              id={attackerPiece.type}
               color={attackerPiece.color}
               piece={attackerPiece.type}
               className="piece-attacker"
