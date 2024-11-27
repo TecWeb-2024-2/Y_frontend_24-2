@@ -123,6 +123,21 @@
   max-width: 5vw;
 }
 
+.piece-container .queen_white {
+  transform: scale(3) rotateY(180deg) translateY(-10%);
+}
+.piece-attacker.queen_white {
+  transform: scale(3) rotateY(0) translateY(-10%);
+}
+
+.piece-container .queen_black {
+  transform: scale(7.5) rotateY(180deg) translateY(-4%);
+  filter: drop-shadow(.8px .5px 0 black) drop-shadow(-0.8px 0px 0 black);
+}
+.piece-attacker.queen_black {
+  transform: scale(7.5) rotateY(0) translateY(0);
+}
+
 /*
 * ESTADÍSTICAS TOOLTIP.
 */
@@ -195,6 +210,11 @@
 .grid-item h3 {
   font-size: 1.5vw;
   margin-bottom: 18px;
+}
+
+.attacker h3 {
+  position: absolute;
+  top: 0;
 }
 
 .defender h3 {
