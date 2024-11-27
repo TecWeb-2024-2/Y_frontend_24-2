@@ -138,6 +138,22 @@
     background-position-x: -1200%;
   }
 }
+@keyframes black_queen_attack {
+  to {
+    background-position-x: -700%;
+  }
+}
+
+@keyframes white_king_attack {
+  to {
+    background-position-x: -400%;
+  }
+}
+@keyframes black_king_attack {
+  to {
+    background-position-x: -700%;
+  }
+}
 
 .pawn_white_attack_animation {
   background-position: -0% -198%;
@@ -204,6 +220,28 @@
   animation-name: white_queen_attack;
   animation-duration: 1s;
   animation-timing-function: steps(12);
+  animation-iteration-count: 1;
+}
+.queen_black_attack_animation {
+  background-position: -0% -400%;
+  animation-name: black_queen_attack;
+  animation-duration: 1s;
+  animation-timing-function: steps(7);
+  animation-iteration-count: 1;
+}
+
+.king_white_attack_animation {
+  background-position: -0% -400%;
+  animation-name: white_king_attack;
+  animation-duration: 1s;
+  animation-timing-function: steps(4);
+  animation-iteration-count: 1;
+}
+.king_black_attack_animation {
+  background-position: -0% -400%;
+  animation-name: black_king_attack;
+  animation-duration: 1s;
+  animation-timing-function: steps(7);
   animation-iteration-count: 1;
 }
 
