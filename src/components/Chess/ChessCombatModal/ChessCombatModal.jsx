@@ -180,7 +180,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
               id={`${attackerPiece.type}_${attackerPiece.color}`}
               color={attackerPiece.color}
               piece={attackerPiece.type}
-              className="piece-attacker"
+              className="piece-attacker idle"
             />
             <table className="combat-stats-tooltip">
               <tr>
@@ -206,7 +206,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
               id={`${defenderPiece.type}_${defenderPiece.color}`}
               color={defenderPiece.color}
               piece={defenderPiece.type}
-              className="piece-defender"
+              className="piece-defender idle"
             />
             <table className="combat-stats-tooltip">
               <tr>

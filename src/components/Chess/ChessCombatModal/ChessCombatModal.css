@@ -94,6 +94,13 @@
 
 /* * * * * Animaciones * * * * * */
 
+@keyframes idle_animation {
+  to {
+      background-position-x: -600%;
+  }
+}
+
+
 @keyframes hit_animation {
   to {
     background-position-x: -400%;
@@ -188,6 +195,14 @@
   to {
     background-position-x: -700%;
   }
+}
+
+.idle {
+  background-position: 0 0;
+  animation-name: idle_animation;
+  animation-duration: 1s;
+  animation-timing-function: steps(6);
+  animation-iteration-count: infinite;
 }
 
 .hit_animation {
