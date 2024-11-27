@@ -22,9 +22,14 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
 
   // Golpe inicial del atacante
   useEffect(() => {
-    const initialDamage = calculateDamage(attackerPiece, defenderPiece);
-    setDefenderHealth((prev) => Math.max(prev - initialDamage, 0)); // Aplica daño al defensor
-    setMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} causó ${initialDamage} de daño con un golpe inicial ⚡`);
+    const piece_element = document.getElementById(`${attackerPiece.type}`);
+    piece_element.classList.add(`${attackerPiece.type}_${attackerPiece.color}_attack_animation`);
+    setTimeout(() => {
+      piece_element.classList.remove(`${attackerPiece.type}_${attackerPiece.color}_attack_animation`);
+      const initialDamage = calculateDamage(attackerPiece, defenderPiece);
+      setDefenderHealth((prev) => Math.max(prev - initialDamage, 0)); // Aplica daño al defensor
+      setMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} causó ${initialDamage} de daño con un golpe inicial ⚡`);
+    }, 1000)
   }, []);
 
   // Verifica si hay un ganador y cierra el modal con el resultado
@@ -40,9 +45,10 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
     // Ejecutar animación
     const piece = turn === 'attacker' ? attackerPiece : defenderPiece;
     console.log(`Pieza: ${piece}. Type: ${piece.type}`)
-    document.getElementById(`${piece.type}`).classList.add(`${piece.type}_${piece.color}_attack_animation`);
+    const piece_element = document.getElementById(`${piece.type}`);
+    piece_element.classList.add(`${piece.type}_${piece.color}_attack_animation`);
     setTimeout(() => {
-      document.getElementById(`${piece.type}`).classList.remove(`${piece.type}_${piece.color}_attack_animation`);
+      piece_element.classList.remove(`${piece.type}_${piece.color}_attack_animation`);
       if (turn === 'attacker') {
         const damage = calculateDamage(attackerPiece, defenderPiece);
         setDefenderHealth((prev) => Math.max(prev - damage, 0)); // Actualiza HP del defensor
