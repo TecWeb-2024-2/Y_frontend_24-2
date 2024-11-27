@@ -47,8 +47,20 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
   // Verifica si hay un ganador y cierra el modal con el resultado
   useEffect(() => {
     if (attackerHealth <= 0 || defenderHealth <= 0) {
-      const winner = attackerHealth > 0 ? attackerPiece.type : defenderPiece.type;
-      setTimeout(() => onClose(winner), 1500);
+      let winner_piece;
+      let dead_piece;
+      if (attackerHealth > 0) {
+        winner_piece = attackerPiece;
+        dead_piece = defenderPiece;
+      }
+      else {
+        winner_piece = defenderPiece;
+        dead_piece = attackerPiece;  
+      }
+      const dead_piece_element = document.getElementById(`${dead_piece.type}_${dead_piece.color}`);
+      dead_piece_element.classList.add(`${dead_piece.type}_${dead_piece.color}_dead_animation`, 'dead_animation');
+      // const winner = attackerHealth > 0 ? attackerPiece.type : defenderPiece.type;
+      setTimeout(() => onClose(winner_piece.type), 1500);
     }
   }, [attackerHealth, defenderHealth, onClose, attackerPiece.typeShow, defenderPiece.typeShow]);
 

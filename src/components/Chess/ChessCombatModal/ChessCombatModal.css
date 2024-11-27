@@ -106,6 +106,29 @@
   }
 }
 
+
+@keyframes dead_animation {
+  to {
+    background-position-x: -300%;
+  }
+}
+@keyframes white_king_dead_animation {
+  to {
+    background-position-x: -500%;
+  }
+}
+@keyframes black_king_dead_animation {
+  to {
+    background-position-x: -600%;
+  }
+}
+@keyframes queen_dead_animation {
+  to {
+    background-position-x: -1000%;
+  }
+}
+
+
 @keyframes pawn_attack {
   to {
     background-position-x: -700%;
@@ -188,6 +211,34 @@
 .hit_animation.queen_black_hit_animation {
   background-position: -0% 200%;
 }
+
+
+.dead_animation {
+  background-position: -0% 100%;
+  animation-name: dead_animation;
+  animation-duration: 1s;
+  animation-timing-function: steps(3);
+  animation-iteration-count: 1;
+  animation-direction: normal;
+  animation-fill-mode: forwards;
+}
+.dead_animation.king_white_dead_animation {
+  animation-name: white_king_dead_animation;
+  animation-timing-function: steps(5);
+}
+.dead_animation.king_black_dead_animation {
+  animation-name: black_king_dead_animation;
+  animation-timing-function: steps(6);
+}
+.dead_animation.queen_white_dead_animation {
+  animation-name: queen_dead_animation;
+  animation-timing-function: steps(10);
+}
+.dead_animation.queen_black_dead_animation {
+  animation-name: queen_dead_animation;
+  animation-timing-function: steps(10);
+}
+
 
 .pawn_white_attack_animation {
   background-position: -0% -198%;
