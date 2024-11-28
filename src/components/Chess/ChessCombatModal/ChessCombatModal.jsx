@@ -3,125 +3,280 @@ import Piece from '../ChessPiece/ChessPiece';
 import './ChessCombatModal.css';
 
 const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
-  const [attackerHealth, setAttackerHealth] = useState(attackerPiece.hp);
-  const [defenderHealth, setDefenderHealth] = useState(defenderPiece.hp);
-  const [turn, setTurn] = useState('attacker'); // Determina de quién es el turno
   const [message, setMessage] = useState(`${attackerPiece.typeShow} ${attackerPiece.colorShow} inició el combate con un golpe sorpresa 🎯`);
+  const [turn, setTurn] = useState('attacker');                                        // Determina de quién es el turno
+  const [turnCount, setTurnCount] = useState(1)                                        // Contador de turnos
+  const [attackerHealth, setAttackerHealth] = useState(attackerPiece.hp);              // Controla vida del atacante
+  const [defenderHealth, setDefenderHealth] = useState(defenderPiece.hp);              // Controla vida del defensor
+  const [attackerDefense, setAttackerDefense] = useState(attackerPiece.defense)        // Controla la defensa del atacante
+  const [defenderDefense, setDefenderDefense] = useState(defenderPiece.defense)        // Controla la defensa del defensor
+  const [attackerResilienceUsed, setAttackerResilienceUsed] = useState([false, null]); // Controla uso de Resiliencia
+  const [defenderResilienceUsed, setDefenderResilienceUsed] = useState([false, null]); // Controla uso de Resiliencia
+  const [attackerBreakerUsed, setAttackerBreakerUsed] = useState([false, null]);       // Controla uso de Quebranta hombres
+  const [defenderBreakerUsed, setDefenderBreakerUsed] = useState([false, null]);       // Controla uso de Quebranta hombres
 
   // Calcula daño basado en la fórmula proporcionada
   const calculateDamage = (attacker, defender) => {
-    return Math.round(
-      attacker.attack * (1 - defender.defense / (defender.defense + 100))
-    );
+    return Math.round(attacker.attack * (1 - defender.defense / (defender.defense + 100)));
   };
 
   // Golpe inicial del atacante
   useEffect(() => {
-    const initialDamage = calculateDamage(attackerPiece, defenderPiece);
-    setDefenderHealth((prev) => Math.max(prev - initialDamage, 0)); // Aplica daño al defensor
-    setMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} causó ${initialDamage} de daño con un golpe inicial ⚡`);
-  }, []); // Solo ejecuta una vez al montar el componente
+    // Ocultar acciones
+    const actions = document.getElementsByClassName('actions')[0];
+    actions.style.display = 'none';
+    // Ejecutar animación
+    const piece_element = document.getElementById(`${attackerPiece.type}_${attackerPiece.color}`);
+    const hitted_piece_element = document.getElementById(`${defenderPiece.type}_${defenderPiece.color}`);
+    piece_element.classList.add(`${attackerPiece.type}_${attackerPiece.color}_attack_animation`);
+    setTimeout(() => {
+      hitted_piece_element.classList.add(`${defenderPiece.type}_${defenderPiece.color}_hit_animation`, 'hit_animation');
+    })
+    setTimeout(() => {
+      piece_element.classList.remove(`${attackerPiece.type}_${attackerPiece.color}_attack_animation`);
+      setTimeout(() => {
+        hitted_piece_element.classList.remove(`${defenderPiece.type}_${defenderPiece.color}_hit_animation`, 'hit_animation');
+      })
+      const initialDamage = calculateDamage(attackerPiece, defenderPiece);
+      setDefenderHealth((prev) => Math.max(prev - initialDamage, 0)); // Aplica daño al defensor
+      setMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} causó ${initialDamage} de daño con un golpe inicial ⚡`);
+      actions.style.display = 'flex';
+    }, 1000)
+  }, []);
 
   // Verifica si hay un ganador y cierra el modal con el resultado
   useEffect(() => {
     if (attackerHealth <= 0 || defenderHealth <= 0) {
-      const winner = attackerHealth > 0 ? attackerPiece.type : defenderPiece.type;
-      setTimeout(() => onClose(winner), 1500); // Espera para mostrar el resultado
+      let winner_piece;
+      let dead_piece;
+      if (attackerHealth > 0) {
+        winner_piece = attackerPiece;
+        dead_piece = defenderPiece;
+      }
+      else {
+        winner_piece = defenderPiece;
+        dead_piece = attackerPiece;  
+      }
+      const dead_piece_element = document.getElementById(`${dead_piece.type}_${dead_piece.color}`);
+      dead_piece_element.classList.add(`${dead_piece.type}_${dead_piece.color}_dead_animation`, 'dead_animation');
+      // const winner = attackerHealth > 0 ? attackerPiece.type : defenderPiece.type;
+      setTimeout(() => onClose(winner_piece.type), 1500);
     }
   }, [attackerHealth, defenderHealth, onClose, attackerPiece.typeShow, defenderPiece.typeShow]);
 
   // Manejo del ataque
   const handleAttack = () => {
+    // Ocultar acciones
+    const actions = document.getElementsByClassName('actions')[0];
+    actions.style.display = 'none';
+    let piece;
+    let hitted_piece;
+    // Ejecutar animación
     if (turn === 'attacker') {
-      const damage = calculateDamage(attackerPiece, defenderPiece);
-      setDefenderHealth((prev) => Math.max(prev - damage, 0)); // Actualiza HP del defensor
-      setMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} atacó y causó ${damage} de daño ⚔️`);
+      piece = attackerPiece;
+      hitted_piece = defenderPiece;
+    }
+    else {
+      piece = defenderPiece;
+      hitted_piece = attackerPiece;
+    }
+    const piece_element = document.getElementById(`${piece.type}_${piece.color}`);
+    const hitted_piece_element = document.getElementById(`${hitted_piece.type}_${hitted_piece.color}`);
+    piece_element.classList.add(`${piece.type}_${piece.color}_attack_animation`);
+    setTimeout(() => {
+      hitted_piece_element.classList.add(`${hitted_piece.type}_${hitted_piece.color}_hit_animation`, 'hit_animation');
+    }, 500)
+    setTimeout(() => {
+      piece_element.classList.remove(`${piece.type}_${piece.color}_attack_animation`);
+      setTimeout(() => {
+        hitted_piece_element.classList.remove(`${hitted_piece.type}_${hitted_piece.color}_hit_animation`, 'hit_animation');
+      })
+      if (turn === 'attacker') {
+        const damage = calculateDamage(attackerPiece, defenderPiece);
+        setDefenderHealth((prev) => Math.max(prev - damage, 0)); // Actualiza HP del defensor
+        setMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} atacó y causó ${damage} de daño ⚔️`);
+        setTurn('defender');
+      } else {
+        const damage = calculateDamage(defenderPiece, attackerPiece);
+        setAttackerHealth((prev) => Math.max(prev - damage, 0)); // Actualiza HP del atacante
+        setMessage(`${defenderPiece.typeShow} ${defenderPiece.colorShow} contraatacó y causó ${damage} de daño 🛡️`);
+        setTurn('attacker');
+      }
+      console.log(`Atacando, aumentaré el turno: ${turnCount}`)
+      setTurnCount((prev) => prev + 1); // Incrementamos el contador de turnos
+      actions.style.display = 'flex';
+    }, 1000)
+  };
+
+  // Manejo de Resiliencia
+  const handleResilience = () => {
+    if (turn === 'attacker' && !attackerResilienceUsed[0]) {
+      setAttackerDefense(Math.ceil(attackerDefense * 1.15));  // Aumenta defensa 15%
+      setAttackerResilienceUsed([true, turnCount]);            // Habilidad es activada, y guarda el turno de activación.
+      setMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} usó Resiliencia y aumentó su defensa 🛡️`);
       setTurn('defender');
-    } else {
-      const damage = calculateDamage(defenderPiece, attackerPiece);
-      setAttackerHealth((prev) => Math.max(prev - damage, 0)); // Actualiza HP del atacante
-      setMessage(`${defenderPiece.typeShow}  ${defenderPiece.colorShow} contraatacó y causó ${damage} de daño 🛡️`);
+    } else if (turn === 'defender' && !defenderResilienceUsed[0]) {
+      setDefenderDefense(Math.ceil(defenderDefense * 1.15));  // Aumenta defensa 15%
+      setDefenderResilienceUsed([true, turnCount]);            // Habilidad es activada, y guarda el turno de activación.
+      setMessage(`${defenderPiece.typeShow} ${defenderPiece.colorShow} usó Resiliencia y aumentó su defensa 🛡️`);
       setTurn('attacker');
     }
+    setTurnCount((prev) => prev + 1);
   };
+
+  // Manejo de Quebranta hombres
+  const handleBreaker = () => {
+    if (turn === 'attacker' && !attackerBreakerUsed[0]) {
+      setDefenderDefense(Math.floor(defenderDefense * 0.85));  // Reduce defensa del defensor 15%
+      setAttackerBreakerUsed([true, turnCount]);               // Habilidad es activada, y guarda el turno de activación.
+      setMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} usó Quebranta hombres y redujo la defensa del enemigo 🪓`);
+      setTurn('defender');
+    } else if (turn === 'defender' && !defenderBreakerUsed[0]) {
+      setAttackerDefense(Math.floor(attackerDefense * 0.85));  // Reduce defensa del atacante 15%
+      setDefenderBreakerUsed([true, turnCount]);               // Habilidad es activada, y guarda el turno de activación.
+      setMessage(`${defenderPiece.typeShow} ${defenderPiece.colorShow} usó Quebranta hombres y redujo la defensa del enemigo 🪓`);
+      setTurn('attacker');
+    }
+    setTurnCount((prev) => prev + 1);
+  };
+
+  // Resetea los efectos de las habilidades temporales.
+  useEffect(() => {
+    if (turnCount - attackerResilienceUsed[1] > 4) {
+      // Si el Quebranta Hombres del defensor está activa, y fue activada turnos después.
+      // if (!defenderBreakerUsed[0] && (defenderBreakerUsed[1] > attackerResilienceUsed[1])){
+      // }
+      setAttackerDefense(attackerPiece.defense);
+    }
+    if (turnCount - defenderResilienceUsed[1] > 4) {
+      setDefenderDefense(defenderPiece.defense);
+    }
+    if (turnCount - attackerBreakerUsed[1] > 4) {
+      // Si la Resiliencia del defensor está activa, y fue activada turnos después.}
+      if (!defenderResilienceUsed[0] && (defenderResilienceUsed[1] > attackerBreakerUsed[1])) {
+        setDefenderDefense(defenderPiece.defense);
+      }
+    }
+    if (turnCount - defenderBreakerUsed[1] > 4) {
+      // Si la Resiliencia del atacante está activa, y fue activada turnos después.
+      if (!attackerResilienceUsed[0] && (attackerResilienceUsed[1] >defenderBreakerUsed[1])) {
+        setAttackerDefense(attackerPiece.defense);
+      }
+    }
+  }, [turnCount]);
 
   return (
     <div className="combat-modal-overlay">
-      <div className="combat-modal">
+      <div className="initial-message-container">
         <h2>⚔️ ¡Batalla épica! ⚔️</h2>
-
-        <p className="combat-message">{message}</p> {/* Mensaje dinámico */}
-
-        <div className="combat-area">
-          <div className={`combatant ${turn === 'attacker' ? 'active' : ''}`}>
-            <h3>Atacante: {attackerPiece.typeShow} {attackerPiece.colorShow}</h3>
-            <div class="piece-3d-container">
-              <Piece
-                color={attackerPiece.color}
-                piece={attackerPiece.type}
-                className="piece-3d attacker"
-              />
-            </div>
-            <div className="combat-stats">
-              <div className="combat-stat">
-                <span>HP:</span>
-                <span>{attackerHealth}</span>
-              </div>
-              <div className="combat-stat">
-                <span>Ataque:</span>
-                <span>{attackerPiece.attack}</span>
-              </div>
-              <div className="combat-stat">
-                <span>Defensa:</span>
-                <span>{attackerPiece.defense}</span>
-              </div>
-            </div>
+        {/* <p className="combat-message">{message}</p> */}
+      </div>
+      <div className="grid-combat-modal">
+        
+        <div className="grid-item attacker">
+          <div className='life'>
+            <p><b>{attackerPiece.hp} HP</b></p>
+            <span className='life_bar'>
+              <span className='life_bar_content' style={{height: `${(attackerHealth / attackerPiece.hp) * 100}%`}}></span>
+            </span>
+            <p><b>{attackerHealth} HP</b></p>
           </div>
-
-          <div className={`combatant ${turn === 'defender' ? 'active' : ''}`}>
-            <h3>Defensor: {defenderPiece.typeShow} {defenderPiece.colorShow}</h3>
-            <div class="piece-3d-container">
-              <Piece
-                color={defenderPiece.color}
-                piece={defenderPiece.type}
-                className="piece-3d defender"
-              />
-            </div>
-            <div className="combat-stats">
-              <div className="combat-stat">
-                <span>HP:</span>
-                <span>{defenderHealth}</span>
-              </div>
-              <div className="combat-stat">
-                <span>Ataque:</span>
-                <span>{defenderPiece.attack}</span>
-              </div>
-              <div className="combat-stat">
-                <span>Defensa:</span>
-                <span>{defenderPiece.defense}</span>
-              </div>
-            </div>
+          <h3>Atacante: {attackerPiece.typeShow} {attackerPiece.colorShow}</h3>
+          <div className="piece-container">
+            <Piece
+              id={`${attackerPiece.type}_${attackerPiece.color}`}
+              color={attackerPiece.color}
+              piece={attackerPiece.type}
+              className="piece-attacker idle"
+            />
+            <table className="combat-stats-tooltip">
+              <tr>
+                <td>Vida:</td>
+                <td>{attackerHealth}</td>
+              </tr>
+              <tr>
+                <td>Defensa:</td>
+                <td>{attackerDefense}</td>
+              </tr>
+              <tr>
+                <td>Daño:</td>
+                <td>{attackerPiece.attack}</td>
+              </tr>
+            </table>
           </div>
         </div>
+        
+        <div className="grid-item defender">
+        <div id='defender_life_container' className='life'>
+            <p><b>{defenderPiece.hp} HP</b></p>
+            <span className='life_bar'>
+              <span className='life_bar_content' style={{height: `${(defenderHealth / defenderPiece.hp) * 100}%`}}></span>
+            </span>
+            <p><b>{defenderHealth} HP</b></p>
+          </div>
+          <h3>Defensor: {defenderPiece.typeShow} {defenderPiece.colorShow}</h3>
+          <div className="piece-container">
+            <Piece
+              id={`${defenderPiece.type}_${defenderPiece.color}`}
+              color={defenderPiece.color}
+              piece={defenderPiece.type}
+              className="piece-defender idle"
+            />
+            <table className="combat-stats-tooltip">
+              <tr>
+                <td>Vida:</td>
+                <td>{defenderHealth}</td>
+              </tr>
+              <tr>
+                <td>Defensa:</td>
+                <td>{defenderPiece.attack}</td>
+              </tr>
+              <tr>
+                <td>Daño:</td>
+                <td>{defenderDefense}</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+          {attackerHealth > 0 && defenderHealth > 0 ? (
+            <div className="grid-item actions">
+              <button className="combat-button attack-button" onClick={handleAttack}>
+                {turn === 'attacker' ? '⚔️ Atacar' : '🛡️ Defender'}
+              </button>
+              <button
+                className="combat-button resilience-button"
+                onClick={handleResilience}
+                disabled={
+                  (turn === 'attacker' && attackerResilienceUsed[0]) ||
+                  (turn === 'defender' && defenderResilienceUsed[0])
+                }
+              >
+                🛡️ Resiliencia
+              </button>
+              <button
+                className="combat-button breaker-button"
+                onClick={handleBreaker}
+                disabled={
+                  (turn === 'attacker' && attackerBreakerUsed[0]) ||
+                  (turn === 'defender' && defenderBreakerUsed[0])
+                }
+              >
+                ⚒️ Quebranta hombres
+              </button>
+              <button className="combat-button exit-button" onClick={() => onClose(null)}>
+                💀 Huir
+              </button>
+            </div>
+          ) : (
+            <div className="combat-result">
+              <h3>
+                {attackerHealth <= 0
+                  ? `${defenderPiece.typeShow} ${defenderPiece.colorShow} ganó 🏆`
+                  : `${attackerPiece.typeShow} ${attackerPiece.colorShow} ganó 🏆`}
+              </h3>
+            </div>
+          )}
 
-        {attackerHealth > 0 && defenderHealth > 0 ? (
-          <div className="combat-actions">
-            <button className="combat-button attack-button" onClick={handleAttack}>
-              {turn === 'attacker' ? '⚔️ Atacar' : '🛡️ Defender'}
-            </button>
-            <button className="combat-button exit-button" onClick={() => onClose(null)}>
-              ❌ Salir
-            </button>
-          </div>
-        ) : (
-          <div className="combat-result">
-            <h3>
-              {attackerHealth <= 0
-                ? `${defenderPiece.typeShow} ${defenderPiece.colorShow} ganó 🏆`
-                : `${attackerPiece.typeShow} ${attackerPiece.colorShow} ganó 🏆`}
-            </h3>
-          </div>
-        )}
       </div>
     </div>
   );
