@@ -74,6 +74,41 @@ const RoomPage = () => {
     }
   }
 
+  function startGame() {
+    const button = document.getElementById('start_button');
+    button.disabled = true;
+
+    try {
+      axios.post(`${backendURL}/sessions`, {
+        'room_id': id
+      }, request_config)
+        .then( response => {
+          if (response.status === 201) {
+            axios.post(`${backendURL}/boards`, {
+              'session_id': response.data.id
+            }, request_config)
+              .then( boards_response => {
+                if (boards_response.status === 201) {
+                  navigate(`/games/${boards_response.data.id}`)
+                }
+              })
+              .catch( error => {
+                console.log(error);
+                button.disabled = false;
+              })
+          }
+        })
+        .catch( error => {
+          console.log(error);
+          button.disabled = false;
+        })
+    }
+    catch(error) {
+      console.log(error);
+      button.disabled = false;
+    }
+  }
+
   useEffect(() => {
     setDisplayNavbar(false);
     if ( roomLoaded ) return;
@@ -170,9 +205,9 @@ const RoomPage = () => {
             </table>
             { (player1 && player2) ? (
                 current_player_id == player1.id ? (
-                  <Link to='/game' className="startgame_button">
+                  <button id='start_button' className="startgame_button" onClick={startGame}>
                     Iniciar partida
-                  </Link>
+                  </button>
                 ) : (
                   <button className='startgame_button' disabled={true}>Esperando a jugador 1...</button>
                 )
