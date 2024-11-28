@@ -174,6 +174,13 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
       <div className="grid-combat-modal">
         
         <div className="grid-item attacker">
+          <div className='life'>
+            <p><b>{attackerPiece.hp} HP</b></p>
+            <span className='life_bar'>
+              <span className='life_bar_content' style={{height: `${(attackerHealth / attackerPiece.hp) * 100}%`}}></span>
+            </span>
+            <p><b>{attackerHealth} HP</b></p>
+          </div>
           <h3>Atacante: {attackerPiece.typeShow} {attackerPiece.colorShow}</h3>
           <div className="piece-container">
             <Piece
@@ -200,6 +207,13 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
         </div>
         
         <div className="grid-item defender">
+        <div id='defender_life_container' className='life'>
+            <p><b>{defenderPiece.hp} HP</b></p>
+            <span className='life_bar'>
+              <span className='life_bar_content' style={{height: `${(defenderHealth / defenderPiece.hp) * 100}%`}}></span>
+            </span>
+            <p><b>{defenderHealth} HP</b></p>
+          </div>
           <h3>Defensor: {defenderPiece.typeShow} {defenderPiece.colorShow}</h3>
           <div className="piece-container">
             <Piece

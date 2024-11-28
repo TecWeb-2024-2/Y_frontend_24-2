@@ -488,4 +488,44 @@
   bottom: -10%;
 }
 
+
+
+/* BARRA DE VIDA */
+
+.life {
+  position: absolute;
+  left: 3%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2%;
+}
+
+#defender_life_container {
+  right: 3%;
+  left: unset;
+}
+
+.life p {
+  color: white;
+}
+
+.life_bar {
+  height: 70%;
+  width: 50%;
+  display: flex;
+  align-items: end;
+  padding: 3px;
+  background-color: black;
+}
+
+.life_bar_content {
+  background-color: red;
+  width: 100%;
+  /* height: Especificado según la vida de la pieza; */
+  display: block;
+}
+
 /* ... */
