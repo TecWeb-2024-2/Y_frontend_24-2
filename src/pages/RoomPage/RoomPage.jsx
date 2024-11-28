@@ -2,13 +2,16 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import './RoomPage.css'
 import { useContext, useEffect, useState } from 'react';
 import axios from 'axios';
-import { PathsContext } from '../../App';
+import { DisplayNavContext, PathsContext } from '../../App';
 
 const RoomPage = () => {
   const {
     backendURL,
     mainPagePath
   } = useContext(PathsContext);
+  const {
+    setDisplayNavbar
+  } = useContext(DisplayNavContext);
 
   const { id } = useParams();
   const [roomTitle, setRoomTitle] = useState('');
@@ -36,6 +39,7 @@ const RoomPage = () => {
       axios.delete(`${backendURL}/rooms/${id}`, request_config)
         .then( response => {
           if ( response.status == 204 ) {
+            setDisplayNavbar(true);
             navigate(mainPagePath);
           }
           else {
@@ -71,6 +75,7 @@ const RoomPage = () => {
   }
 
   useEffect(() => {
+    setDisplayNavbar(false);
     if ( roomLoaded ) return;
 
     try {

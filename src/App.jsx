@@ -6,6 +6,7 @@ import AuthProvider from '../auth/AuthProvider'
 
 export const SessionContext = createContext(null);
 export const PathsContext = createContext(null);
+export const DisplayNavContext = createContext(null);
 
 const adminPanel = '/akingdrez/administrator'
 const adminLogin = '/akingdrez/administrator/login'
@@ -24,6 +25,7 @@ function App() {
   const [userConnected, setUserConnected] = useState(false);
   const [isRegisterOpen, setRegisterOpen] = useState(false);
   const [isLoginOpen, setLoginOpen] = useState(false);
+  const [displayNavbar, setDisplayNavbar] = useState(true);
 
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -69,10 +71,12 @@ function App() {
           aboutUsPath,
           backendURL
         }}>
-          <>
-            <Navbar />
-            <Router />
-          </>
+          <DisplayNavContext.Provider value={{ displayNavbar, setDisplayNavbar }}>
+            <>
+              <Navbar />
+              <Router />
+            </>
+          </DisplayNavContext.Provider>
         </PathsContext.Provider>
       </SessionContext.Provider>
     </AuthProvider>
