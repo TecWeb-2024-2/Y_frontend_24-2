@@ -3,6 +3,7 @@ import './App.css'
 import Navbar from './components/navbar/Navbar'
 import Router from './Router'
 import AuthProvider from '../auth/AuthProvider'
+import webSocketService from './services/WebSocketService'; // Asegúrate de importar tu WebSocketService
 
 export const SessionContext = createContext(null);
 export const PathsContext = createContext(null);
@@ -40,6 +41,20 @@ function App() {
     }
   }, []);
   
+  // Nueva lógica para conectar WebSocket
+  useEffect(() => {
+    const backendWebSocketURL = "ws://localhost:3000";
+    
+    if (!webSocketService.socket || webSocketService.socket.readyState === WebSocket.CLOSED) {
+      webSocketService.connect(backendWebSocketURL);
+    }
+  
+    return () => {
+      if (webSocketService.socket && webSocketService.socket.readyState !== WebSocket.CLOSED) {
+        webSocketService.disconnect();
+      }
+    };
+  }, []);
 
   const openRegisterModal = () => {
     setRegisterOpen(true);
@@ -83,4 +98,4 @@ function App() {
   );
 }
 
-export default App
+export default App;
