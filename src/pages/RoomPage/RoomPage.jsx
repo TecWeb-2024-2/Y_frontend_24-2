@@ -100,49 +100,107 @@ const RoomPage = () => {
 
   useEffect(() => {
     setDisplayNavbar(false);
-    if ( roomLoaded ) return;
-
-    try {
-      // Obtener info de la Room
-      axios.get(`${backendURL}/rooms/${id}`, request_config)
-        .then( response => {
-          if (response.status === 200) {
-            setRoomTitle(response.data.title);
-            // Obtener info del player1
-            if (response.data.player1_id != null) {
-              axios.get(`${backendURL}/players/${response.data.player1_id}`, request_config)
-                .then( player_response => {
-                  if (player_response.status === 200) {
-                    setPlayer1(player_response.data);
-                  }
-                })
-                .catch( error => {
-                  console.log('Error al obtener jugador 1 en Room:', error);
-                });
+  
+    if (!roomLoaded) {
+      try {
+        axios.get(`${backendURL}/rooms/${id}`, request_config)
+          .then(async (response) => {
+            if (response.status === 200) {
+              setRoomTitle(response.data.title);
+  
+              // Obtener info del player1
+              if (response.data.player1_id != null) {
+                const player1Response = await axios.get(
+                  `${backendURL}/players/${response.data.player1_id}`,
+                  request_config
+                );
+                if (player1Response.status === 200) setPlayer1(player1Response.data);
+              }
+  
+              // Obtener info del player2
+              if (response.data.player2_id != null) {
+                const player2Response = await axios.get(
+                  `${backendURL}/players/${response.data.player2_id}`,
+                  request_config
+                );
+                if (player2Response.status === 200) setPlayer2(player2Response.data);
+              }
+  
+              setRoomLoaded(true); // Aquí ya terminamos de cargar todo
             }
-            // Obtener info del player2
-            if (response.data.player2_id != null) {
-              axios.get(`${backendURL}/players/${response.data.player2_id}`, request_config)
-                .then( player_response => {
-                  if (player_response.status === 200) {
-                    setPlayer2(player_response.data);
-                  }
-                })
-                .catch( error => {
-                  console.log('Error al obtener jugador 2 en Room:', error);
-                });
+          })
+          .catch((error) => {
+            console.log('Error al obtener Room:', error);
+          });
+      } catch (error) {
+        console.log('Error al hacer consulta para obtener Room:', error);
+      }
+    }
+  
+    // WebSocket Logic
+    const ws = new WebSocket('ws://localhost:3000'); 
+  
+    ws.onopen = () => {
+      console.log('Conexión WebSocket establecida.');
+      ws.send(JSON.stringify({ type: 'joinRoom', roomId: id }));
+    };
+  
+    ws.onmessage = async (event) => {
+      const message = JSON.parse(event.data);
+      console.log('Message received:', message.type, message.payload);
+    
+      if (message.type === 'roomUpdated') {
+        const updatedRoom = message.payload;
+        if (updatedRoom.id === Number(id)) {
+          setRoomTitle(updatedRoom.title);
+    
+          // Obtener info actualizada de player1
+          if (updatedRoom.player1_id) {
+            try {
+              const player1Response = await axios.get(
+                `${backendURL}/players/${updatedRoom.player1_id}`,
+                request_config
+              );
+              if (player1Response.status === 200) setPlayer1(player1Response.data);
+            } catch (error) {
+              console.log('Error obteniendo player1:', error);
             }
-            setRoomLoaded(true);
+          } else {
+            setPlayer1(null); // Si no hay player1
           }
-        })
-        .catch( error => {
-          console.log('Error al obtener Room:', error);
-        });
-    }
-    catch(error) {
-      console.log('Error al hacer consulta para obtener Room:', error);
-    }
-  }, [])
+    
+          // Obtener info actualizada de player2
+          if (updatedRoom.player2_id) {
+            try {
+              const player2Response = await axios.get(
+                `${backendURL}/players/${updatedRoom.player2_id}`,
+                request_config
+              );
+              if (player2Response.status === 200) setPlayer2(player2Response.data);
+            } catch (error) {
+              console.log('Error obteniendo player2:', error);
+            }
+          } else {
+            setPlayer2(null); // Si no hay player2
+          }
+        }
+      }
+    };
+  
+    ws.onerror = (error) => {
+      console.error('Error en WebSocket:', error);
+    };
+  
+    ws.onclose = () => {
+      console.log('Conexión WebSocket cerrada.');
+    };
+  
+    return () => {
+      ws.close();
+    };
+  }, [id, roomLoaded]);
+  
+  
   
   return (
     <>
