@@ -41,48 +41,61 @@ const RoomModal = ({ isOpen, closeModal }) => {
 
   useEffect(() => {
     const backendWebSocketURL = "ws://localhost:3000";
-    
-    // Intentar conectar el WebSocket si aún no está conectado
+  
+    // Ensure the WebSocket is connected
     if (!webSocketService.socket || webSocketService.socket.readyState !== WebSocket.OPEN) {
-      webSocketService.connect(backendWebSocketURL);
+        webSocketService.connect(backendWebSocketURL);
     }
   
-    // Agregar listeners cuando el WebSocket esté conectado
+    // Add listeners when the WebSocket connection opens
+    const handleOpen = () => {
+        console.log("WebSocket connection established");
+
+        // Adding listeners after WebSocket is open
+        webSocketService.addListener('roomCreated', (newRoom) => {
+          console.log("Nueva sala:", newRoom);
+            setRooms(prevRooms => [...prevRooms, newRoom]);
+        });
+
+        webSocketService.addListener('roomUpdated', (updatedRoom) => {
+            setRooms(prevRooms =>
+                prevRooms.map(room => room.id === updatedRoom.id ? updatedRoom : room)
+            );
+        });
+    };
+
     if (webSocketService.socket.readyState === WebSocket.OPEN) {
-      webSocketService.addListener('roomCreated', (newRoom) => {
-        setRooms(prevRooms => [...prevRooms, newRoom]);
-      });
-  
-      webSocketService.addListener('roomUpdated', (updatedRoom) => {
-        setRooms(prevRooms =>
-          prevRooms.map(room => room.id === updatedRoom.id ? updatedRoom : room)
-        );
-      });
+      handleOpen();
     } else {
-      console.error('WebSocket no está conectado aún.');
+      webSocketService.socket.addEventListener('open', handleOpen);
     }
 
-    // Cargar las salas al montar el componente
+    // Fetch rooms initially
     const fetchRooms = async () => {
-      try {
-        const response = await axios.get(`${backendURL}/rooms`, request_config);
-        if (response.status === 200) {
-          setRooms(response.data);
+        try {
+            const response = await axios.get(`${backendURL}/rooms`, request_config);
+            if (response.status === 200) {
+              console.log("Rooms:", response.data);
+                setRooms(response.data);
+            }
+        } catch (error) {
+            console.log('Error al cargar salas:', error);
+        } finally {
+            setRoomsLoaded(true);
         }
-      } catch (error) {
-        console.log('Error al cargar salas:', error);
-      } finally {
-        setRoomsLoaded(true); // Actualiza cuando las salas se hayan cargado
-      }
     };
-    
+
     fetchRooms();
 
     return () => {
-      webSocketService.removeListener('roomCreated');
-      webSocketService.removeListener('roomUpdated');
+        webSocketService.removeListener('roomCreated');
+        webSocketService.removeListener('roomUpdated');
+        if (webSocketService.socket) {
+          webSocketService.socket.removeEventListener('open', handleOpen);
+        }
     };
-  }, []);
+}, []);
+
 
   return (
     <div className="modal-overlay">
