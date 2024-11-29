@@ -41,41 +41,43 @@ const RoomModal = ({ isOpen, closeModal }) => {
 
   useEffect(() => {
     const backendWebSocketURL = "ws://localhost:3000";
-  
-    // Ensure the WebSocket is connected
+
+    // Conectar al WebSocket si no está conectado
     if (!webSocketService.socket || webSocketService.socket.readyState !== WebSocket.OPEN) {
         webSocketService.connect(backendWebSocketURL);
     }
-  
-    // Add listeners when the WebSocket connection opens
+
+    const handleRoomCreated = (newRoom) => {
+        console.log("Nueva sala:", newRoom);
+        setRooms((prevRooms) => [...prevRooms, newRoom]);
+    };
+
+    const handleRoomUpdated = (updatedRoom) => {
+        setRooms((prevRooms) =>
+            prevRooms.map((room) => (room.id === updatedRoom.id ? updatedRoom : room))
+        );
+    };
+
     const handleOpen = () => {
         console.log("WebSocket connection established");
 
-        // Adding listeners after WebSocket is open
-        webSocketService.addListener('roomCreated', (newRoom) => {
-          console.log("Nueva sala:", newRoom);
-            setRooms(prevRooms => [...prevRooms, newRoom]);
-        });
-
-        webSocketService.addListener('roomUpdated', (updatedRoom) => {
-            setRooms(prevRooms =>
-                prevRooms.map(room => room.id === updatedRoom.id ? updatedRoom : room)
-            );
-        });
+        // Añadir oyentes únicos
+        webSocketService.addListener('roomCreated', handleRoomCreated);
+        webSocketService.addListener('roomUpdated', handleRoomUpdated);
     };
 
     if (webSocketService.socket.readyState === WebSocket.OPEN) {
-      handleOpen();
+        handleOpen();
     } else {
-      webSocketService.socket.addEventListener('open', handleOpen);
+        webSocketService.socket.addEventListener('open', handleOpen);
     }
 
-    // Fetch rooms initially
+    // Fetch rooms inicialmente
     const fetchRooms = async () => {
         try {
             const response = await axios.get(`${backendURL}/rooms`, request_config);
             if (response.status === 200) {
-              console.log("Rooms:", response.data);
+                console.log("Rooms:", response.data);
                 setRooms(response.data);
             }
         } catch (error) {
@@ -87,14 +89,16 @@ const RoomModal = ({ isOpen, closeModal }) => {
 
     fetchRooms();
 
+    // Cleanup para eliminar oyentes duplicados
     return () => {
-        webSocketService.removeListener('roomCreated');
-        webSocketService.removeListener('roomUpdated');
+        webSocketService.removeListener('roomCreated', handleRoomCreated);
+        webSocketService.removeListener('roomUpdated', handleRoomUpdated);
         if (webSocketService.socket) {
-          webSocketService.socket.removeEventListener('open', handleOpen);
+            webSocketService.socket.removeEventListener('open', handleOpen);
         }
     };
-}, []);
+}, [backendURL, request_config]);
+
 
 
   return (
