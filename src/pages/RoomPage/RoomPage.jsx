@@ -80,35 +80,38 @@ const RoomPage = () => {
   function startGame() {
     const button = document.getElementById('start_button');
     button.disabled = true;
-
+  
     try {
       axios.post(`${backendURL}/sessions`, {
         'room_id': id
       }, request_config)
-        .then( response => {
-          if (response.status === 201) {
-            const gameId = response.data.id
-            navigate(`/games/${gameId}`)
-
-            const message = {
-              type: 'startgame',
-              gameId: gameId,
-              initiator: current_player_id, // Jugador que inicia la partida
-            };
-            console.log('intentando mandar el mensaje al backend .........')
-            WebSocketService.send('startgame', message); // Usa WebSocketService
-          }
-        })
-        .catch( error => {
-          console.log(error);
-          button.disabled = false;
-        })
-    }
-    catch(error) {
+      .then(response => {
+        if (response.status === 201) {
+          const gameId = response.data.id;
+          navigate(`/games/${gameId}`);
+  
+          // Enviar mensaje startgame con roomId
+          const message = {
+            type: 'startgame',
+            gameId: gameId,
+            roomId: id, // Enviamos directamente el roomId
+            initiator: current_player_id, // Jugador que inicia la partida
+          };
+  
+          console.log('Intentando mandar el mensaje al backend con roomId...');
+          WebSocketService.send('startgame', message); // Usa WebSocketService para enviar el mensaje
+        }
+      })
+      .catch(error => {
+        console.log(error);
+        button.disabled = false;
+      });
+    } catch (error) {
       console.log(error);
       button.disabled = false;
     }
   }
+  
 
   useEffect(() => {
     setDisplayNavbar(false);
