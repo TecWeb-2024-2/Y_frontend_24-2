@@ -84,18 +84,7 @@ const RoomPage = () => {
       }, request_config)
         .then( response => {
           if (response.status === 201) {
-            axios.post(`${backendURL}/boards`, {
-              'session_id': response.data.id
-            }, request_config)
-              .then( boards_response => {
-                if (boards_response.status === 201) {
-                  navigate(`/games/${boards_response.data.id}`)
-                }
-              })
-              .catch( error => {
-                console.log(error);
-                button.disabled = false;
-              })
+            navigate(`/games/${response.data.id}`)
           }
         })
         .catch( error => {

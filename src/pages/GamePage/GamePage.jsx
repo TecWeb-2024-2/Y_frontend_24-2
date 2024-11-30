@@ -37,26 +37,17 @@ const GamePage = () => {
     button.disabled = true;
     
     try {
-      axios.get(`${backendURL}/boards/${id}`, request_config)
-        .then( board_response => {
-          if (board_response.status === 200) {
-            axios.get(`${backendURL}/sessions/${board_response.data.session_id}`, request_config)
-              .then( session_response => {
-                if (session_response.status === 200) {
-                  axios.get(`${backendURL}/rooms/${session_response.data.room_id}`, request_config)
-                    .then( room_response => {
-                      if (room_response.status === 200) {
-                        axios.delete(`${backendURL}/rooms/${room_response.data.id}`, request_config)
-                          .then( response => {
-                            if ( response.status == 204 ) {
-                              setDisplayNavbar(true);
-                              navigate(mainPagePath);
-                            }
-                          })
-                          .catch(error => {
-                            console.log(error);
-                            button.disabled = false;
-                          })
+      axios.get(`${backendURL}/sessions/${id}`, request_config)
+        .then( session_response => {
+          if (session_response.status === 200) {
+            axios.get(`${backendURL}/rooms/${session_response.data.room_id}`, request_config)
+              .then( room_response => {
+                if (room_response.status === 200) {
+                  axios.delete(`${backendURL}/rooms/${room_response.data.id}`, request_config)
+                    .then( response => {
+                      if ( response.status == 204 ) {
+                        setDisplayNavbar(true);
+                        navigate(mainPagePath);
                       }
                     })
                     .catch(error => {
