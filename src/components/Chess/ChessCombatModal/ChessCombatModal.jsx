@@ -242,7 +242,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
                 </span>
                 <p><b>{attackerHealth} HP</b></p>
               </div>
-              <h3>Atacante: {attackerPiece.typeShow} {attackerPiece.colorShow}</h3>
+              {/* <h3>Atacante: {attackerPiece.typeShow} {attackerPiece.colorShow}</h3> */}
               <div className="piece-container">
                 <Piece
                   id={`${attackerPiece.type}_${attackerPiece.color}`}
@@ -275,7 +275,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
                 </span>
                 <p><b>{defenderHealth} HP</b></p>
               </div>
-              <h3>Defensor: {defenderPiece.typeShow} {defenderPiece.colorShow}</h3>
+              {/* <h3>Defensor: {defenderPiece.typeShow} {defenderPiece.colorShow}</h3> */}
               <div className="piece-container">
                 <Piece
                   id={`${defenderPiece.type}_${defenderPiece.color}`}
@@ -330,11 +330,11 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
                 </div>
               ) : (
                 <div className="combat-result">
-                  <h3>
-                    {attackerHealth <= 0
-                      ? `${defenderPiece.typeShow} ${defenderPiece.colorShow} ganó 🏆`
-                      : `${attackerPiece.typeShow} ${attackerPiece.colorShow} ganó 🏆`}
-                  </h3>
+                  {/* <h3>
+                {attackerHealth <= 0
+                  ? `${defenderPiece.typeShow} ${defenderPiece.colorShow} ganó 🏆`
+                  : `${attackerPiece.typeShow} ${attackerPiece.colorShow} ganó 🏆`}
+              </h3> */}
                 </div>
               )}
           </>

@@ -39,3 +39,11 @@ export const playCaptureSound = () => {
     audio.volume = 0.5;
     audio.play();
 };
+
+// Sonido cuando una pieza es derrotada.
+export const playDefeatSound = () => {
+    const audioSelection = `../../../../assets/sounds/defeat.wav`
+    const audio = new Audio(audioSelection);
+    audio.volume = 0.5;
+    audio.play();
+}
