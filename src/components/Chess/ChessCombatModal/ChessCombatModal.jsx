@@ -169,6 +169,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
   const handleResilience = () => {
     if (turn === 'attacker' && !attackerResilienceUsed[0]) {
       const new_defense = Math.ceil(attackerDefense * 1.15);  // Aumenta defensa 15%
+      console.log(`Nueva defensa para atacante: ${new_defense}`);
       updatePieceStatus(backendURL, request_config, attackerPiece.status_id, { 'actual_defense': new_defense });
       setAttackerDefense(new_defense);
       setAttackerResilienceUsed([true, turnCount]);            // Habilidad es activada, y guarda el turno de activación.
@@ -176,6 +177,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
       setTurn('defender');
     } else if (turn === 'defender' && !defenderResilienceUsed[0]) {
       const new_defense = Math.ceil(defenderDefense * 1.15);  // Aumenta defensa 15%
+      console.log(`Nueva defensa para defensor: ${new_defense}`);
       updatePieceStatus(backendURL, request_config, defenderPiece.status_id, { 'actual_defense': new_defense });
       setDefenderDefense(new_defense);
       setDefenderResilienceUsed([true, turnCount]);            // Habilidad es activada, y guarda el turno de activación.
@@ -189,6 +191,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
   const handleBreaker = () => {
     if (turn === 'attacker' && !attackerBreakerUsed[0]) {
       const new_defense = Math.floor(defenderDefense * 0.85);  // Reduce defensa del defensor 15%
+      console.log(`Nueva defensa para defensor: ${new_defense}`);
       updatePieceStatus(backendURL, request_config, defenderPiece.status_id, { 'actual_defense': new_defense });
       setDefenderDefense(new_defense);
       setAttackerBreakerUsed([true, turnCount]);               // Habilidad es activada, y guarda el turno de activación.
@@ -196,6 +199,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
       setTurn('defender');
     } else if (turn === 'defender' && !defenderBreakerUsed[0]) {
       const new_defense = Math.floor(attackerDefense * 0.85);  // Reduce defensa del defensor 15%
+      console.log(`Nueva defensa para atacante: ${new_defense}`);
       updatePieceStatus(backendURL, request_config, attackerPiece.status_id, { 'actual_defense': new_defense });
       setAttackerDefense(new_defense);
       setDefenderBreakerUsed([true, turnCount]);               // Habilidad es activada, y guarda el turno de activación.
