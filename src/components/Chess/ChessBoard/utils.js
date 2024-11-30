@@ -36,6 +36,7 @@ export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, 
                 ejecutarMovimiento(selectedRow, selectedCol, row, col);
               } else {
                 derrotaronAtacante(selectedRow, selectedCol);
+                deleteAttackerPiece(backendURL, selectedPiece, request_config)
                 showMessage("¡Tu pieza ha sido capturada por el defensor!");
               }
             } else {
@@ -69,6 +70,7 @@ export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, 
                 ejecutarMovimiento(selectedRow, selectedCol, row, col);
               } else {
                 derrotaronAtacante(selectedRow, selectedCol);
+                deleteAttackerPiece(backendURL, selectedPiece, request_config)
                 showMessage("¡Tu pieza ha sido capturada por el defensor!");
               }
             } else {
@@ -103,6 +105,7 @@ export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, 
                 ejecutarMovimiento(selectedRow, selectedCol, row, col);
               } else {
                 derrotaronAtacante(selectedRow, selectedCol);
+                deleteAttackerPiece(backendURL, selectedPiece, request_config)
                 showMessage("¡Tu pieza ha sido capturada por el defensor!");
               }
             } else {
@@ -137,6 +140,7 @@ export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, 
                 ejecutarMovimiento(selectedRow, selectedCol, row, col);
               } else {
                 derrotaronAtacante(selectedRow, selectedCol);
+                deleteAttackerPiece(backendURL, selectedPiece, request_config)
                 showMessage("¡Tu pieza ha sido capturada por el defensor!");
               }
             } else {
@@ -171,6 +175,7 @@ export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, 
                 ejecutarMovimiento(selectedRow, selectedCol, row, col);
               } else {
                 derrotaronAtacante(selectedRow, selectedCol);
+                deleteAttackerPiece(backendURL, selectedPiece, request_config)
                 showMessage("¡Tu pieza ha sido capturada por el defensor!");
               }
             } else {
@@ -205,6 +210,7 @@ export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, 
                 ejecutarMovimiento(selectedRow, selectedCol, row, col);
               } else {
                 derrotaronAtacante(selectedRow, selectedCol);
+                deleteAttackerPiece(backendURL, selectedPiece, request_config)
                 showMessage("¡Tu pieza ha sido capturada por el defensor!");
               }
             } else {
@@ -230,6 +236,7 @@ export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, 
           ejecutarMovimiento(selectedRow, selectedCol, row, col);
         } else {
           derrotaronAtacante(selectedRow, selectedCol);
+          deleteAttackerPiece(backendURL, selectedPiece, request_config)
           showMessage("¡Tu pieza ha sido capturada por el defensor!");
         }
       } else {
@@ -247,26 +254,15 @@ export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, 
     console.log(
       `Movimiento válido: (${columns[fromCol]}, ${Math.abs(8 - fromRow)}) -> (${columns[toCol]}, ${Math.abs(8 - toRow)})`
     );
-    movePiece(fromRow, fromCol, toRow, toCol);          // Realiza el movimiento
+    movePiece(fromRow, fromCol, toRow, toCol);                      // Realiza el movimiento
     if (selectedMove.isCapture) {
-      async function deletePiece() {
-        axios.delete(`${backendURL}/pieces/${targetPiece.id}`, request_config)
-          .then( response => {
-            if (response.status === 204) {
-              console.log(`Pieza eliminada: ${JSON.stringify(targetPiece)}`);
-            }
-          })
-          .catch(error => {
-            console.log(error);
-          })
-      }
-      deletePiece();
-      playCaptureSound();                               // Sonido de captura
+      deleteDefenderPiece(backendURL, targetPiece, request_config); // Eliminar la pieza en la base de datos
+      playCaptureSound();                                           // Sonido de captura
     }
-    setSelectedSquare(null);                            // Limpiar la casilla seleccionada
-    setSelectedPiece(null);                             // Limpiar la pieza seleccionada
-    setMovements((prevMovements) => prevMovements + 1); // Actualizar turno
-    setValidMoves([]);                                  // Limpiar el resaltado después del movimiento
+    setSelectedSquare(null);                                        // Limpiar la casilla seleccionada
+    setSelectedPiece(null);                                         // Limpiar la pieza seleccionada
+    setMovements((prevMovements) => prevMovements + 1);             // Actualizar turno
+    setValidMoves([]);                                              // Limpiar el resaltado después del movimiento
   }
 
   // Función para eliminar la pieza seleccionada cuando el defensor gana.
@@ -287,3 +283,34 @@ export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, 
   }
 
 };
+
+
+/*
+* FUNCIONES PARA ACTUALIZAR LA BASE DE DATOS.
+*/
+
+// Función que elimina la pieza defensiva de la base de datos.
+async function deleteDefenderPiece(backendURL, targetPiece, request_config) {
+  axios.delete(`${backendURL}/pieces/${targetPiece.id}`, request_config)
+    .then( response => {
+      if (response.status === 204) {
+        console.log(`Pieza eliminada: ${JSON.stringify(targetPiece)}`);
+      }
+    })
+    .catch(error => {
+      console.log(error);
+    })
+}
+
+// Función que elimina la pieza atacante de la base de datos.
+async function deleteAttackerPiece(backendURL, selectedPiece, request_config) {
+  axios.delete(`${backendURL}/pieces/${selectedPiece.id}`, request_config)
+    .then( response => {
+      if (response.status === 204) {
+        console.log(`Pieza eliminada: ${JSON.stringify(selectedPiece)}`);
+      }
+    })
+    .catch(error => {
+      console.log(error);
+    })
+}
