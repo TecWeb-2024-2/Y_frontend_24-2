@@ -31,7 +31,7 @@ export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, 
             if (winner) {
               console.log(`${winner} es el ganador`);
               // Realiza acciones dependiendo del ganador
-              if (winner === selectedPiece.type) {
+              if (winner.type === selectedPiece.type && winner.color === selectedPiece.color) {
                 // Atacante ganó, realiza el movimiento
                 ejecutarMovimiento(selectedRow, selectedCol, row, col);
               } else {
@@ -65,7 +65,7 @@ export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, 
           startCombat(selectedPiece, targetPiece).then((winner) => {
             if (winner) {
               // Realiza acciones dependiendo del ganador
-              if (winner === selectedPiece.type) {
+              if (winner.type === selectedPiece.type && winner.color === selectedPiece.color) {
                 // Atacante ganó, realiza el movimiento
                 ejecutarMovimiento(selectedRow, selectedCol, row, col);
               } else {
@@ -100,7 +100,7 @@ export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, 
             if (winner) {
               console.log(`${winner} es el ganador`);
               // Realiza acciones dependiendo del ganador
-              if (winner === selectedPiece.type) {
+              if (winner.type === selectedPiece.type && winner.color === selectedPiece.color) {
                 // Atacante ganó, realiza el movimiento
                 ejecutarMovimiento(selectedRow, selectedCol, row, col);
               } else {
@@ -135,7 +135,7 @@ export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, 
             if (winner) {
               console.log(`${winner} es el ganador`);
               // Realiza acciones dependiendo del ganador
-              if (winner === selectedPiece.type) {
+              if (winner.type === selectedPiece.type && winner.color === selectedPiece.color) {
                 // Atacante ganó, realiza el movimiento
                 ejecutarMovimiento(selectedRow, selectedCol, row, col);
               } else {
@@ -170,7 +170,7 @@ export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, 
             if (winner) {
               console.log(`${winner} es el ganador`);
               // Realiza acciones dependiendo del ganador
-              if (winner === selectedPiece.type) {
+              if (winner.type === selectedPiece.type && winner.color === selectedPiece.color) {
                 // Atacante ganó, realiza el movimiento
                 ejecutarMovimiento(selectedRow, selectedCol, row, col);
               } else {
@@ -205,7 +205,7 @@ export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, 
             if (winner) {
               console.log(`${winner} es el ganador`);
               // Realiza acciones dependiendo del ganador
-              if (winner === selectedPiece.type) {
+              if (winner.type === selectedPiece.type && winner.color === selectedPiece.color) {
                 // Atacante ganó, realiza el movimiento
                 ejecutarMovimiento(selectedRow, selectedCol, row, col);
               } else {
@@ -229,9 +229,9 @@ export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, 
     console.log(`TargetPiece hp: ${targetPiece.hp}`)
     startCombat(selectedPiece, targetPiece).then((winner) => {
       if (winner) {
-        console.log(`${winner} es el ganador`);
+        console.log(`${winner.type} ${winner.color} es el ganador`);
         // Realiza acciones dependiendo del ganador
-        if (winner === selectedPiece.type) {
+        if (winner.type === selectedPiece.type && winner.color === selectedPiece.color) {
           // Atacante ganó, realiza el movimiento
           ejecutarMovimiento(selectedRow, selectedCol, row, col);
         } else {
