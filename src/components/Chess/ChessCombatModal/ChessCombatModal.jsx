@@ -168,12 +168,16 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
   // Manejo de Resiliencia
   const handleResilience = () => {
     if (turn === 'attacker' && !attackerResilienceUsed[0]) {
-      setAttackerDefense(Math.ceil(attackerDefense * 1.15));  // Aumenta defensa 15%
+      const new_defense = Math.ceil(attackerDefense * 1.15);  // Aumenta defensa 15%
+      updatePieceStatus(backendURL, request_config, attackerPiece.status_id, { 'actual_defense': new_defense });
+      setAttackerDefense(new_defense);
       setAttackerResilienceUsed([true, turnCount]);            // Habilidad es activada, y guarda el turno de activación.
       setMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} usó Resiliencia y aumentó su defensa 🛡️`);
       setTurn('defender');
     } else if (turn === 'defender' && !defenderResilienceUsed[0]) {
-      setDefenderDefense(Math.ceil(defenderDefense * 1.15));  // Aumenta defensa 15%
+      const new_defense = Math.ceil(defenderDefense * 1.15);  // Aumenta defensa 15%
+      updatePieceStatus(backendURL, request_config, defenderPiece.status_id, { 'actual_defense': new_defense });
+      setDefenderDefense(new_defense);
       setDefenderResilienceUsed([true, turnCount]);            // Habilidad es activada, y guarda el turno de activación.
       setMessage(`${defenderPiece.typeShow} ${defenderPiece.colorShow} usó Resiliencia y aumentó su defensa 🛡️`);
       setTurn('attacker');
@@ -184,12 +188,16 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
   // Manejo de Quebranta hombres
   const handleBreaker = () => {
     if (turn === 'attacker' && !attackerBreakerUsed[0]) {
-      setDefenderDefense(Math.floor(defenderDefense * 0.85));  // Reduce defensa del defensor 15%
+      const new_defense = Math.floor(defenderDefense * 0.85);  // Reduce defensa del defensor 15%
+      updatePieceStatus(backendURL, request_config, defenderPiece.status_id, { 'actual_defense': new_defense });
+      setDefenderDefense(new_defense);
       setAttackerBreakerUsed([true, turnCount]);               // Habilidad es activada, y guarda el turno de activación.
       setMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} usó Quebranta hombres y redujo la defensa del enemigo 🪓`);
       setTurn('defender');
     } else if (turn === 'defender' && !defenderBreakerUsed[0]) {
-      setAttackerDefense(Math.floor(attackerDefense * 0.85));  // Reduce defensa del atacante 15%
+      const new_defense = Math.floor(attackerDefense * 0.85);  // Reduce defensa del defensor 15%
+      updatePieceStatus(backendURL, request_config, attackerPiece.status_id, { 'actual_defense': new_defense });
+      setAttackerDefense(new_defense);
       setDefenderBreakerUsed([true, turnCount]);               // Habilidad es activada, y guarda el turno de activación.
       setMessage(`${defenderPiece.typeShow} ${defenderPiece.colorShow} usó Quebranta hombres y redujo la defensa del enemigo 🪓`);
       setTurn('attacker');
@@ -203,20 +211,24 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
       // Si el Quebranta Hombres del defensor está activa, y fue activada turnos después.
       // if (!defenderBreakerUsed[0] && (defenderBreakerUsed[1] > attackerResilienceUsed[1])){
       // }
+      updatePieceStatus(backendURL, request_config, attackerPiece.status_id, { 'actual_defense': attackerPiece.defense });
       setAttackerDefense(attackerPiece.defense);
     }
     if (turnCount - defenderResilienceUsed[1] > 4) {
+      updatePieceStatus(backendURL, request_config, defenderPiece.status_id, { 'actual_defense': defenderPiece.defense });
       setDefenderDefense(defenderPiece.defense);
     }
     if (turnCount - attackerBreakerUsed[1] > 4) {
       // Si la Resiliencia del defensor está activa, y fue activada turnos después.}
       if (!defenderResilienceUsed[0] && (defenderResilienceUsed[1] > attackerBreakerUsed[1])) {
+        updatePieceStatus(backendURL, request_config, defenderPiece.status_id, { 'actual_defense': defenderPiece.defense });
         setDefenderDefense(defenderPiece.defense);
       }
     }
     if (turnCount - defenderBreakerUsed[1] > 4) {
       // Si la Resiliencia del atacante está activa, y fue activada turnos después.
       if (!attackerResilienceUsed[0] && (attackerResilienceUsed[1] >defenderBreakerUsed[1])) {
+        updatePieceStatus(backendURL, request_config, attackerPiece.status_id, { 'actual_defense': attackerPiece.defense });
         setAttackerDefense(attackerPiece.defense);
       }
     }
