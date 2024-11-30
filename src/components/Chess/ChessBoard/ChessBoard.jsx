@@ -68,8 +68,10 @@ const ChessBoard = () => {
         type: piece,
         isWhite: () => fullColor === 'white',
         id: null,
+        status_id: null,
       };
 
+      /* Crear pieza en base de datos */
       async function initializePiece() {
         try {
           axios.post(`${backendURL}/pieces`, {
@@ -87,7 +89,24 @@ const ChessBoard = () => {
             .then( response => {
               if (response.status === 201) {
                 initialBoard[row][col].id = response.data.id;
-                console.log(`Pieza creada: ${response.data}`);
+                console.log(`Pieza creada: ${JSON.stringify(response.data)}`);
+
+                /* Crear estado de pieza en base de datos */
+                axios.post(`${backendURL}/piecestatuses`, {
+                  'piece_id': response.data.id,
+                  'actual_life': response.data.life,
+                  'actual_defense': response.data.defense,
+                  'actual_atack': response.data.atack
+                }, request_config)
+                  .then( status_response => {
+                    if (status_response.status === 201) {
+                      console.log(`Estado de pieza creada: ${JSON.stringify(status_response.data)}`)
+                      initialBoard[row][col].status_id = status_response.data.id;
+                    }
+                  })
+                  .catch(error => {
+                    console.log(error);
+                  })
               }
             })
             .catch(error => {

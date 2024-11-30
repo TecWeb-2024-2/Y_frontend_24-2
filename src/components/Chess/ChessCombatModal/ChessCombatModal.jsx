@@ -1,8 +1,25 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import Piece from '../ChessPiece/ChessPiece';
+import { updatePieceStatus } from '../utilsPieceStatus';
 import './ChessCombatModal.css';
+import { PathsContext } from '../../../App';
 
 const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
+  /* 
+  * UTILIDAD BACKEND
+  */
+
+  const {
+    backendURL
+  } = useContext(PathsContext);
+
+  const token = localStorage.getItem('token');
+  const request_config = {
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  };
+
   const [message, setMessage] = useState(`${attackerPiece.typeShow} ${attackerPiece.colorShow} inició el combate con un golpe sorpresa 🎯`);
   const [turn, setTurn] = useState('attacker');                                        // Determina de quién es el turno
   const [turnCount, setTurnCount] = useState(1)                                        // Contador de turnos
@@ -37,8 +54,13 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
       setTimeout(() => {
         hitted_piece_element.classList.remove(`${defenderPiece.type}_${defenderPiece.color}_hit_animation`, 'hit_animation');
       })
+      /* Ejecutar accion */
       const initialDamage = calculateDamage(attackerPiece, defenderPiece);
-      setDefenderHealth((prev) => Math.max(prev - initialDamage, 0)); // Aplica daño al defensor
+      setDefenderHealth((prev) => {
+        const new_life = Math.max(prev - initialDamage, 0);
+        updatePieceStatus(backendURL, request_config, defenderPiece.status_id, { 'actual_life': new_life });
+        return new_life;
+      }); // Aplica daño al defensor
       setMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} causó ${initialDamage} de daño con un golpe inicial ⚡`);
       actions.style.display = 'flex';
     }, 1000)
