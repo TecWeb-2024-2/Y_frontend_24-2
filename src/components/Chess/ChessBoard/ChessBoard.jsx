@@ -184,6 +184,7 @@ const ChessBoard = () => {
     return new Promise((resolve) => {
       const handleClose = (winner) => {
         setCombatModalVisible(false); // Cierra el modal
+        console.log(`Ganador ${winner.type} ${winner.color}`)
         resolve(winner);              // Resuelve la promesa con el ganador
       };
 
@@ -368,7 +369,6 @@ const ChessBoard = () => {
     return moves;
   };
   
-  
 
   // Alternar el resaltado de una casilla
   const toggleHighlight = (row, col) => {
@@ -451,17 +451,6 @@ const ChessBoard = () => {
       console.log(`Casilla seleccionada (${columns[col]}, ${Math.abs(8 - row)}): Vacía`);
     }
   };
-
-
-  // Modal retroalimentación finalización partida.
-  const handleCombatEnd = (winner, loser, stats) => {
-    setCombatSummary({
-      winner: winner.name,
-      loser: loser.name,
-      stats,                 // Puede ser: daño total, turnos usados, etc.
-    });
-  };
-  
 
   // Condiciones para finalizar la partida durante cada turno.
   useEffect(() => {
