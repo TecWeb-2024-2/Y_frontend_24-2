@@ -1,8 +1,16 @@
+import axios from 'axios';
 import { playCaptureSound } from '../../../utils/soundPieces';
 import Swal from "sweetalert2";
 
-export const messageAlertAndMovement = (targetPiece, selectedPiece, selectedRow, selectedCol, row, col, 
+export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, selectedRow, selectedCol, row, col, 
   movePiece, setSelectedSquare, setSelectedPiece, setMovements, setValidMoves, selectedMove, movements, columns, startCombat, pieces) => {
+
+  const token = localStorage.getItem('token');
+  const request_config = {
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  };
     
   if (targetPiece?.type === "king") {
 
@@ -235,6 +243,18 @@ export const messageAlertAndMovement = (targetPiece, selectedPiece, selectedRow,
     );
     movePiece(fromRow, fromCol, toRow, toCol);          // Realiza el movimiento
     if (selectedMove.isCapture) {
+      async function deletePiece() {
+        axios.delete(`${backendURL}/pieces/${targetPiece.id}`, request_config)
+          .then( response => {
+            if (response.status === 204) {
+              console.log(`Pieza eliminada: ${JSON.stringify(targetPiece)}`);
+            }
+          })
+          .catch(error => {
+            console.log(error);
+          })
+      }
+      deletePiece();
       playCaptureSound();                               // Sonido de captura
     }
     setSelectedSquare(null);
