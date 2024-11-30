@@ -130,7 +130,7 @@ const ChessBoard = () => {
 
   const showMessage = (text) => {
     setMessage(text);
-    setTimeout(() => setMessage(null), 2000); // Borrar mensaje después de 2 segundos
+    setTimeout(() => setMessage(null), 2500); // Borrar mensaje después de 2 segundos
   };
 
   // Si es turno de las blancas
@@ -366,7 +366,7 @@ const ChessBoard = () => {
         // Función que se encarga de mostrar alertas especiales de acuerdo al movimiento, 
         // como captura de pieza, movimiento especial, etc.
         messageAlertAndMovement(backendURL, targetPiece, selectedPiece, board, selectedRow, selectedCol, row, col, 
-                     movePiece, setSelectedSquare, setSelectedPiece, setMovements, setValidMoves, setBoard, 
+                     movePiece, setSelectedSquare, setSelectedPiece, setMovements, setValidMoves, setBoard, showMessage, 
                      selectedMove, movements, columns, startCombat, pieces);
   
       }

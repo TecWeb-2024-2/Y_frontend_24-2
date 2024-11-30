@@ -3,7 +3,7 @@ import { playCaptureSound, playDefeatSound } from '../../../utils/soundPieces';
 import Swal from "sweetalert2";
 
 export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, board, selectedRow, selectedCol, row, col, 
-  movePiece, setSelectedSquare, setSelectedPiece, setMovements, setValidMoves, setBoard, selectedMove, movements, columns, startCombat, pieces) => {
+  movePiece, setSelectedSquare, setSelectedPiece, setMovements, setValidMoves, setBoard, showMessage, selectedMove, movements, columns, startCombat, pieces) => {
 
   const token = localStorage.getItem('token');
   const request_config = {
@@ -36,6 +36,7 @@ export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, 
                 ejecutarMovimiento(selectedRow, selectedCol, row, col);
               } else {
                 derrotaronAtacante(selectedRow, selectedCol);
+                showMessage("¡Tu pieza ha sido capturada por el defensor!");
               }
             } else {
               console.log("El combate fue cancelado.");
@@ -68,6 +69,7 @@ export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, 
                 ejecutarMovimiento(selectedRow, selectedCol, row, col);
               } else {
                 derrotaronAtacante(selectedRow, selectedCol);
+                showMessage("¡Tu pieza ha sido capturada por el defensor!");
               }
             } else {
               console.log("El combate fue cancelado.");
@@ -101,6 +103,7 @@ export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, 
                 ejecutarMovimiento(selectedRow, selectedCol, row, col);
               } else {
                 derrotaronAtacante(selectedRow, selectedCol);
+                showMessage("¡Tu pieza ha sido capturada por el defensor!");
               }
             } else {
               console.log("El combate fue cancelado.");
@@ -134,6 +137,7 @@ export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, 
                 ejecutarMovimiento(selectedRow, selectedCol, row, col);
               } else {
                 derrotaronAtacante(selectedRow, selectedCol);
+                showMessage("¡Tu pieza ha sido capturada por el defensor!");
               }
             } else {
               console.log("El combate fue cancelado.");
@@ -167,6 +171,7 @@ export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, 
                 ejecutarMovimiento(selectedRow, selectedCol, row, col);
               } else {
                 derrotaronAtacante(selectedRow, selectedCol);
+                showMessage("¡Tu pieza ha sido capturada por el defensor!");
               }
             } else {
               console.log("El combate fue cancelado.");
@@ -200,6 +205,7 @@ export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, 
                 ejecutarMovimiento(selectedRow, selectedCol, row, col);
               } else {
                 derrotaronAtacante(selectedRow, selectedCol);
+                showMessage("¡Tu pieza ha sido capturada por el defensor!");
               }
             } else {
               console.log("El combate fue cancelado.");
@@ -224,6 +230,7 @@ export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, 
           ejecutarMovimiento(selectedRow, selectedCol, row, col);
         } else {
           derrotaronAtacante(selectedRow, selectedCol);
+          showMessage("¡Tu pieza ha sido capturada por el defensor!");
         }
       } else {
         console.log("El combate fue cancelado.");
