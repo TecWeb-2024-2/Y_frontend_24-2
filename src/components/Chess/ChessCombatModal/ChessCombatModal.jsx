@@ -90,7 +90,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
       setMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} causó ${initialDamage} de daño con un golpe inicial ⚡`);
       actions.style.display = 'flex';
     }, 1000)
-  }, []);
+  }, [loading]);
 
   // Verifica si hay un ganador y cierra el modal con el resultado
   useEffect(() => {
