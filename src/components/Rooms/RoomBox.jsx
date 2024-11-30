@@ -27,10 +27,16 @@ const RoomBox = ({ room_data }) => {
     try {
       setButtonDisabled(true);
       const response = await axios.put(`${backendURL}/rooms/${room_data.id}`, {
-        player2_id: current_player_id
+        player2_id: current_player_id,
       }, request_config);
-
+  
       if (response.status === 200) {
+        // Enviar mensaje de WebSocket informando que el jugador se unió
+        webSocketService.send('joinRoom', {
+          playerId: current_player_id, // ID del jugador
+          roomId: room_data.id,        // ID de la sala
+        });
+  
         navigate(`/rooms/${room_data.id}`);
       }
     } catch (error) {
@@ -38,6 +44,7 @@ const RoomBox = ({ room_data }) => {
       setButtonDisabled(false);
     }
   }
+  
 
   useEffect(() => {
     const fetchPlayerData = async (playerId, setPlayer, setLoaded) => {
