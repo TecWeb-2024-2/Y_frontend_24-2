@@ -72,19 +72,19 @@ const RoomModal = ({ isOpen, closeModal }) => {
         webSocketService.socket.addEventListener('open', handleOpen);
     }
 
-    // Fetch rooms inicialmente
+    // Fetch rooms solo una vez si aún no están cargadas
     const fetchRooms = async () => {
+      if (!roomsLoaded) {
         try {
-            const response = await axios.get(`${backendURL}/rooms`, request_config);
-            if (response.status === 200) {
-                console.log("Rooms:", response.data);
-                setRooms(response.data);
-            }
-        } catch (error) {
-            console.log('Error al cargar salas:', error);
-        } finally {
+          const response = await axios.get(`${backendURL}/rooms`, request_config);
+          if (response.status === 200) {
+            setRooms(response.data);
             setRoomsLoaded(true);
+          }
+        } catch (error) {
+          console.log('Error al cargar salas:', error);
         }
+      }
     };
 
     fetchRooms();
