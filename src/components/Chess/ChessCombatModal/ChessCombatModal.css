@@ -428,12 +428,6 @@
   padding: 0.5vw;   /* Espacio interno */
 }
 
-.combat-stats-tooltip tr:hover {
-  background-color: rgba(221, 214, 214, 0.208); 
-  cursor: pointer;
-}
-
-
 /*
 * BOTONES. 
 */
