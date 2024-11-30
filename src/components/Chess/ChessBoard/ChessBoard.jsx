@@ -67,17 +67,10 @@ const ChessBoard = () => {
         typeShow: pieces[piece].type,
         type: piece,
         isWhite: () => fullColor === 'white',
+        id: null,
       };
 
       async function initializePiece() {
-        console.log(`'session_id': ${id},
-            'name': ${pieces[piece].type.replace('í', 'i').replace('ó', 'o')},
-            'color': ${colorShow},
-            'row': ${row},
-            'column': ${col},
-            'life': ${pieces[piece].hp},
-            'attack': ${pieces[piece].attack},
-            'defense': ${pieces[piece].defense},`)
         try {
           axios.post(`${backendURL}/pieces`, {
             'session_id': id,
@@ -93,6 +86,7 @@ const ChessBoard = () => {
           }, request_config)
             .then( response => {
               if (response.status === 201) {
+                initialBoard[row][col].id = response.data.id;
                 console.log(`Pieza creada: ${response.data}`);
               }
             })
@@ -177,6 +171,21 @@ const ChessBoard = () => {
 
   // Mover una pieza en el tablero
   const movePiece = (fromRow, fromCol, toRow, toCol) => {
+    async function updatePiecePosition() {
+      axios.put(`${backendURL}/pieces/${board[fromRow][fromCol].id}`, {
+        'row': toRow,
+        'column': toCol
+      }, request_config)
+        .then( response => {
+          if (response.status === 200) {
+            console.log(`Pieza actualizada: ${JSON.stringify(response.data)}`);
+          }
+        })
+        .catch(error => {
+          console.log(error);
+        })
+    }
+    updatePiecePosition();
     setBoard((prevBoard) => {
       const newBoard = prevBoard.map((row) => [...row]);   // Crear copia profunda del tablero
       newBoard[toRow][toCol] = newBoard[fromRow][fromCol]; // Mover la pieza
