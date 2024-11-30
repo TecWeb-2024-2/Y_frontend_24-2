@@ -82,6 +82,9 @@ const RoomModal = ({ isOpen, closeModal }) => {
             setRoomsLoaded(true);
           }
         } catch (error) {
+          if (error.status === 404) {
+            setRoomsLoaded(true);
+          }
           console.log('Error al cargar salas:', error);
         }
       }
