@@ -365,8 +365,8 @@ const ChessBoard = () => {
 
         // Función que se encarga de mostrar alertas especiales de acuerdo al movimiento, 
         // como captura de pieza, movimiento especial, etc.
-        messageAlertAndMovement(backendURL, targetPiece, selectedPiece, selectedRow, selectedCol, row, col, 
-                     movePiece, setSelectedSquare, setSelectedPiece, setMovements, setValidMoves, 
+        messageAlertAndMovement(backendURL, targetPiece, selectedPiece, board, selectedRow, selectedCol, row, col, 
+                     movePiece, setSelectedSquare, setSelectedPiece, setMovements, setValidMoves, setBoard, 
                      selectedMove, movements, columns, startCombat, pieces);
   
       }

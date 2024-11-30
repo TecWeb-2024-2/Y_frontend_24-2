@@ -1,9 +1,9 @@
 import axios from 'axios';
-import { playCaptureSound } from '../../../utils/soundPieces';
+import { playCaptureSound, playDefeatSound } from '../../../utils/soundPieces';
 import Swal from "sweetalert2";
 
-export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, selectedRow, selectedCol, row, col, 
-  movePiece, setSelectedSquare, setSelectedPiece, setMovements, setValidMoves, selectedMove, movements, columns, startCombat, pieces) => {
+export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, board, selectedRow, selectedCol, row, col, 
+  movePiece, setSelectedSquare, setSelectedPiece, setMovements, setValidMoves, setBoard, selectedMove, movements, columns, startCombat, pieces) => {
 
   const token = localStorage.getItem('token');
   const request_config = {
@@ -35,7 +35,7 @@ export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, 
                 // Atacante ganó, realiza el movimiento
                 ejecutarMovimiento(selectedRow, selectedCol, row, col);
               } else {
-                console.log("El defensor ganó, no se realiza movimiento.");
+                derrotaronAtacante(selectedRow, selectedCol);
               }
             } else {
               console.log("El combate fue cancelado.");
@@ -62,13 +62,12 @@ export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, 
           // Llama al combate y espera el resultado antes de proceder
           startCombat(selectedPiece, targetPiece).then((winner) => {
             if (winner) {
-              console.log(`${winner} es el ganador`);
               // Realiza acciones dependiendo del ganador
               if (winner === selectedPiece.type) {
                 // Atacante ganó, realiza el movimiento
                 ejecutarMovimiento(selectedRow, selectedCol, row, col);
               } else {
-                console.log("El defensor ganó, no se realiza movimiento.");
+                derrotaronAtacante(selectedRow, selectedCol);
               }
             } else {
               console.log("El combate fue cancelado.");
@@ -101,7 +100,7 @@ export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, 
                 // Atacante ganó, realiza el movimiento
                 ejecutarMovimiento(selectedRow, selectedCol, row, col);
               } else {
-                console.log("El defensor ganó, no se realiza movimiento.");
+                derrotaronAtacante(selectedRow, selectedCol);
               }
             } else {
               console.log("El combate fue cancelado.");
@@ -134,7 +133,7 @@ export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, 
                 // Atacante ganó, realiza el movimiento
                 ejecutarMovimiento(selectedRow, selectedCol, row, col);
               } else {
-                console.log("El defensor ganó, no se realiza movimiento.");
+                derrotaronAtacante(selectedRow, selectedCol);
               }
             } else {
               console.log("El combate fue cancelado.");
@@ -167,7 +166,7 @@ export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, 
                 // Atacante ganó, realiza el movimiento
                 ejecutarMovimiento(selectedRow, selectedCol, row, col);
               } else {
-                console.log("El defensor ganó, no se realiza movimiento.");
+                derrotaronAtacante(selectedRow, selectedCol);
               }
             } else {
               console.log("El combate fue cancelado.");
@@ -200,7 +199,7 @@ export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, 
                 // Atacante ganó, realiza el movimiento
                 ejecutarMovimiento(selectedRow, selectedCol, row, col);
               } else {
-                console.log("El defensor ganó, no se realiza movimiento.");
+                derrotaronAtacante(selectedRow, selectedCol);
               }
             } else {
               console.log("El combate fue cancelado.");
@@ -224,7 +223,7 @@ export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, 
           // Atacante ganó, realiza el movimiento
           ejecutarMovimiento(selectedRow, selectedCol, row, col);
         } else {
-          console.log("El defensor ganó, no se realiza movimiento.");
+          derrotaronAtacante(selectedRow, selectedCol);
         }
       } else {
         console.log("El combate fue cancelado.");
@@ -236,7 +235,7 @@ export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, 
     ejecutarMovimiento(selectedRow, selectedCol, row, col);
   }
 
-  // Función para ejecutar el movimiento
+  // Función para ejecutar el movimiento.
   function ejecutarMovimiento(fromRow, fromCol, toRow, toCol) {
     console.log(
       `Movimiento válido: (${columns[fromCol]}, ${Math.abs(8 - fromRow)}) -> (${columns[toCol]}, ${Math.abs(8 - toRow)})`
@@ -257,9 +256,27 @@ export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, 
       deletePiece();
       playCaptureSound();                               // Sonido de captura
     }
-    setSelectedSquare(null);
+    setSelectedSquare(null);                            // Limpiar la casilla seleccionada
     setSelectedPiece(null);                             // Limpiar la pieza seleccionada
     setMovements((prevMovements) => prevMovements + 1); // Actualizar turno
     setValidMoves([]);                                  // Limpiar el resaltado después del movimiento
   }
+
+  // Función para eliminar la pieza seleccionada cuando el defensor gana.
+  function derrotaronAtacante(fromRow, fromCol) {
+    console.log(`Pieza atacante derrotada: (${columns[fromCol]}, ${Math.abs(8 - fromRow)})`);
+    // Actualizamos el estado del tablero.
+    setBoard((prevBoard) => {
+      const updatedBoard = prevBoard.map((row) => [...row]);
+      updatedBoard[fromRow][fromCol] = null;
+      return updatedBoard;
+    });
+    playDefeatSound();                                  // Sonido de derrota
+
+    setSelectedSquare(null);                            // Limpiar la casilla seleccionada
+    setSelectedPiece(null);                             // Limpiar la pieza seleccionada
+    setMovements((prevMovements) => prevMovements + 1); // Actualizar turno
+    setValidMoves([]);                                  // Limpiar el resaltado después del movimiento
+  }
+
 };
