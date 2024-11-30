@@ -253,15 +253,15 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
                 <table className="combat-stats-tooltip">
                   <tr>
                     <td>Vida:</td>
-                    <td>{attackerHealth}</td>
+                    <td>{attackerHealth} / {attackerPiece.hp}</td>
                   </tr>
                   <tr>
                     <td>Defensa:</td>
-                    <td>{attackerDefense}</td>
+                    <td>{attackerDefense} / {attackerPiece.defense}</td>
                   </tr>
                   <tr>
                     <td>Daño:</td>
-                    <td>{attackerPiece.attack}</td>
+                    <td>{attackerPiece.attack} / {attackerPiece.attack}</td>
                   </tr>
                 </table>
               </div>
@@ -286,15 +286,15 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
                 <table className="combat-stats-tooltip">
                   <tr>
                     <td>Vida:</td>
-                    <td>{defenderHealth}</td>
+                    <td>{defenderHealth} / {defenderPiece.hp}</td>
                   </tr>
                   <tr>
                     <td>Defensa:</td>
-                    <td>{defenderPiece.attack}</td>
+                    <td>{defenderDefense} / {defenderPiece.defense}</td>
                   </tr>
                   <tr>
                     <td>Daño:</td>
-                    <td>{defenderDefense}</td>
+                    <td>{defenderPiece.attack} / {defenderPiece.attack}</td>
                   </tr>
                 </table>
               </div>
