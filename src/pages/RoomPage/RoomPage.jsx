@@ -3,6 +3,8 @@ import './RoomPage.css'
 import { useContext, useEffect, useState } from 'react';
 import axios from 'axios';
 import { DisplayNavContext, PathsContext } from '../../App';
+import WebSocketService from '../../services/WebSocketService'; 
+
 
 const RoomPage = () => {
   const {
@@ -18,6 +20,7 @@ const RoomPage = () => {
   const [player1, setPlayer1] = useState(null);
   const [player2, setPlayer2] = useState(null);
   const [roomLoaded, setRoomLoaded] = useState(false);
+  const [ws, setWs] = useState(null); // Estado para manejar WebSocket
 
   const current_player_id = localStorage.getItem('player_id');
   const navigate = useNavigate();
@@ -84,7 +87,16 @@ const RoomPage = () => {
       }, request_config)
         .then( response => {
           if (response.status === 201) {
-            navigate(`/games/${response.data.id}`)
+            const gameId = response.data.id
+            navigate(`/games/${gameId}`)
+
+            const message = {
+              type: 'startgame',
+              gameId: gameId,
+              initiator: current_player_id, // Jugador que inicia la partida
+            };
+            console.log('intentando mandar el mensaje al backend .........')
+            WebSocketService.send('startgame', message); // Usa WebSocketService
           }
         })
         .catch( error => {
@@ -100,6 +112,46 @@ const RoomPage = () => {
 
   useEffect(() => {
     setDisplayNavbar(false);
+  
+    // Función que se usa para escuchar los cambios en la sala
+    const roomUpdatedListener = async (updatedRoom) => {
+      if (updatedRoom.id === Number(id)) {
+        setRoomTitle(updatedRoom.title);
+  
+        // Obtener info actualizada de player1
+        if (updatedRoom.player1_id) {
+          try {
+            const player1Response = await axios.get(
+              `${backendURL}/players/${updatedRoom.player1_id}`,
+              request_config
+            );
+            if (player1Response.status === 200) setPlayer1(player1Response.data);
+          } catch (error) {
+            console.log('Error obteniendo player1:', error);
+          }
+        } else {
+          setPlayer1(null); // Si no hay player1
+        }
+  
+        // Obtener info actualizada de player2
+        if (updatedRoom.player2_id) {
+          try {
+            const player2Response = await axios.get(
+              `${backendURL}/players/${updatedRoom.player2_id}`,
+              request_config
+            );
+            if (player2Response.status === 200) setPlayer2(player2Response.data);
+          } catch (error) {
+            console.log('Error obteniendo player2:', error);
+          }
+        } else {
+          setPlayer2(null); // Si no hay player2
+        }
+      }
+    };
+  
+    // Solo agregar el listener si no está agregado
+    WebSocketService.addListener('roomUpdated', roomUpdatedListener);
   
     if (!roomLoaded) {
       try {
@@ -126,8 +178,9 @@ const RoomPage = () => {
                 if (player2Response.status === 200) setPlayer2(player2Response.data);
               }
   
-              setRoomLoaded(true); // Aquí ya terminamos de cargar todo
             }
+  
+            setRoomLoaded(true); // Aquí ya terminamos de cargar todo
           })
           .catch((error) => {
             console.log('Error al obtener Room:', error);
@@ -137,68 +190,12 @@ const RoomPage = () => {
       }
     }
   
-    // WebSocket Logic
-    const ws = new WebSocket('ws://localhost:3000'); 
-  
-    ws.onopen = () => {
-      console.log('Conexión WebSocket establecida.');
-      ws.send(JSON.stringify({ type: 'joinRoom', roomId: id }));
-    };
-  
-    ws.onmessage = async (event) => {
-      const message = JSON.parse(event.data);
-      console.log('Message received:', message.type, message.payload);
-    
-      if (message.type === 'roomUpdated') {
-        const updatedRoom = message.payload;
-        if (updatedRoom.id === Number(id)) {
-          setRoomTitle(updatedRoom.title);
-    
-          // Obtener info actualizada de player1
-          if (updatedRoom.player1_id) {
-            try {
-              const player1Response = await axios.get(
-                `${backendURL}/players/${updatedRoom.player1_id}`,
-                request_config
-              );
-              if (player1Response.status === 200) setPlayer1(player1Response.data);
-            } catch (error) {
-              console.log('Error obteniendo player1:', error);
-            }
-          } else {
-            setPlayer1(null); // Si no hay player1
-          }
-    
-          // Obtener info actualizada de player2
-          if (updatedRoom.player2_id) {
-            try {
-              const player2Response = await axios.get(
-                `${backendURL}/players/${updatedRoom.player2_id}`,
-                request_config
-              );
-              if (player2Response.status === 200) setPlayer2(player2Response.data);
-            } catch (error) {
-              console.log('Error obteniendo player2:', error);
-            }
-          } else {
-            setPlayer2(null); // Si no hay player2
-          }
-        }
-      }
-    };
-  
-    ws.onerror = (error) => {
-      console.error('Error en WebSocket:', error);
-    };
-  
-    ws.onclose = () => {
-      console.log('Conexión WebSocket cerrada.');
-    };
-  
+    // Cleanup cuando el componente se desmonte o cambie
     return () => {
-      ws.close();
+      WebSocketService.removeListener('roomUpdated', roomUpdatedListener); // Elimina el listener de 'roomUpdated'
     };
-  }, [id, roomLoaded]);
+  }, [id, roomLoaded]); // Este effect depende de 'id' y 'roomLoaded'
+  
   
   
   
