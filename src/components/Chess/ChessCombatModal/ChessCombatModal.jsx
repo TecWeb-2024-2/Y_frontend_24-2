@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useContext } from 'react';
 import Piece from '../ChessPiece/ChessPiece';
-import { updatePieceStatus } from '../utilsPieceStatus';
+import { getPieceStatus, updatePieceStatus } from '../utilsPieceStatus';
 import './ChessCombatModal.css';
 import { PathsContext } from '../../../App';
 
@@ -20,6 +20,8 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
     }
   };
 
+  const [loading, setLoading] = useState(true);
+
   const [message, setMessage] = useState(`${attackerPiece.typeShow} ${attackerPiece.colorShow} inició el combate con un golpe sorpresa 🎯`);
   const [turn, setTurn] = useState('attacker');                                        // Determina de quién es el turno
   const [turnCount, setTurnCount] = useState(1)                                        // Contador de turnos
@@ -37,8 +39,32 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
     return Math.round(attacker.attack * (1 - defender.defense / (defender.defense + 100)));
   };
 
+  // Setear estados según la info en la base de datos
+  useEffect(() => {
+    if (!loading) return;
+
+    async function initializeStatus() {
+      const attackerPieceStatus = await getPieceStatus(backendURL, request_config, attackerPiece.status_id);
+      const defenderPieceStatus = await getPieceStatus(backendURL, request_config, defenderPiece.status_id);
+      console.log(`AttackerStatus: ${attackerPieceStatus}`);
+      if (attackerPieceStatus != null) {
+        setAttackerHealth(attackerPieceStatus.actual_life);
+        setAttackerDefense(attackerPieceStatus.actual_defense);
+        console.log(`AttackerHealth: ${attackerHealth}`);
+      }
+      if (defenderPieceStatus != null) {
+        setDefenderHealth(defenderPieceStatus.actual_life);
+        setDefenderDefense(defenderPieceStatus.actual_defense);
+      }
+      setLoading(false);
+    }
+    initializeStatus();
+  }, [])
+
   // Golpe inicial del atacante
   useEffect(() => {
+    if (loading) return;
+
     // Ocultar acciones
     const actions = document.getElementsByClassName('actions')[0];
     actions.style.display = 'none';
@@ -113,14 +139,23 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
       setTimeout(() => {
         hitted_piece_element.classList.remove(`${hitted_piece.type}_${hitted_piece.color}_hit_animation`, 'hit_animation');
       })
+      /* Ejecutar acción */
       if (turn === 'attacker') {
         const damage = calculateDamage(attackerPiece, defenderPiece);
-        setDefenderHealth((prev) => Math.max(prev - damage, 0)); // Actualiza HP del defensor
+        setDefenderHealth((prev) => {
+          const new_life = Math.max(prev - damage, 0);
+          updatePieceStatus(backendURL, request_config, defenderPiece.status_id, { 'actual_life': new_life });
+          return new_life;
+        }); // Actualiza HP del defensor
         setMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} atacó y causó ${damage} de daño ⚔️`);
         setTurn('defender');
       } else {
         const damage = calculateDamage(defenderPiece, attackerPiece);
-        setAttackerHealth((prev) => Math.max(prev - damage, 0)); // Actualiza HP del atacante
+        setAttackerHealth((prev) => {
+          const new_life = Math.max(prev - damage, 0);
+          updatePieceStatus(backendURL, request_config, attackerPiece.status_id, { 'actual_life': new_life });
+          return new_life;
+        }); // Actualiza HP del atacante
         setMessage(`${defenderPiece.typeShow} ${defenderPiece.colorShow} contraatacó y causó ${damage} de daño 🛡️`);
         setTurn('attacker');
       }
@@ -195,109 +230,115 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
       </div>
       <div className="grid-combat-modal">
         
-        <div className="grid-item attacker">
-          <div className='life'>
-            <p><b>{attackerPiece.hp} HP</b></p>
-            <span className='life_bar'>
-              <span className='life_bar_content' style={{height: `${(attackerHealth / attackerPiece.hp) * 100}%`}}></span>
-            </span>
-            <p><b>{attackerHealth} HP</b></p>
-          </div>
-          <h3>Atacante: {attackerPiece.typeShow} {attackerPiece.colorShow}</h3>
-          <div className="piece-container">
-            <Piece
-              id={`${attackerPiece.type}_${attackerPiece.color}`}
-              color={attackerPiece.color}
-              piece={attackerPiece.type}
-              className="piece-attacker idle"
-            />
-            <table className="combat-stats-tooltip">
-              <tr>
-                <td>Vida:</td>
-                <td>{attackerHealth}</td>
-              </tr>
-              <tr>
-                <td>Defensa:</td>
-                <td>{attackerDefense}</td>
-              </tr>
-              <tr>
-                <td>Daño:</td>
-                <td>{attackerPiece.attack}</td>
-              </tr>
-            </table>
-          </div>
-        </div>
-        
-        <div className="grid-item defender">
-        <div id='defender_life_container' className='life'>
-            <p><b>{defenderPiece.hp} HP</b></p>
-            <span className='life_bar'>
-              <span className='life_bar_content' style={{height: `${(defenderHealth / defenderPiece.hp) * 100}%`}}></span>
-            </span>
-            <p><b>{defenderHealth} HP</b></p>
-          </div>
-          <h3>Defensor: {defenderPiece.typeShow} {defenderPiece.colorShow}</h3>
-          <div className="piece-container">
-            <Piece
-              id={`${defenderPiece.type}_${defenderPiece.color}`}
-              color={defenderPiece.color}
-              piece={defenderPiece.type}
-              className="piece-defender idle"
-            />
-            <table className="combat-stats-tooltip">
-              <tr>
-                <td>Vida:</td>
-                <td>{defenderHealth}</td>
-              </tr>
-              <tr>
-                <td>Defensa:</td>
-                <td>{defenderPiece.attack}</td>
-              </tr>
-              <tr>
-                <td>Daño:</td>
-                <td>{defenderDefense}</td>
-              </tr>
-            </table>
-          </div>
-        </div>
-          {attackerHealth > 0 && defenderHealth > 0 ? (
-            <div className="grid-item actions">
-              <button className="combat-button attack-button" onClick={handleAttack}>
-                {turn === 'attacker' ? '⚔️ Atacar' : '🛡️ Defender'}
-              </button>
-              <button
-                className="combat-button resilience-button"
-                onClick={handleResilience}
-                disabled={
-                  (turn === 'attacker' && attackerResilienceUsed[0]) ||
-                  (turn === 'defender' && defenderResilienceUsed[0])
-                }
-              >
-                🛡️ Resiliencia
-              </button>
-              <button
-                className="combat-button breaker-button"
-                onClick={handleBreaker}
-                disabled={
-                  (turn === 'attacker' && attackerBreakerUsed[0]) ||
-                  (turn === 'defender' && defenderBreakerUsed[0])
-                }
-              >
-                ⚒️ Quebranta hombres
-              </button>
-              <button className="combat-button exit-button" onClick={() => onClose(null)}>
-                💀 Huir
-              </button>
+        { loading ? (
+          <></>
+        ) : (
+          <>
+            <div className="grid-item attacker">
+              <div className='life'>
+                <p><b>{attackerPiece.hp} HP</b></p>
+                <span className='life_bar'>
+                  <span className='life_bar_content' style={{height: `${(attackerHealth / attackerPiece.hp) * 100}%`}}></span>
+                </span>
+                <p><b>{attackerHealth} HP</b></p>
+              </div>
+              <h3>Atacante: {attackerPiece.typeShow} {attackerPiece.colorShow}</h3>
+              <div className="piece-container">
+                <Piece
+                  id={`${attackerPiece.type}_${attackerPiece.color}`}
+                  color={attackerPiece.color}
+                  piece={attackerPiece.type}
+                  className="piece-attacker idle"
+                />
+                <table className="combat-stats-tooltip">
+                  <tr>
+                    <td>Vida:</td>
+                    <td>{attackerHealth}</td>
+                  </tr>
+                  <tr>
+                    <td>Defensa:</td>
+                    <td>{attackerDefense}</td>
+                  </tr>
+                  <tr>
+                    <td>Daño:</td>
+                    <td>{attackerPiece.attack}</td>
+                  </tr>
+                </table>
+              </div>
             </div>
-          ) : (
-            <div className="combat-result">
-              <h3>
-                {attackerHealth <= 0
-                  ? `${defenderPiece.typeShow} ${defenderPiece.colorShow} ganó 🏆`
-                  : `${attackerPiece.typeShow} ${attackerPiece.colorShow} ganó 🏆`}
-              </h3>
+            
+            <div className="grid-item defender">
+            <div id='defender_life_container' className='life'>
+                <p><b>{defenderPiece.hp} HP</b></p>
+                <span className='life_bar'>
+                  <span className='life_bar_content' style={{height: `${(defenderHealth / defenderPiece.hp) * 100}%`}}></span>
+                </span>
+                <p><b>{defenderHealth} HP</b></p>
+              </div>
+              <h3>Defensor: {defenderPiece.typeShow} {defenderPiece.colorShow}</h3>
+              <div className="piece-container">
+                <Piece
+                  id={`${defenderPiece.type}_${defenderPiece.color}`}
+                  color={defenderPiece.color}
+                  piece={defenderPiece.type}
+                  className="piece-defender idle"
+                />
+                <table className="combat-stats-tooltip">
+                  <tr>
+                    <td>Vida:</td>
+                    <td>{defenderHealth}</td>
+                  </tr>
+                  <tr>
+                    <td>Defensa:</td>
+                    <td>{defenderPiece.attack}</td>
+                  </tr>
+                  <tr>
+                    <td>Daño:</td>
+                    <td>{defenderDefense}</td>
+                  </tr>
+                </table>
+              </div>
             </div>
-          )}
+              {attackerHealth > 0 && defenderHealth > 0 ? (
+                <div className="grid-item actions">
+                  <button className="combat-button attack-button" onClick={handleAttack}>
+                    {turn === 'attacker' ? '⚔️ Atacar' : '🛡️ Defender'}
+                  </button>
+                  <button
+                    className="combat-button resilience-button"
+                    onClick={handleResilience}
+                    disabled={
+                      (turn === 'attacker' && attackerResilienceUsed[0]) ||
+                      (turn === 'defender' && defenderResilienceUsed[0])
+                    }
+                  >
+                    🛡️ Resiliencia
+                  </button>
+                  <button
+                    className="combat-button breaker-button"
+                    onClick={handleBreaker}
+                    disabled={
+                      (turn === 'attacker' && attackerBreakerUsed[0]) ||
+                      (turn === 'defender' && defenderBreakerUsed[0])
+                    }
+                  >
+                    ⚒️ Quebranta hombres
+                  </button>
+                  <button className="combat-button exit-button" onClick={() => onClose(null)}>
+                    💀 Huir
+                  </button>
+                </div>
+              ) : (
+                <div className="combat-result">
+                  <h3>
+                    {attackerHealth <= 0
+                      ? `${defenderPiece.typeShow} ${defenderPiece.colorShow} ganó 🏆`
+                      : `${attackerPiece.typeShow} ${attackerPiece.colorShow} ganó 🏆`}
+                  </h3>
+                </div>
+              )}
+          </>
+        )}
 
       </div>
     </div>

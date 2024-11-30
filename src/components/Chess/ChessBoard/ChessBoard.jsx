@@ -178,7 +178,7 @@ const ChessBoard = () => {
         setCombatModalVisible(false); // Cierra el modal
         resolve(winner);              // Resuelve la promesa con el ganador
       };
-  
+
       setAttacker(attackerPiece);
       setDefender(defenderPiece);
       setCombatModalVisible(true);
