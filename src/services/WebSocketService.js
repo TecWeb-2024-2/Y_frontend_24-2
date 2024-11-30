@@ -1,3 +1,5 @@
+import { useNavigate } from 'react-router-dom';
+
 class WebSocketService {
   constructor() {
       this.socket = null;
@@ -30,6 +32,27 @@ class WebSocketService {
               if (this.listeners[type]) {
                   this.listeners[type].forEach((callback) => callback(payload));
               }
+
+              if (type === 'startgame_ack') {
+                // Primero, intentamos parsear el JSON para ver qué contiene
+                const parsedData = JSON.parse(event.data);
+                console.log('Parsed message data:', parsedData);
+
+                // Ahora intentamos desestructurar con cuidado
+                const { type, message, gameId, initiator } = parsedData;
+                
+                // Verificamos si las propiedades existen
+                console.log('type:', type);
+                console.log('message:', message);
+                console.log('gameId:', gameId);
+                console.log('initiator:', initiator);
+
+                if (gameId) {
+                    window.location.href = `/games/${gameId}`;
+                }
+
+              }
+
           } catch (error) {
               console.error("Error parsing WebSocket message:", error);
           }
