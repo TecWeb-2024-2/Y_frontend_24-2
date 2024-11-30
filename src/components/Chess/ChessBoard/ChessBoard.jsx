@@ -1,9 +1,11 @@
 import { playSelectionSound, playCaptureSound } from '../../../utils/soundPieces';
 import { messageAlertAndMovement } from './utils';
 import React, { useState, useEffect, useContext } from 'react';
+import { Link, useNavigate } from "react-router-dom";
 import CombatModal from '../ChessCombatModal/ChessCombatModal';
 import ChessSquare from '../ChessSquare/ChessSquare';
 import Piece from '../ChessPiece/ChessPiece';
+import GameEndModal from '../ChessFinishModal/ChessFinishModal';
 import initialLocations from '../../../data/initialLocations.json';
 import './ChessBoard.css';
 import axios from 'axios';
@@ -18,6 +20,7 @@ const ChessBoard = () => {
   */
 
   const {
+    mainPagePath,
     backendURL
   } = useContext(PathsContext);
 
@@ -125,6 +128,7 @@ const ChessBoard = () => {
 
   const [combatModalVisible, setCombatModalVisible] = useState(false); // Estado para manejar el modal
   const [combatSummary, setCombatSummary] = useState(null);            // Estado para retroalimentación finalización partida
+  const [gameOver, setGameOver] = useState(false);                     // Controla si el modal de retroalimentación está visible
   const [onCombatClose, setOnCombatClose] = useState(null);            // Estado para cerrar el modal
   const [attacker, setAttacker] = useState([null, null]);              // Estado para controlar el atacante
   const [defender, setDefender] = useState([null, null]);              // Estado para controlar el defensor
@@ -140,6 +144,9 @@ const ChessBoard = () => {
   /*
   * VARIABLES
   */
+
+  // Lo usamos principalmente para dirigirnos a la MainPage.
+  const navigate = useNavigate();
 
   // ...
 
@@ -443,7 +450,7 @@ const ChessBoard = () => {
       let whitePiecesRemaining = false;
       let blackPiecesRemaining = false;
   
-      // Recorrer el tablero para verificar si existen piezas de cada color
+      // Verificar si ambos jugadores tienen piezas
       for (let row = 0; row < 8; row++) {
         for (let col = 0; col < 8; col++) {
           const piece = board[row][col];
@@ -451,22 +458,31 @@ const ChessBoard = () => {
             if (piece.color === 'white') whitePiecesRemaining = true;
             if (piece.color === 'black') blackPiecesRemaining = true;
           }
-          // Si ambos tienen piezas, no hace falta seguir
           if (whitePiecesRemaining && blackPiecesRemaining) {
-            return;
+            return; // Continuar el juego si ambos tienen piezas
           }
         }
       }
-      // Si alguno de los jugadores no tiene piezas, se terminó la partida
+  
+      // Finalizar la partida si no hay piezas de un color
       if (!whitePiecesRemaining) {
-        showMessage("¡El jugador negro gana!");
+        setCombatSummary({
+          winner: 'Jugador negro',
+          loser: 'Jugador blanco',
+          stats: { totalDamage: 100, turns: 20, abilitiesUsed: ['Ataque básico', 'Resiliencia'] },
+        });
+        setGameOver(true); // Mostrar el modal
       } else if (!blackPiecesRemaining) {
-        showMessage("¡El jugador blanco gana!");
+        setCombatSummary({
+          winner: 'Jugador blanco',
+          loser: 'Jugador negro',
+          stats: { totalDamage: 80, turns: 18, abilitiesUsed: ['Quebranta hombres'] },
+        });
+        setGameOver(true); // Mostrar el modal
       }
     };
-    // Ejecutar la verificación después de cada movimiento
+  
     checkGameOver();
-    // Dependencia exclusiva del tablero
   }, [board]);
   
   
@@ -526,13 +542,26 @@ const ChessBoard = () => {
       <section className="chessboard">
         {renderBoard()}
         {message && <div className="popup-message">{message}</div>}
-        {combatModalVisible && 
-        <CombatModal 
-          attackerPiece={attacker} 
-          defenderPiece= {defender}
-          onClose={onCombatClose}
-        />
-        }
+        {combatModalVisible && (
+          <CombatModal 
+            attackerPiece={attacker} 
+            defenderPiece={defender}
+            onClose={onCombatClose}
+          />
+        )}
+        {/* Mostrar GameEndModal si el juego ha terminado */}
+        {gameOver && combatSummary && (
+          <GameEndModal
+            winner={combatSummary.winner}
+            loser={combatSummary.loser}
+            stats={combatSummary.stats}
+            onExit={() => {
+              setGameOver(false);
+              setCombatSummary(null);
+              navigate(mainPagePath);
+            }}
+          />
+        )}
       </section>
       <div className="end right">8 7 6 5 4 3 2 1</div>
       <div className="end bottom">a b c d e f g h</div>
