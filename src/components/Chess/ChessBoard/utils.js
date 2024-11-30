@@ -1,8 +1,16 @@
-import { playCaptureSound } from '../../../utils/soundPieces';
+import axios from 'axios';
+import { playCaptureSound, playDefeatSound } from '../../../utils/soundPieces';
 import Swal from "sweetalert2";
 
-export const messageAlertAndMovement = (targetPiece, selectedPiece, selectedRow, selectedCol, row, col, 
-  movePiece, setSelectedSquare, setSelectedPiece, setMovements, setValidMoves, selectedMove, movements, columns, startCombat, pieces) => {
+export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, board, selectedRow, selectedCol, row, col, 
+  movePiece, setSelectedSquare, setSelectedPiece, setMovements, setValidMoves, setBoard, showMessage, selectedMove, movements, columns, startCombat, pieces) => {
+
+  const token = localStorage.getItem('token');
+  const request_config = {
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  };
     
   if (targetPiece?.type === "king") {
 
@@ -27,7 +35,9 @@ export const messageAlertAndMovement = (targetPiece, selectedPiece, selectedRow,
                 // Atacante ganó, realiza el movimiento
                 ejecutarMovimiento(selectedRow, selectedCol, row, col);
               } else {
-                console.log("El defensor ganó, no se realiza movimiento.");
+                derrotaronAtacante(selectedRow, selectedCol);
+                deleteAttackerPiece(backendURL, selectedPiece, request_config)
+                showMessage("¡Tu pieza ha sido capturada por el defensor!");
               }
             } else {
               console.log("El combate fue cancelado.");
@@ -54,13 +64,14 @@ export const messageAlertAndMovement = (targetPiece, selectedPiece, selectedRow,
           // Llama al combate y espera el resultado antes de proceder
           startCombat(selectedPiece, targetPiece).then((winner) => {
             if (winner) {
-              console.log(`${winner} es el ganador`);
               // Realiza acciones dependiendo del ganador
               if (winner === selectedPiece.type) {
                 // Atacante ganó, realiza el movimiento
                 ejecutarMovimiento(selectedRow, selectedCol, row, col);
               } else {
-                console.log("El defensor ganó, no se realiza movimiento.");
+                derrotaronAtacante(selectedRow, selectedCol);
+                deleteAttackerPiece(backendURL, selectedPiece, request_config)
+                showMessage("¡Tu pieza ha sido capturada por el defensor!");
               }
             } else {
               console.log("El combate fue cancelado.");
@@ -93,7 +104,9 @@ export const messageAlertAndMovement = (targetPiece, selectedPiece, selectedRow,
                 // Atacante ganó, realiza el movimiento
                 ejecutarMovimiento(selectedRow, selectedCol, row, col);
               } else {
-                console.log("El defensor ganó, no se realiza movimiento.");
+                derrotaronAtacante(selectedRow, selectedCol);
+                deleteAttackerPiece(backendURL, selectedPiece, request_config)
+                showMessage("¡Tu pieza ha sido capturada por el defensor!");
               }
             } else {
               console.log("El combate fue cancelado.");
@@ -126,7 +139,9 @@ export const messageAlertAndMovement = (targetPiece, selectedPiece, selectedRow,
                 // Atacante ganó, realiza el movimiento
                 ejecutarMovimiento(selectedRow, selectedCol, row, col);
               } else {
-                console.log("El defensor ganó, no se realiza movimiento.");
+                derrotaronAtacante(selectedRow, selectedCol);
+                deleteAttackerPiece(backendURL, selectedPiece, request_config)
+                showMessage("¡Tu pieza ha sido capturada por el defensor!");
               }
             } else {
               console.log("El combate fue cancelado.");
@@ -159,7 +174,9 @@ export const messageAlertAndMovement = (targetPiece, selectedPiece, selectedRow,
                 // Atacante ganó, realiza el movimiento
                 ejecutarMovimiento(selectedRow, selectedCol, row, col);
               } else {
-                console.log("El defensor ganó, no se realiza movimiento.");
+                derrotaronAtacante(selectedRow, selectedCol);
+                deleteAttackerPiece(backendURL, selectedPiece, request_config)
+                showMessage("¡Tu pieza ha sido capturada por el defensor!");
               }
             } else {
               console.log("El combate fue cancelado.");
@@ -192,7 +209,9 @@ export const messageAlertAndMovement = (targetPiece, selectedPiece, selectedRow,
                 // Atacante ganó, realiza el movimiento
                 ejecutarMovimiento(selectedRow, selectedCol, row, col);
               } else {
-                console.log("El defensor ganó, no se realiza movimiento.");
+                derrotaronAtacante(selectedRow, selectedCol);
+                deleteAttackerPiece(backendURL, selectedPiece, request_config)
+                showMessage("¡Tu pieza ha sido capturada por el defensor!");
               }
             } else {
               console.log("El combate fue cancelado.");
@@ -216,7 +235,9 @@ export const messageAlertAndMovement = (targetPiece, selectedPiece, selectedRow,
           // Atacante ganó, realiza el movimiento
           ejecutarMovimiento(selectedRow, selectedCol, row, col);
         } else {
-          console.log("El defensor ganó, no se realiza movimiento.");
+          derrotaronAtacante(selectedRow, selectedCol);
+          deleteAttackerPiece(backendURL, selectedPiece, request_config)
+          showMessage("¡Tu pieza ha sido capturada por el defensor!");
         }
       } else {
         console.log("El combate fue cancelado.");
@@ -228,18 +249,68 @@ export const messageAlertAndMovement = (targetPiece, selectedPiece, selectedRow,
     ejecutarMovimiento(selectedRow, selectedCol, row, col);
   }
 
-  // Función para ejecutar el movimiento
+  // Función para ejecutar el movimiento.
   function ejecutarMovimiento(fromRow, fromCol, toRow, toCol) {
     console.log(
       `Movimiento válido: (${columns[fromCol]}, ${Math.abs(8 - fromRow)}) -> (${columns[toCol]}, ${Math.abs(8 - toRow)})`
     );
-    movePiece(fromRow, fromCol, toRow, toCol);          // Realiza el movimiento
+    movePiece(fromRow, fromCol, toRow, toCol);                      // Realiza el movimiento
     if (selectedMove.isCapture) {
-      playCaptureSound();                               // Sonido de captura
+      deleteDefenderPiece(backendURL, targetPiece, request_config); // Eliminar la pieza en la base de datos
+      playCaptureSound();                                           // Sonido de captura
     }
-    setSelectedSquare(null);
+    setSelectedSquare(null);                                        // Limpiar la casilla seleccionada
+    setSelectedPiece(null);                                         // Limpiar la pieza seleccionada
+    setMovements((prevMovements) => prevMovements + 1);             // Actualizar turno
+    setValidMoves([]);                                              // Limpiar el resaltado después del movimiento
+  }
+
+  // Función para eliminar la pieza seleccionada cuando el defensor gana.
+  function derrotaronAtacante(fromRow, fromCol) {
+    console.log(`Pieza atacante derrotada: (${columns[fromCol]}, ${Math.abs(8 - fromRow)})`);
+    // Actualizamos el estado del tablero.
+    setBoard((prevBoard) => {
+      const updatedBoard = prevBoard.map((row) => [...row]);
+      updatedBoard[fromRow][fromCol] = null;
+      return updatedBoard;
+    });
+    playDefeatSound();                                  // Sonido de derrota
+
+    setSelectedSquare(null);                            // Limpiar la casilla seleccionada
     setSelectedPiece(null);                             // Limpiar la pieza seleccionada
     setMovements((prevMovements) => prevMovements + 1); // Actualizar turno
     setValidMoves([]);                                  // Limpiar el resaltado después del movimiento
   }
+
 };
+
+
+/*
+* FUNCIONES PARA ACTUALIZAR LA BASE DE DATOS.
+*/
+
+// Función que elimina la pieza defensiva de la base de datos.
+async function deleteDefenderPiece(backendURL, targetPiece, request_config) {
+  axios.delete(`${backendURL}/pieces/${targetPiece.id}`, request_config)
+    .then( response => {
+      if (response.status === 204) {
+        console.log(`Pieza eliminada: ${JSON.stringify(targetPiece)}`);
+      }
+    })
+    .catch(error => {
+      console.log(error);
+    })
+}
+
+// Función que elimina la pieza atacante de la base de datos.
+async function deleteAttackerPiece(backendURL, selectedPiece, request_config) {
+  axios.delete(`${backendURL}/pieces/${selectedPiece.id}`, request_config)
+    .then( response => {
+      if (response.status === 204) {
+        console.log(`Pieza eliminada: ${JSON.stringify(selectedPiece)}`);
+      }
+    })
+    .catch(error => {
+      console.log(error);
+    })
+}

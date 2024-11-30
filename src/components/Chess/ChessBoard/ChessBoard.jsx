@@ -1,14 +1,37 @@
 import { playSelectionSound, playCaptureSound } from '../../../utils/soundPieces';
 import { messageAlertAndMovement } from './utils';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
+import { Link, useNavigate } from "react-router-dom";
 import CombatModal from '../ChessCombatModal/ChessCombatModal';
 import ChessSquare from '../ChessSquare/ChessSquare';
 import Piece from '../ChessPiece/ChessPiece';
+import GameEndModal from '../ChessFinishModal/ChessFinishModal';
 import initialLocations from '../../../data/initialLocations.json';
 import './ChessBoard.css';
+import axios from 'axios';
+import { PathsContext } from '../../../App';
+import { useParams } from 'react-router-dom';
 
 
 const ChessBoard = () => {
+
+  /* 
+  * UTILIDAD BACKEND
+  */
+
+  const {
+    mainPagePath,
+    backendURL
+  } = useContext(PathsContext);
+
+  const { id } = useParams();
+
+  const token = localStorage.getItem('token');
+  const request_config = {
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  };
 
   /*
   * ESTADOS
@@ -35,10 +58,11 @@ const ChessBoard = () => {
 
     initialLocations.forEach(([color, piece, position]) => {
       const fullColor = color === 'w' ? 'white' : 'black';
+      const colorShow = fullColor === 'white' ? 'blanco' : 'negro';
       const row = 8 - parseInt(position[1], 10);                  // Convertir fila al índice
       const col = position[0].charCodeAt(0) - 'a'.charCodeAt(0);  // Convertir columna al índice
       initialBoard[row][col] = { 
-        colorShow: fullColor === 'white' ? 'blanco' : 'negro',
+        colorShow: colorShow,
         color: fullColor,
         hp: pieces[piece].hp,
         attack: pieces[piece].attack,
@@ -46,28 +70,83 @@ const ChessBoard = () => {
         typeShow: pieces[piece].type,
         type: piece,
         isWhite: () => fullColor === 'white',
+        id: null,
+        status_id: null,
       };
+
+      /* Crear pieza en base de datos */
+      async function initializePiece() {
+        try {
+          axios.post(`${backendURL}/pieces`, {
+            'session_id': id,
+            'name': pieces[piece].type.replace('í', 'i').replace('ó', 'o'),
+            'color': colorShow,
+            'row': row,
+            'column': col,
+            'life': pieces[piece].hp,
+            'atack': pieces[piece].attack,
+            'defense': pieces[piece].defense,
+            'atack_range': 1,  // Seteado de forma default por ahora. Por esto, no tiene utilidad
+            'movement_range': 1 // Seteado de forma default por ahora. Por esto, no tiene utilidad
+          }, request_config)
+            .then( response => {
+              if (response.status === 201) {
+                initialBoard[row][col].id = response.data.id;
+                console.log(`Pieza creada: ${JSON.stringify(response.data)}`);
+
+                /* Crear estado de pieza en base de datos */
+                axios.post(`${backendURL}/piecestatuses`, {
+                  'piece_id': response.data.id,
+                  'actual_life': response.data.life,
+                  'actual_defense': response.data.defense,
+                  'actual_atack': response.data.atack
+                }, request_config)
+                  .then( status_response => {
+                    if (status_response.status === 201) {
+                      console.log(`Estado de pieza creada: ${JSON.stringify(status_response.data)}`)
+                      initialBoard[row][col].status_id = status_response.data.id;
+                    }
+                  })
+                  .catch(error => {
+                    console.log(error);
+                  })
+              }
+            })
+            .catch(error => {
+              console.log(error);
+            })
+        }
+        catch(error) {
+          console.log(error);
+        }
+      }
+
+      initializePiece();
     });
     return initialBoard;
   });
 
   const [combatModalVisible, setCombatModalVisible] = useState(false); // Estado para manejar el modal
+  const [combatSummary, setCombatSummary] = useState(null);            // Estado para retroalimentación finalización partida
+  const [gameOver, setGameOver] = useState(false);                     // Controla si el modal de retroalimentación está visible
   const [onCombatClose, setOnCombatClose] = useState(null);            // Estado para cerrar el modal
   const [attacker, setAttacker] = useState([null, null]);              // Estado para controlar el atacante
   const [defender, setDefender] = useState([null, null]);              // Estado para controlar el defensor
-
-  const [highlightedSquares, setHighlightedSquares] = useState([]);   // Estado para manejar las casillas resaltadas
-  const [selectedSquare, setSelectedSquare] = useState(null);         // Estado para la casilla seleccionada
-  const [movements, setMovements] = useState(0);                      // Conteo de movimientos
-  const [stageTurn, setStageTurn] = useState(0);                      // Etapa del turno
-  const [validMoves, setValidMoves] = useState([]);                   // Casillas válidas para el movimiento
-  const [message, setMessage] = useState(null);                       // Estado para el mensaje de alerta
-  const [selectedPiece, setSelectedPiece] = useState(null);           // Variable de estado para guardar la pieza seleccionada
+  const [highlightedSquares, setHighlightedSquares] = useState([]);    // Estado para manejar las casillas resaltadas
+  const [selectedSquare, setSelectedSquare] = useState(null);          // Estado para la casilla seleccionada
+  const [movements, setMovements] = useState(0);                       // Conteo de movimientos
+  const [stageTurn, setStageTurn] = useState(0);                       // Etapa del turno
+  const [validMoves, setValidMoves] = useState([]);                    // Casillas válidas para el movimiento
+  const [message, setMessage] = useState(null);                        // Estado para el mensaje de alerta
+  const [selectedPiece, setSelectedPiece] = useState(null);            // Variable de estado para guardar la pieza seleccionada
 
 
   /*
   * VARIABLES
   */
+
+  // Lo usamos principalmente para dirigirnos a la MainPage.
+  const navigate = useNavigate();
 
   // ...
 
@@ -77,7 +156,7 @@ const ChessBoard = () => {
 
   const showMessage = (text) => {
     setMessage(text);
-    setTimeout(() => setMessage(null), 2000); // Borrar mensaje después de 2 segundos
+    setTimeout(() => setMessage(null), 2500); // Borrar mensaje después de 2 segundos
   };
 
   // Si es turno de las blancas
@@ -106,7 +185,7 @@ const ChessBoard = () => {
         setCombatModalVisible(false); // Cierra el modal
         resolve(winner);              // Resuelve la promesa con el ganador
       };
-  
+
       setAttacker(attackerPiece);
       setDefender(defenderPiece);
       setCombatModalVisible(true);
@@ -118,6 +197,21 @@ const ChessBoard = () => {
 
   // Mover una pieza en el tablero
   const movePiece = (fromRow, fromCol, toRow, toCol) => {
+    async function updatePiecePosition() {
+      axios.put(`${backendURL}/pieces/${board[fromRow][fromCol].id}`, {
+        'row': toRow,
+        'column': toCol
+      }, request_config)
+        .then( response => {
+          if (response.status === 200) {
+            console.log(`Pieza actualizada: ${JSON.stringify(response.data)}`);
+          }
+        })
+        .catch(error => {
+          console.log(error);
+        })
+    }
+    updatePiecePosition();
     setBoard((prevBoard) => {
       const newBoard = prevBoard.map((row) => [...row]);   // Crear copia profunda del tablero
       newBoard[toRow][toCol] = newBoard[fromRow][fromCol]; // Mover la pieza
@@ -297,8 +391,8 @@ const ChessBoard = () => {
 
         // Función que se encarga de mostrar alertas especiales de acuerdo al movimiento, 
         // como captura de pieza, movimiento especial, etc.
-        messageAlertAndMovement(targetPiece, selectedPiece, selectedRow, selectedCol, row, col, 
-                     movePiece, setSelectedSquare, setSelectedPiece, setMovements, setValidMoves, 
+        messageAlertAndMovement(backendURL, targetPiece, selectedPiece, board, selectedRow, selectedCol, row, col, 
+                     movePiece, setSelectedSquare, setSelectedPiece, setMovements, setValidMoves, setBoard, showMessage, 
                      selectedMove, movements, columns, startCombat, pieces);
   
       }
@@ -338,6 +432,58 @@ const ChessBoard = () => {
       console.log(`Casilla seleccionada (${columns[col]}, ${Math.abs(8 - row)}): Vacía`);
     }
   };
+
+
+  // Modal retroalimentación finalización partida.
+  const handleCombatEnd = (winner, loser, stats) => {
+    setCombatSummary({
+      winner: winner.name,
+      loser: loser.name,
+      stats,                 // Puede ser: daño total, turnos usados, etc.
+    });
+  };
+  
+
+  // Condiciones para finalizar la partida durante cada turno.
+  useEffect(() => {
+    const checkGameOver = () => {
+      let whitePiecesRemaining = false;
+      let blackPiecesRemaining = false;
+  
+      // Verificar si ambos jugadores tienen piezas
+      for (let row = 0; row < 8; row++) {
+        for (let col = 0; col < 8; col++) {
+          const piece = board[row][col];
+          if (piece) {
+            if (piece.color === 'white') whitePiecesRemaining = true;
+            if (piece.color === 'black') blackPiecesRemaining = true;
+          }
+          if (whitePiecesRemaining && blackPiecesRemaining) {
+            return; // Continuar el juego si ambos tienen piezas
+          }
+        }
+      }
+  
+      // Finalizar la partida si no hay piezas de un color
+      if (!whitePiecesRemaining) {
+        setCombatSummary({
+          winner: 'Jugador negro',
+          loser: 'Jugador blanco',
+          stats: { totalDamage: 100, turns: 20, abilitiesUsed: ['Ataque básico', 'Resiliencia'] },
+        });
+        setGameOver(true); // Mostrar el modal
+      } else if (!blackPiecesRemaining) {
+        setCombatSummary({
+          winner: 'Jugador blanco',
+          loser: 'Jugador negro',
+          stats: { totalDamage: 80, turns: 18, abilitiesUsed: ['Quebranta hombres'] },
+        });
+        setGameOver(true); // Mostrar el modal
+      }
+    };
+  
+    checkGameOver();
+  }, [board]);
   
   
 
@@ -396,13 +542,26 @@ const ChessBoard = () => {
       <section className="chessboard">
         {renderBoard()}
         {message && <div className="popup-message">{message}</div>}
-        {combatModalVisible && 
-        <CombatModal 
-          attackerPiece={attacker} 
-          defenderPiece= {defender}
-          onClose={onCombatClose}
-        />
-        }
+        {combatModalVisible && (
+          <CombatModal 
+            attackerPiece={attacker} 
+            defenderPiece={defender}
+            onClose={onCombatClose}
+          />
+        )}
+        {/* Mostrar GameEndModal si el juego ha terminado */}
+        {gameOver && combatSummary && (
+          <GameEndModal
+            winner={combatSummary.winner}
+            loser={combatSummary.loser}
+            stats={combatSummary.stats}
+            onExit={() => {
+              setGameOver(false);
+              setCombatSummary(null);
+              navigate(mainPagePath);
+            }}
+          />
+        )}
       </section>
       <div className="end right">8 7 6 5 4 3 2 1</div>
       <div className="end bottom">a b c d e f g h</div>
