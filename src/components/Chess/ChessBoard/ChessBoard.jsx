@@ -1,14 +1,34 @@
 import { playSelectionSound, playCaptureSound } from '../../../utils/soundPieces';
 import { messageAlertAndMovement } from './utils';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import CombatModal from '../ChessCombatModal/ChessCombatModal';
 import ChessSquare from '../ChessSquare/ChessSquare';
 import Piece from '../ChessPiece/ChessPiece';
 import initialLocations from '../../../data/initialLocations.json';
 import './ChessBoard.css';
+import axios from 'axios';
+import { PathsContext } from '../../../App';
+import { useParams } from 'react-router-dom';
 
 
 const ChessBoard = () => {
+
+  /* 
+  * UTILIDAD BACKEND
+  */
+
+  const {
+    backendURL
+  } = useContext(PathsContext);
+
+  const { id } = useParams();
+
+  const token = localStorage.getItem('token');
+  const request_config = {
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  };
 
   /*
   * ESTADOS
@@ -35,10 +55,11 @@ const ChessBoard = () => {
 
     initialLocations.forEach(([color, piece, position]) => {
       const fullColor = color === 'w' ? 'white' : 'black';
+      const colorShow = fullColor === 'white' ? 'blanco' : 'negro';
       const row = 8 - parseInt(position[1], 10);                  // Convertir fila al índice
       const col = position[0].charCodeAt(0) - 'a'.charCodeAt(0);  // Convertir columna al índice
       initialBoard[row][col] = { 
-        colorShow: fullColor === 'white' ? 'blanco' : 'negro',
+        colorShow: colorShow,
         color: fullColor,
         hp: pieces[piece].hp,
         attack: pieces[piece].attack,
@@ -46,7 +67,39 @@ const ChessBoard = () => {
         typeShow: pieces[piece].type,
         type: piece,
         isWhite: () => fullColor === 'white',
+        id: null,
       };
+
+      async function initializePiece() {
+        try {
+          axios.post(`${backendURL}/pieces`, {
+            'session_id': id,
+            'name': pieces[piece].type.replace('í', 'i').replace('ó', 'o'),
+            'color': colorShow,
+            'row': row,
+            'column': col,
+            'life': pieces[piece].hp,
+            'atack': pieces[piece].attack,
+            'defense': pieces[piece].defense,
+            'atack_range': 1,  // Seteado de forma default por ahora. Por esto, no tiene utilidad
+            'movement_range': 1 // Seteado de forma default por ahora. Por esto, no tiene utilidad
+          }, request_config)
+            .then( response => {
+              if (response.status === 201) {
+                initialBoard[row][col].id = response.data.id;
+                console.log(`Pieza creada: ${response.data}`);
+              }
+            })
+            .catch(error => {
+              console.log(error);
+            })
+        }
+        catch(error) {
+          console.log(error);
+        }
+      }
+
+      initializePiece();
     });
     return initialBoard;
   });
@@ -118,6 +171,21 @@ const ChessBoard = () => {
 
   // Mover una pieza en el tablero
   const movePiece = (fromRow, fromCol, toRow, toCol) => {
+    async function updatePiecePosition() {
+      axios.put(`${backendURL}/pieces/${board[fromRow][fromCol].id}`, {
+        'row': toRow,
+        'column': toCol
+      }, request_config)
+        .then( response => {
+          if (response.status === 200) {
+            console.log(`Pieza actualizada: ${JSON.stringify(response.data)}`);
+          }
+        })
+        .catch(error => {
+          console.log(error);
+        })
+    }
+    updatePiecePosition();
     setBoard((prevBoard) => {
       const newBoard = prevBoard.map((row) => [...row]);   // Crear copia profunda del tablero
       newBoard[toRow][toCol] = newBoard[fromRow][fromCol]; // Mover la pieza
@@ -297,7 +365,7 @@ const ChessBoard = () => {
 
         // Función que se encarga de mostrar alertas especiales de acuerdo al movimiento, 
         // como captura de pieza, movimiento especial, etc.
-        messageAlertAndMovement(targetPiece, selectedPiece, selectedRow, selectedCol, row, col, 
+        messageAlertAndMovement(backendURL, targetPiece, selectedPiece, selectedRow, selectedCol, row, col, 
                      movePiece, setSelectedSquare, setSelectedPiece, setMovements, setValidMoves, 
                      selectedMove, movements, columns, startCombat, pieces);
   
