@@ -124,17 +124,17 @@ const ChessBoard = () => {
   });
 
   const [combatModalVisible, setCombatModalVisible] = useState(false); // Estado para manejar el modal
+  const [combatSummary, setCombatSummary] = useState(null);            // Estado para retroalimentación finalización partida
   const [onCombatClose, setOnCombatClose] = useState(null);            // Estado para cerrar el modal
   const [attacker, setAttacker] = useState([null, null]);              // Estado para controlar el atacante
   const [defender, setDefender] = useState([null, null]);              // Estado para controlar el defensor
-
-  const [highlightedSquares, setHighlightedSquares] = useState([]);   // Estado para manejar las casillas resaltadas
-  const [selectedSquare, setSelectedSquare] = useState(null);         // Estado para la casilla seleccionada
-  const [movements, setMovements] = useState(0);                      // Conteo de movimientos
-  const [stageTurn, setStageTurn] = useState(0);                      // Etapa del turno
-  const [validMoves, setValidMoves] = useState([]);                   // Casillas válidas para el movimiento
-  const [message, setMessage] = useState(null);                       // Estado para el mensaje de alerta
-  const [selectedPiece, setSelectedPiece] = useState(null);           // Variable de estado para guardar la pieza seleccionada
+  const [highlightedSquares, setHighlightedSquares] = useState([]);    // Estado para manejar las casillas resaltadas
+  const [selectedSquare, setSelectedSquare] = useState(null);          // Estado para la casilla seleccionada
+  const [movements, setMovements] = useState(0);                       // Conteo de movimientos
+  const [stageTurn, setStageTurn] = useState(0);                       // Etapa del turno
+  const [validMoves, setValidMoves] = useState([]);                    // Casillas válidas para el movimiento
+  const [message, setMessage] = useState(null);                        // Estado para el mensaje de alerta
+  const [selectedPiece, setSelectedPiece] = useState(null);            // Variable de estado para guardar la pieza seleccionada
 
 
   /*
@@ -425,6 +425,49 @@ const ChessBoard = () => {
       console.log(`Casilla seleccionada (${columns[col]}, ${Math.abs(8 - row)}): Vacía`);
     }
   };
+
+
+  // Modal retroalimentación finalización partida.
+  const handleCombatEnd = (winner, loser, stats) => {
+    setCombatSummary({
+      winner: winner.name,
+      loser: loser.name,
+      stats,                 // Puede ser: daño total, turnos usados, etc.
+    });
+  };
+  
+
+  // Condiciones para finalizar la partida durante cada turno.
+  useEffect(() => {
+    const checkGameOver = () => {
+      let whitePiecesRemaining = false;
+      let blackPiecesRemaining = false;
+  
+      // Recorrer el tablero para verificar si existen piezas de cada color
+      for (let row = 0; row < 8; row++) {
+        for (let col = 0; col < 8; col++) {
+          const piece = board[row][col];
+          if (piece) {
+            if (piece.color === 'white') whitePiecesRemaining = true;
+            if (piece.color === 'black') blackPiecesRemaining = true;
+          }
+          // Si ambos tienen piezas, no hace falta seguir
+          if (whitePiecesRemaining && blackPiecesRemaining) {
+            return;
+          }
+        }
+      }
+      // Si alguno de los jugadores no tiene piezas, se terminó la partida
+      if (!whitePiecesRemaining) {
+        showMessage("¡El jugador negro gana!");
+      } else if (!blackPiecesRemaining) {
+        showMessage("¡El jugador blanco gana!");
+      }
+    };
+    // Ejecutar la verificación después de cada movimiento
+    checkGameOver();
+    // Dependencia exclusiva del tablero
+  }, [board]);
   
   
 
