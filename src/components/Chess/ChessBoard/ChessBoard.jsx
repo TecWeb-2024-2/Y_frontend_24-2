@@ -1,14 +1,34 @@
 import { playSelectionSound, playCaptureSound } from '../../../utils/soundPieces';
 import { messageAlertAndMovement } from './utils';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import CombatModal from '../ChessCombatModal/ChessCombatModal';
 import ChessSquare from '../ChessSquare/ChessSquare';
 import Piece from '../ChessPiece/ChessPiece';
 import initialLocations from '../../../data/initialLocations.json';
 import './ChessBoard.css';
+import axios from 'axios';
+import { PathsContext } from '../../../App';
+import { useParams } from 'react-router-dom';
 
 
 const ChessBoard = () => {
+
+  /* 
+  * UTILIDAD BACKEND
+  */
+
+  const {
+    backendURL
+  } = useContext(PathsContext);
+
+  const { id } = useParams();
+
+  const token = localStorage.getItem('token');
+  const request_config = {
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  };
 
   /*
   * ESTADOS
@@ -35,10 +55,11 @@ const ChessBoard = () => {
 
     initialLocations.forEach(([color, piece, position]) => {
       const fullColor = color === 'w' ? 'white' : 'black';
+      const colorShow = fullColor === 'white' ? 'blanco' : 'negro';
       const row = 8 - parseInt(position[1], 10);                  // Convertir fila al índice
       const col = position[0].charCodeAt(0) - 'a'.charCodeAt(0);  // Convertir columna al índice
       initialBoard[row][col] = { 
-        colorShow: fullColor === 'white' ? 'blanco' : 'negro',
+        colorShow: colorShow,
         color: fullColor,
         hp: pieces[piece].hp,
         attack: pieces[piece].attack,
@@ -47,6 +68,44 @@ const ChessBoard = () => {
         type: piece,
         isWhite: () => fullColor === 'white',
       };
+
+      async function initializePiece() {
+        console.log(`'session_id': ${id},
+            'name': ${pieces[piece].type.replace('í', 'i').replace('ó', 'o')},
+            'color': ${colorShow},
+            'row': ${row},
+            'column': ${col},
+            'life': ${pieces[piece].hp},
+            'attack': ${pieces[piece].attack},
+            'defense': ${pieces[piece].defense},`)
+        try {
+          axios.post(`${backendURL}/pieces`, {
+            'session_id': id,
+            'name': pieces[piece].type.replace('í', 'i').replace('ó', 'o'),
+            'color': colorShow,
+            'row': row,
+            'column': col,
+            'life': pieces[piece].hp,
+            'atack': pieces[piece].attack,
+            'defense': pieces[piece].defense,
+            'atack_range': 1,  // Seteado de forma default por ahora. Por esto, no tiene utilidad
+            'movement_range': 1 // Seteado de forma default por ahora. Por esto, no tiene utilidad
+          }, request_config)
+            .then( response => {
+              if (response.status === 201) {
+                console.log(`Pieza creada: ${response.data}`);
+              }
+            })
+            .catch(error => {
+              console.log(error);
+            })
+        }
+        catch(error) {
+          console.log(error);
+        }
+      }
+
+      initializePiece();
     });
     return initialBoard;
   });
