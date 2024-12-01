@@ -7,7 +7,7 @@ on:
 jobs: 
   build-and-deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 1
     steps:
       - name: Repository Checkout
         uses: actions/checkout@v4
@@ -32,5 +32,5 @@ jobs:
         run: |
           netlify deploy --prod \
             --dir dist \
-            --site a0a5e88d-9960-4170-848c-485a97319878 \
-            --auth nfp_eaPXmR5u3tLkH32GygABrg8hDoG8EbbZ31bd
+            --site ${{ secrets.NETLIFY_SITE_ID }} \
+            --auth ${{ secrets.NETLIFY_API_TOKEN }}

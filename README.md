@@ -1,7 +1,17 @@
 # E0 :construction:
 
 - **Nombre Grupo:** Y
+- **Miembros:**
+  - Eduardo Sepúlveda - esep@uc.cl
+  - Kael Fernández - kael.fernndez@uc.cl
+  - Jean Fuentes - jhfuentes@uc.cl
 - **Link aplicación:** https://dreamy-dolphin-06cbeb.netlify.app/
+
+## Administrador
+
+- **Rutas administrador:**
+  - **Login:** /akingdrez/administrator/login
+  - **Panel:** /akingdrez/administrator
 
 
 ## Descripción general :thought_balloon:
@@ -156,13 +166,8 @@ Esta casilla luego de ser utilizada por la pieza se consume y se convierte en un
 10. Yo como ***jugador***, *quiero* enviar mensajes a mis amigos, *para* conversar con ellos.
 11. Yo como ***jugador***, *quiero* escribir reseñas *para* dejar mi opinión sobre el juego, *para* que otros visitantes se hagan una idea del juego.
 12. Yo como ***jugador***, *quiero* poder modificar mi perfil una vez registrado, *para* dejar mi información personalizada. 
-13. Yo como ***administrador***, *quiero* poder agregar o modificar reglas del juego, *para* tener una información clara y consistente.
-14. Yo como ***administrador***, *quiero* poder eliminar a algun jugador, *para* eliminar cuentas de jugadores imprudentes.
+13. Yo como ***administrador***, *quiero* poder eliminar a algun jugador, *para* eliminar cuentas de jugadores imprudentes.
 
-
-## Diagrama Entidad-Relación :scroll:
-<!-- Insertamos la imagen ER-Model.png -->
-![ER-Model](assets/ER-Model.png)
 
 ## Diseño Web 💻
 <!-- Insertamos la imagen colores.png -->

@@ -2,13 +2,17 @@ import React from 'react';
 import './ChessPiece.css'
 
 
-const Piece = ({ color, piece, spriteRow = 1, spriteCol = 1 }) => {
-  // Ruta de la imágen.
-  const type_piece = `../../../../pieces/${color}_${piece}.png`;
+const Piece = ({ id = '', color, piece, row, col, spriteRow = 1, spriteCol = 1, className = '' }) => {
+  /*
+  * VARIABLES
+  */
 
+  const type_piece = `../../../../pieces/${color}_${piece}.png`;
+  
   return (
     <div
-      className={`piece ${piece}_${color}`}
+      id={`${id}`}
+      className={`${className} ${piece}_${color}`} // Agregar clase adicional
       style={{
         backgroundImage: `url(${type_piece})`,
       }}

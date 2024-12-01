@@ -3,24 +3,30 @@ import './App.css'
 import Navbar from './components/navbar/Navbar'
 import Router from './Router'
 import AuthProvider from '../auth/AuthProvider'
+import webSocketService from './services/WebSocketService'; // Asegúrate de importar tu WebSocketService
 
 export const SessionContext = createContext(null);
 export const PathsContext = createContext(null);
+export const DisplayNavContext = createContext(null);
 
+const adminPanel = '/akingdrez/administrator'
+const adminLogin = '/akingdrez/administrator/login'
 const aboutUsPath = '/nosotros';
 const rulesPath = '/rules';
 const guidePath = '/guide';
 const mainPagePath = '/';
 const loginPath = '/login';
 const registerPath = '/register';
-const gamePath = '/game';
+const gamePath = '/games/:id';
 const roomPath = '/rooms/:id';
-const backendURL = 'https://y-backend-24-2.onrender.com';
+// const backendURL = 'https://y-backend-24-2.onrender.com';
+const backendURL = 'http://localhost:3000';
 
 function App() {
   const [userConnected, setUserConnected] = useState(false);
   const [isRegisterOpen, setRegisterOpen] = useState(false);
   const [isLoginOpen, setLoginOpen] = useState(false);
+  const [displayNavbar, setDisplayNavbar] = useState(true);
 
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -35,6 +41,20 @@ function App() {
     }
   }, []);
   
+  // Nueva lógica para conectar WebSocket
+  useEffect(() => {
+    const backendWebSocketURL = "ws://localhost:3000";
+    
+    if (!webSocketService.socket || webSocketService.socket.readyState === WebSocket.CLOSED) {
+      webSocketService.connect(backendWebSocketURL);
+    }
+  
+    return () => {
+      if (webSocketService.socket && webSocketService.socket.readyState !== WebSocket.CLOSED) {
+        webSocketService.disconnect();
+      }
+    };
+  }, []);
 
   const openRegisterModal = () => {
     setRegisterOpen(true);
@@ -54,6 +74,8 @@ function App() {
     <AuthProvider>
       <SessionContext.Provider value={{ userConnected, setUserConnected, isRegisterOpen, openRegisterModal, closeRegisterModal, isLoginOpen, openLoginModal, closeLoginModal }}>
         <PathsContext.Provider value={{ 
+          adminPanel,
+          adminLogin,
           mainPagePath,
           loginPath,
           registerPath,
@@ -64,14 +86,16 @@ function App() {
           aboutUsPath,
           backendURL
         }}>
-          <>
-            <Navbar />
-            <Router />
-          </>
+          <DisplayNavContext.Provider value={{ displayNavbar, setDisplayNavbar }}>
+            <>
+              <Navbar />
+              <Router />
+            </>
+          </DisplayNavContext.Provider>
         </PathsContext.Provider>
       </SessionContext.Provider>
     </AuthProvider>
   );
 }
 
-export default App
+export default App;
