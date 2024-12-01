@@ -23,7 +23,10 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
     }
   };
   
+  const [firstTurn, setFirstTurn] = useState(true);
   const [loading, setLoading] = useState(true);
+  const isP1Attacker = (attackerPiece.color == 'white' && currentPlayerID == player1ID);
+  const isP2Attacker = (attackerPiece.color == 'black' && currentPlayerID == player2ID);
 
   const [message, setMessage] = useState(`${attackerPiece.typeShow} ${attackerPiece.colorShow} inició el combate con un golpe sorpresa 🎯`);
   const [turn, setTurn] = useState('attacker');                                        // Determina de quién es el turno
@@ -92,23 +95,28 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
       setTimeout(() => {
         hitted_piece_element.classList.remove(`${defenderPiece.type}_${defenderPiece.color}_hit_animation`, 'hit_animation');
         // ACtivar acciones
-        if ((attackerPiece.color == 'white' && currentPlayerID == player1ID) || (attackerPiece.color == 'black' && currentPlayerID == player2ID)) {
+        // if (isP1Attacker || isP2Attacker) {
           actions.style.display = 'flex';
-        }
+        // }
       }, (ANIMATION_TIME / 2) * 1000)
       /* Ejecutar accion */
-      const initialDamage = calculateDamage(attackerPiece, defenderDefense);
-      setDefenderHealth((prev) => {
-        const new_life = Math.max(prev - initialDamage, 0);
-        updatePieceStatus(backendURL, request_config, defenderPiece.status_id, { 'actual_life': new_life });
-        webSocketService.send('updatePieceStatus', {
-          target: 'defender',
-          life: new_life,
-          defense: defenderDefense,
-        });
-        return new_life;
-      }); // Aplica daño al defensor
-      setMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} causó ${initialDamage} de daño con un golpe inicial ⚡`);
+      if (isP1Attacker || isP2Attacker) {
+        const initialDamage = calculateDamage(attackerPiece, defenderDefense);
+        setDefenderHealth((prev) => {
+          const new_life = Math.max(prev - initialDamage, 0);
+          updatePieceStatus(backendURL, request_config, defenderPiece.status_id, { 'actual_life': new_life });
+          webSocketService.send('updatePieceStatus', {
+            target: 'defender',
+            next_turn: 'attacker',
+            turn_count: turnCount,
+            life: new_life,
+            defense: defenderDefense,
+          });
+          return new_life;
+        }); // Aplica daño al defensor
+        setFirstTurn(false);
+        setMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} causó ${initialDamage} de daño con un golpe inicial ⚡`);
+      }
     }, ANIMATION_TIME * 1000)
   }, [loading]);
 
@@ -139,18 +147,25 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
   // Manejo del ataque
   const handleAttack = () => {
     const actions = document.getElementsByClassName('actions')[0];
-    let defensePiece;
     actions.style.display = 'none';
-  
+    
+    let defensePiece;
     let piece, hitted_piece;
+    let keepActionsHidden = false;
     if (turn === 'attacker') {
       defensePiece = defenderDefense;
       piece = attackerPiece;
       hitted_piece = defenderPiece;
+      if (isP1Attacker || isP2Attacker) {
+        keepActionsHidden = true;
+      }
     } else {
       defensePiece = attackerDefense;
       piece = defenderPiece;
       hitted_piece = attackerPiece;
+      if (!isP1Attacker || !isP2Attacker) {
+        keepActionsHidden = true;
+      }
     }
   
     const piece_element = document.getElementById(`${piece.type}_${piece.color}`);
@@ -180,7 +195,9 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
           setTurn('attacker');
         }
         setTimeout(() => {
-          actions.style.display = 'flex';
+          // if (!keepActionsHidden) {
+            actions.style.display = 'flex';
+          // }
         }, (ANIMATION_TIME / 2) * 1000)
       } else {
         // Animación hit
@@ -188,7 +205,9 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
         // Remover después de ANIMATION_TIME segundos
         setTimeout(() => {
           hitted_piece_element.classList.remove(`${hitted_piece.type}_${hitted_piece.color}_hit_animation`, 'hit_animation');
-          actions.style.display = 'flex';
+          // if (!keepActionsHidden) {
+            actions.style.display = 'flex';
+          // }
         }, ANIMATION_TIME * 1000);
 
         const damage = calculateDamage(piece, defensePiece, isCritical);
@@ -196,6 +215,13 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
           setDefenderHealth((prev) => {
             const new_life = Math.max(prev - damage, 0);
             updatePieceStatus(backendURL, request_config, defenderPiece.status_id, { 'actual_life': new_life });
+            webSocketService.send('updatePieceStatus', {
+              target: 'defender',
+              next_turn: 'defender',
+              turn_count: turnCount + 1,
+              life: new_life,
+              defense: defenderDefense,
+            });
             return new_life;
           });
           showMessage(
@@ -206,6 +232,13 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
           setAttackerHealth((prev) => {
             const new_life = Math.max(prev - damage, 0);
             updatePieceStatus(backendURL, request_config, attackerPiece.status_id, { 'actual_life': new_life });
+            webSocketService.send('updatePieceStatus', {
+              target: 'attacker',
+              next_turn: 'attacker',
+              turn_count: turnCount + 1,
+              life: new_life,
+              defense: attackerDefense,
+            });
             return new_life;
           });
           showMessage(
@@ -222,9 +255,31 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
 
   // Manejo de Resiliencia
   const handleResilience = () => {
+    const actions = document.getElementsByClassName('actions')[0];
+    actions.style.display = 'none';
+
+    let keepActionsHidden = false;
+    if (turn == 'attacker') {
+      if (isP1Attacker || isP2Attacker) {
+        keepActionsHidden = true;
+      }
+    }
+    else {
+      if (!isP1Attacker || !isP2Attacker) {
+        keepActionsHidden = true;
+      }
+    }
+
     if (turn === 'attacker' && !attackerResilienceUsed[0]) {
       const new_defense = Math.ceil(attackerDefense * 1.30); // Aumenta defensa 30%
       updatePieceStatus(backendURL, request_config, attackerPiece.status_id, { 'actual_defense': new_defense });
+      webSocketService.send('updatePieceStatus', {
+        target: 'attacker',
+        next_turn: 'defender',
+        turn_count: turnCount + 1,
+        life: attackerHealth,
+        defense: new_defense,
+      });
       setAttackerDefense(new_defense);
       setAttackerResilienceUsed([true, turnCount]);            // Habilidad es activada, y guarda el turno de activación.
       showMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} usó Resiliencia y aumentó su defensa 🛡️`);
@@ -232,19 +287,52 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
     } else if (turn === 'defender' && !defenderResilienceUsed[0]) {
       const new_defense = Math.ceil(defenderDefense * 1.30); // Aumenta defensa 30%
       updatePieceStatus(backendURL, request_config, defenderPiece.status_id, { 'actual_defense': new_defense });
+      webSocketService.send('updatePieceStatus', {
+        target: 'defender',
+        next_turn: 'attacker',
+        turn_count: turnCount + 1,
+        life: defenderHealth,
+        defense: new_defense,
+      });
       setDefenderDefense(new_defense);
       setDefenderResilienceUsed([true, turnCount]);            // Habilidad es activada, y guarda el turno de activación.
       showMessage(`${defenderPiece.typeShow} ${defenderPiece.colorShow} usó Resiliencia y aumentó su defensa 🛡️`);
       setTurn('attacker');
     }
+
+    // if (!keepActionsHidden) {
+      actions.style.display = 'flex';
+    // }
     setTurnCount((prev) => prev + 1);
   };
 
   // Manejo de Quebranta hombres
   const handleBreaker = () => {
+    const actions = document.getElementsByClassName('actions')[0];
+    actions.style.display = 'none';
+
+    let keepActionsHidden = false;
+    if (turn == 'attacker') {
+      if (isP1Attacker || isP2Attacker) {
+        keepActionsHidden = true;
+      }
+    }
+    else {
+      if (!isP1Attacker || !isP2Attacker) {
+        keepActionsHidden = true;
+      }
+    }
+
     if (turn === 'attacker' && !attackerBreakerUsed[0]) {
       const new_defense = Math.floor(defenderDefense * 0.80); // Reduce defensa del defensor 20%
       updatePieceStatus(backendURL, request_config, defenderPiece.status_id, { 'actual_defense': new_defense });
+      webSocketService.send('updatePieceStatus', {
+        target: 'defender',
+        next_turn: 'defender',
+        turn_count: turnCount + 1,
+        life: defenderHealth,
+        defense: new_defense,
+      });
       setDefenderDefense(new_defense);
       setAttackerBreakerUsed([true, turnCount]);               // Habilidad es activada, y guarda el turno de activación.
       showMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} usó Quebranta hombres y redujo la defensa del enemigo 🪓`);
@@ -252,27 +340,54 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
     } else if (turn === 'defender' && !defenderBreakerUsed[0]) {
       const new_defense = Math.floor(attackerDefense * 0.80); // Reduce defensa del atacante 20%
       updatePieceStatus(backendURL, request_config, attackerPiece.status_id, { 'actual_defense': new_defense });
+      webSocketService.send('updatePieceStatus', {
+        target: 'attacker',
+        next_turn: 'attacker',
+        turn_count: turnCount + 1,
+        life: attackerHealth,
+        defense: new_defense,
+      });
       setAttackerDefense(new_defense);
       setDefenderBreakerUsed([true, turnCount]);               // Habilidad es activada, y guarda el turno de activación.
       showMessage(`${defenderPiece.typeShow} ${defenderPiece.colorShow} usó Quebranta hombres y redujo la defensa del enemigo 🪓`);
       setTurn('attacker');
     }
+
+    // if (!keepActionsHidden) {
+      actions.style.display = 'flex';
+    // }
     setTurnCount((prev) => prev + 1);
   };
 
   // Resetea los efectos de las habilidades temporales.
   useEffect(() => {
+    // if (!isP1Attacker || !isP2Attacker) return;
+
     if (turnCount - attackerResilienceUsed[1] > 4) {
       // Si el Quebranta Hombres del defensor está activa, y fue activada turnos después.
       // if (!defenderBreakerUsed[0] && (defenderBreakerUsed[1] > attackerResilienceUsed[1])){
       // }
       console.log("Restaurando estado");
       updatePieceStatus(backendURL, request_config, attackerPiece.status_id, { 'actual_defense': attackerPiece.defense });
+      webSocketService.send('updatePieceStatus', {
+        target: 'attacker',
+        next_turn: 'attacker',
+        turn_count: turnCount + 1,
+        life: attackerHealth,
+        defense: attackerPiece.defense,
+      });
       setAttackerDefense(attackerPiece.defense);
     }
     if (turnCount - defenderResilienceUsed[1] > 4) {
       console.log("Restaurando estado");
       updatePieceStatus(backendURL, request_config, defenderPiece.status_id, { 'actual_defense': defenderPiece.defense });
+      webSocketService.send('updatePieceStatus', {
+        target: 'defender',
+        next_turn: 'defender',
+        turn_count: turnCount + 1,
+        life: defenderHealth,
+        defense: defenderPiece.defense,
+      });
       setDefenderDefense(defenderPiece.defense);
     }
     if (turnCount - attackerBreakerUsed[1] > 4) {
@@ -280,6 +395,13 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
       if (!defenderResilienceUsed[0] && (defenderResilienceUsed[1] > attackerBreakerUsed[1])) {
         console.log("Restaurando estado");
         updatePieceStatus(backendURL, request_config, defenderPiece.status_id, { 'actual_defense': defenderPiece.defense });
+        webSocketService.send('updatePieceStatus', {
+          target: 'defender',
+          next_turn: 'defender',
+          turn_count: turnCount + 1,
+          life: defenderHealth,
+          defense: defenderPiece.defense,
+        });
         setDefenderDefense(defenderPiece.defense);
       }
     }
@@ -288,6 +410,13 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
       if (!attackerResilienceUsed[0] && (attackerResilienceUsed[1] >defenderBreakerUsed[1])) {
         console.log("Restaurando estado");
         updatePieceStatus(backendURL, request_config, attackerPiece.status_id, { 'actual_defense': attackerPiece.defense });
+        webSocketService.send('updatePieceStatus', {
+          target: 'attacker',
+          next_turn: 'attacker',
+          turn_count: turnCount + 1,
+          life: attackerHealth,
+          defense: attackerPiece.defense,
+        });
         setAttackerDefense(attackerPiece.defense);
       }
     }
@@ -298,9 +427,9 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
         // Verificar si el mensaje es un string que necesita ser parseado
         const parsedMessage = typeof message === 'string' ? JSON.parse(message) : message;
         console.log('Mensaje recibido:', parsedMessage);
-        const { type, target, life, defense } = parsedMessage;    
+        const { type, target, next_target, turn_count, life, defense } = parsedMessage;    
         console.log(`datos del mensaje recibido por el backend en el frontend:`);
-        console.log(type, target, life, defense);
+        console.log(type, target, next_target, turn_count, life, defense);
 
         switch (type) {
           case 'updatePieceStatus':
@@ -308,11 +437,24 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
             if (target == 'attacker') {
               setAttackerDefense(defense);
               setAttackerHealth(life);
+              // if (isP1Attacker || isP2Attacker) {
+              //   const actions = document.getElementsByClassName('actions')[0];
+              //   actions.style.display = 'flex';
+              // }
             }
             else if (target == 'defender') {
               setDefenderDefense(defense);
               setDefenderHealth(life);
+              // if (!isP1Attacker || !isP2Attacker) {
+              //   const actions = document.getElementsByClassName('actions')[0];
+              //   actions.style.display = 'flex';
+              // }
             }
+            setTurn(next_target);
+            setTurnCount(turn_count);
+            console.log("TurnCount:", turn_count);
+            // const actions = document.getElementsByClassName('actions')[0];
+            // actions.style.display = 'flex';
             break;
           default:
             console.warn(`Evento no reconocido: ${type}`);
