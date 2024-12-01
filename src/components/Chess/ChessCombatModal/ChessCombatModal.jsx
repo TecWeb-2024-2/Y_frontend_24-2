@@ -23,6 +23,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
     }
   };
   
+  const [firstTurn, setFirstTurn] = useState(true);
   const [loading, setLoading] = useState(true);
   const isP1Attacker = (attackerPiece.color == 'white' && currentPlayerID == player1ID);
   const isP2Attacker = (attackerPiece.color == 'black' && currentPlayerID == player2ID);
@@ -112,6 +113,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
           });
           return new_life;
         }); // Aplica daño al defensor
+        setFirstTurn(false);
         setMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} causó ${initialDamage} de daño con un golpe inicial ⚡`);
       }
     }, ANIMATION_TIME * 1000)
@@ -438,7 +440,8 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
               // }
             }
             setTurn(next_target);
-            // setTurnCount((prev) => prev + 1);
+            if (firstTurn) setFirstTurn(false);
+            else setTurnCount((prev) => prev + 1);
             console.log("TurnCount:", turnCount);
             // const actions = document.getElementsByClassName('actions')[0];
             // actions.style.display = 'flex';
