@@ -141,8 +141,39 @@ const ChessBoard = () => {
 
       initializePiece();
     });
+    
     return initialBoard;
   });
+
+  useEffect(() => {
+    if (board[0][0].id == null) {
+      async function setDBPieces() {
+        try {
+          const response = await axios.get(`${backendURL}/sessions/${id}/pieces`, request_config);
+          if (response.status === 200) {
+            const pieces = response.data;
+            console.log("piezas encontradas:", pieces);
+            // Asignar datos por cada pieza
+            pieces.forEach(async (piece) => {
+              // Asignar id
+              board[piece.row][piece.column].id = piece.id;
+              // Obtener y asignar status
+              const status_response = await axios.get(`${backendURL}/pieces/${piece.id}/status`, request_config);
+              if (status_response.status === 200) {
+                console.log("Status obtenido:", status_response.data);
+                board[piece.row][piece.column].status_id = status_response.data.id;
+              }
+            });
+          }
+        }
+        catch(error) {
+          console.log(error);
+        }
+      }
+      
+      setDBPieces()
+    }
+  }, [])
 
   const [combatModalVisible, setCombatModalVisible] = useState(false); // Estado para manejar el modal
   const [combatSummary, setCombatSummary] = useState(null);            // Estado para retroalimentación finalización partida
