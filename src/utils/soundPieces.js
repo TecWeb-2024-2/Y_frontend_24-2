@@ -5,9 +5,9 @@ export const playSelectionSound = (type, color) => {
     let audioSelection;
 
     if (type == "knight" && color == "black") {
-        audioSelection = `../../../../assets/sounds/${type}_${color}.mp3`;
+        audioSelection = `../../../../sounds/${type}_${color}.mp3`;
     } else {
-        audioSelection = `../../../../assets/sounds/${type}_${color}.wav`;
+        audioSelection = `../../../../sounds/${type}_${color}.wav`;
     }
     const audio = new Audio(audioSelection);
     audio.volume = 0.5;
@@ -34,7 +34,7 @@ export const playSelectionSound = (type, color) => {
 
 // Sonido al capturar una pieza.
 export const playCaptureSound = () => {
-    const audioSelection = `../../../../assets/sounds/capture.mp3`;
+    const audioSelection = `../../../../sounds/capture.mp3`;
     const audio = new Audio(audioSelection);
     audio.volume = 0.5;
     audio.play();
@@ -42,7 +42,7 @@ export const playCaptureSound = () => {
 
 // Sonido cuando una pieza es derrotada.
 export const playDefeatSound = () => {
-    const audioSelection = `../../../../assets/sounds/defeat.wav`
+    const audioSelection = `../../../../sounds/defeat.wav`
     const audio = new Audio(audioSelection);
     audio.volume = 0.5;
     audio.play();
