@@ -270,6 +270,7 @@ const ChessBoard = () => {
               combatId: combatModal.id,
               winner,
             });
+            
             setCombatModal(null);
           }
         }
