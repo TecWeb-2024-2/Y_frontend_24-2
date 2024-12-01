@@ -443,9 +443,9 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
                   >
                     ⚒️ Quebranta hombres
                   </button>
-                  <button className="combat-button exit-button" onClick={() => onClose(null)}>
+                  {/* <button className="combat-button exit-button" onClick={() => onClose(null)}>
                     💀 Huir
-                  </button>
+                  </button> */}
                 </div>
               ) : (
                 <div className="combat-result">
