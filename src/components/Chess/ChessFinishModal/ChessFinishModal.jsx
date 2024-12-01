@@ -5,7 +5,7 @@ const GameEndModal = ({ winner, loser, stats, onExit }) => {
   return (
     <div className="combat-summary-overlay">
       <div className="combat-summary">
-        <h1>{winner ? "¡Victoria!" : "Derrota"}</h1>
+        <h1>{winner ? `Gana el ${winner}!` : "Derrota"}</h1>
         <p>
           {winner 
             ? `¡Tu pieza ${winner} derrotó a ${loser}!`
@@ -15,9 +15,9 @@ const GameEndModal = ({ winner, loser, stats, onExit }) => {
         <div className="stats">
           <h2>Estadísticas del combate</h2>
           <ul>
-            <li><strong>Daño total causado:</strong> {/*stats.totalDamage*/}</li>
-            <li><strong>Turnos jugados:</strong> {/*stats.turns*/}</li>
-            <li><strong>Habilidades usadas:</strong> {/*stats.abilitiesUsed.join(", ")*/}</li>
+            <li><strong>Daño total causado:</strong> {stats?.totalDamage}</li>
+            <li><strong>Turnos jugados:</strong> {stats?.turns}</li>
+            <li><strong>Habilidades usadas:</strong> {stats?.abilitiesUsed.join(", ")}</li>
           </ul>
         </div>
 

@@ -602,13 +602,27 @@ const ChessBoard = () => {
           stats: { totalDamage: 100, turns: 20, abilitiesUsed: ['Ataque básico', 'Resiliencia'] },
         });
         setGameOver(true); // Mostrar el modal
+        // Notificar a otros clientes del termino
+        console.log(`Avisando al backend del termino del game...`)
+        webSocketService.send('endGame', {
+          winner: 'Jugador negro',
+          loser: 'Jugador blanco',
+          stats: { totalDamage: 100, turns: 20, abilitiesUsed: ['Ataque básico', 'Resiliencia'] },
+        });
       } else if (!blackPiecesRemaining) {
         setCombatSummary({
           winner: 'Jugador blanco',
           loser: 'Jugador negro',
-          stats: { totalDamage: 80, turns: 18, abilitiesUsed: ['Quebranta hombres'] },
+          stats: { totalDamage: 100, turns: 18, abilitiesUsed: ['Ataque básico', 'Resiliencia'] },
         });
         setGameOver(true); // Mostrar el modal
+         // Notificar a otros clientes del termino
+         console.log(`Avisando al backend del termino del game...`)
+         webSocketService.send('endGame', {
+          winner: 'Jugador negro',
+          loser: 'Jugador blanco',
+          stats: { totalDamage: 100, turns: 20, abilitiesUsed: ['Ataque básico', 'Resiliencia'] },
+        });
       }
     };
     checkGameOver();
@@ -657,15 +671,27 @@ const ChessBoard = () => {
       combatModal = null;
     };
 
+    const handleEndGame = ({ winner, loser, stats }) => {
+      console.log(`datos recibidos en el frontend:`, winner, loser, stats);
+      setCombatSummary({
+          winner,
+          loser,
+          stats
+      });
+      setGameOver(true);  // Marcar que el juego ha terminado
+  };
+
     // Suscribirse a los mensajes WebSocket
     webSocketService.addListener('updateBoard', handleWebSocketMessage);
     webSocketService.addListener('startCombat', handleStartCombat);
     webSocketService.addListener('endCombat', handleEndCombat);
+    webSocketService.addListener('endGame', handleEndGame);
 
     return () => {
         webSocketService.removeListener('updateBoard', handleWebSocketMessage);
         webSocketService.removeListener('startCombat', handleStartCombat);
         webSocketService.removeListener('endCombat', handleEndCombat);
+        webSocketService.removeListener('endGame', handleEndGame);
     };
   }, [board]);
   
