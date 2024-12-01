@@ -10,6 +10,8 @@
   justify-content: center;
   align-items: center;
   z-index: 9998;
+
+  --animation-time: .6s; /* Tiempo de animación en segundos */
 }
 
 .grid-combat-modal {
@@ -146,6 +148,11 @@
     background-position-x: -500%;
   }
 }
+@keyframes white_pawn_crit {
+  to {
+    background-position-x: -900%;
+  }
+}
 
 @keyframes white_bishop_attack {
   to {
@@ -155,6 +162,16 @@
 @keyframes black_bishop_attack {
   to {
     background-position-x: -800%;
+  }
+}
+@keyframes white_bishop_crit {
+  to {
+    background-position-x: -1000%;
+  }
+}
+@keyframes black_bishop_crit {
+  to {
+    background-position-x: -1200%;
   }
 }
 
@@ -168,6 +185,16 @@
     background-position-x: -800%;
   }
 }
+@keyframes white_knight_crit {
+  to {
+    background-position-x: -800%;
+  }
+}
+@keyframes black_knight_crit {
+  to {
+    background-position-x: -1000%;
+  }
+}
 
 @keyframes white_rook_attack {
   to {
@@ -179,6 +206,16 @@
     background-position-x: -600%;
   }
 }
+@keyframes white_rook_crit {
+  to {
+    background-position-x: -1100%;
+  }
+}
+@keyframes black_rook_crit {
+  to {
+    background-position-x: -800%;
+  }
+}
 
 @keyframes white_queen_attack {
   to {
@@ -186,6 +223,11 @@
   }
 }
 @keyframes black_queen_attack {
+  to {
+    background-position-x: -600%;
+  }
+}
+@keyframes white_queen_crit {
   to {
     background-position-x: -600%;
   }
@@ -201,11 +243,16 @@
     background-position-x: -600%;
   }
 }
+@keyframes black_king_crit {
+  to {
+    background-position-x: -700%;
+  }
+}
 
 .idle {
   background-position: 0 0;
   animation-name: idle_animation;
-  animation-duration: 1s;
+  animation-duration: .8s;
   animation-timing-function: steps(6);
   animation-iteration-count: infinite;
 }
@@ -213,7 +260,7 @@
 .hit_animation {
   background-position: -0% 199%;
   animation-name: hit_animation;
-  animation-duration: 1s;
+  animation-duration: var(--animation-time);
   animation-timing-function: steps(3);
   animation-iteration-count: 1;
 }
@@ -236,7 +283,7 @@
 .dead_animation {
   background-position: -0% 100%;
   animation-name: dead_animation;
-  animation-duration: 1s;
+  animation-duration: var(--animation-time);
   animation-timing-function: steps(3);
   animation-iteration-count: 1;
   animation-direction: normal;
@@ -263,14 +310,28 @@
 .pawn_white_attack_animation {
   background-position: -0% -198%;
   animation-name: white_pawn_attack;
-  animation-duration: 1s;
+  animation-duration: var(--animation-time);
   animation-timing-function: steps(6);
   animation-iteration-count: 1;
 }
 .pawn_black_attack_animation {
   background-position: -0% -198%;
   animation-name: black_pawn_attack;
-  animation-duration: 1s;
+  animation-duration: var(--animation-time);
+  animation-timing-function: steps(5);
+  animation-iteration-count: 1;
+}
+.pawn_white_crit_animation {
+  background-position: -0% -296%;
+  animation-name: white_pawn_crit;
+  animation-duration: var(--animation-time);
+  animation-timing-function: steps(9);
+  animation-iteration-count: 1;
+}
+.pawn_black_crit_animation {
+  background-position: -0% -299%;
+  animation-name: black_pawn_attack;
+  animation-duration: var(--animation-time);
   animation-timing-function: steps(5);
   animation-iteration-count: 1;
 }
@@ -278,75 +339,131 @@
 .bishop_white_attack_animation {
   background-position: -0% -297%;
   animation-name: white_bishop_attack;
-  animation-duration: 1s;
+  animation-duration: var(--animation-time);
   animation-timing-function: steps(6);
   animation-iteration-count: 1;
 }
 .bishop_black_attack_animation {
   background-position: -0% -198%;
   animation-name: black_bishop_attack;
-  animation-duration: 1s;
+  animation-duration: var(--animation-time);
   animation-timing-function: steps(8);
+  animation-iteration-count: 1;
+}
+.bishop_white_crit_animation {
+  background-position: -0% 286%;
+  animation-name: white_bishop_crit;
+  animation-duration: var(--animation-time);
+  animation-timing-function: steps(10);
+  animation-iteration-count: 1;
+}
+.bishop_black_crit_animation {
+  background-position: -0% -296%;
+  animation-name: black_bishop_crit;
+  animation-duration: var(--animation-time);
+  animation-timing-function: steps(12);
   animation-iteration-count: 1;
 }
 
 .knight_white_attack_animation {
   background-position: -0% -295%;
   animation-name: white_knight_attack;
-  animation-duration: 1s;
+  animation-duration: var(--animation-time);
   animation-timing-function: steps(5);
   animation-iteration-count: 1;
 }
 .knight_black_attack_animation {
   background-position: -0% -296%;
   animation-name: black_knight_attack;
-  animation-duration: 1s;
+  animation-duration: var(--animation-time);
   animation-timing-function: steps(8);
+  animation-iteration-count: 1;
+}
+.knight_white_crit_animation {
+  background-position: -0% -395%;
+  animation-name: white_knight_crit;
+  animation-duration: var(--animation-time);
+  animation-timing-function: steps(8);
+  animation-iteration-count: 1;
+}
+.knight_black_crit_animation {
+  background-position: -0% -396%;
+  animation-name: black_knight_crit;
+  animation-duration: var(--animation-time);
+  animation-timing-function: steps(10);
   animation-iteration-count: 1;
 }
 
 .rook_white_attack_animation {
   background-position: -0% -197%;
   animation-name: white_rook_attack;
-  animation-duration: 1s;
+  animation-duration: var(--animation-time);
   animation-timing-function: steps(8);
   animation-iteration-count: 1;
 }
 .rook_black_attack_animation {
   background-position: -0% -198%;
   animation-name: black_rook_attack;
-  animation-duration: 1s;
+  animation-duration: var(--animation-time);
   animation-timing-function: steps(6);
+  animation-iteration-count: 1;
+}
+.rook_white_crit_animation {
+  background-position: -0% -397%;
+  animation-name: white_rook_crit;
+  animation-duration: var(--animation-time);
+  animation-timing-function: steps(11);
+  animation-iteration-count: 1;
+}
+.rook_black_crit_animation {
+  background-position: -0% -398%;
+  animation-name: black_rook_crit;
+  animation-duration: var(--animation-time);
+  animation-timing-function: steps(8);
   animation-iteration-count: 1;
 }
 
 .queen_white_attack_animation {
   background-position: -0% -200%;
   animation-name: white_queen_attack;
-  animation-duration: 1s;
+  animation-duration: var(--animation-time);
   animation-timing-function: steps(11);
   animation-iteration-count: 1;
 }
 .queen_black_attack_animation {
   background-position: -0% -400%;
   animation-name: black_queen_attack;
-  animation-duration: 1s;
+  animation-duration: var(--animation-time);
+  animation-timing-function: steps(6);
+  animation-iteration-count: 1;
+}
+.queen_white_crit_animation {
+  background-position: -0% -300%;
+  animation-name: white_queen_crit;
+  animation-duration: var(--animation-time);
+  animation-timing-function: steps(6);
+  animation-iteration-count: 1;
+}
+.queen_black_crit_animation {
+  background-position: -0% -500%;
+  animation-name: black_queen_attack;
+  animation-duration: var(--animation-time);
   animation-timing-function: steps(6);
   animation-iteration-count: 1;
 }
 
 .king_white_attack_animation {
-  background-position: -0% -400%;
+  background-position: -0% -600%;
   animation-name: white_king_attack;
-  animation-duration: 1s;
+  animation-duration: var(--animation-time);
   animation-timing-function: steps(3);
   animation-iteration-count: 1;
 }
 .king_black_attack_animation {
-  background-position: -0% -400%;
-  animation-name: black_king_attack;
-  animation-duration: 1s;
-  animation-timing-function: steps(6);
+  background-position: -0% -600%;
+  animation-name: black_king_crit;
+  animation-duration: var(--animation-time);
+  animation-timing-function: steps(7);
   animation-iteration-count: 1;
 }
 
