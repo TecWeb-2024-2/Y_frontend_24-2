@@ -530,6 +530,7 @@
 */
 .combat-stats-tooltip {
   position: absolute;
+  width: 9vw;
   top: -0.5vw;
   left: 130%;
   background-color: rgba(0, 0, 0, 0.8); /* Fondo oscuro */
