@@ -108,6 +108,9 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
       }  
       const dead_piece_element = document.getElementById(`${dead_piece.type}_${dead_piece.color}`);
       dead_piece_element.classList.add(`${dead_piece.type}_${dead_piece.color}_dead_animation`, 'dead_animation');
+
+      // Restaurar defensa
+      updatePieceStatus(backendURL, request_config, winner_piece.status_id, { 'actual_defense': winner_piece.defense });
   
       // Pasar la pieza ganadora completa
       setTimeout(() => onClose(winner_piece), 1500);
@@ -235,20 +238,28 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
       // Si el Quebranta Hombres del defensor está activa, y fue activada turnos después.
       // if (!defenderBreakerUsed[0] && (defenderBreakerUsed[1] > attackerResilienceUsed[1])){
       // }
+      console.log("Restaurando estado");
+      updatePieceStatus(backendURL, request_config, attackerPiece.status_id, { 'actual_defense': attackerPiece.defense });
       setAttackerDefense(attackerPiece.defense);
     }
     if (turnCount - defenderResilienceUsed[1] > 4) {
+      console.log("Restaurando estado");
+      updatePieceStatus(backendURL, request_config, defenderPiece.status_id, { 'actual_defense': defenderPiece.defense });
       setDefenderDefense(defenderPiece.defense);
     }
     if (turnCount - attackerBreakerUsed[1] > 4) {
       // Si la Resiliencia del defensor está activa, y fue activada turnos después.}
       if (!defenderResilienceUsed[0] && (defenderResilienceUsed[1] > attackerBreakerUsed[1])) {
+        console.log("Restaurando estado");
+        updatePieceStatus(backendURL, request_config, defenderPiece.status_id, { 'actual_defense': defenderPiece.defense });
         setDefenderDefense(defenderPiece.defense);
       }
     }
     if (turnCount - defenderBreakerUsed[1] > 4) {
       // Si la Resiliencia del atacante está activa, y fue activada turnos después.
       if (!attackerResilienceUsed[0] && (attackerResilienceUsed[1] >defenderBreakerUsed[1])) {
+        console.log("Restaurando estado");
+        updatePieceStatus(backendURL, request_config, attackerPiece.status_id, { 'actual_defense': attackerPiece.defense });
         setAttackerDefense(attackerPiece.defense);
       }
     }
