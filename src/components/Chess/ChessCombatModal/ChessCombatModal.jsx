@@ -37,8 +37,8 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
   const [defenderBreakerUsed, setDefenderBreakerUsed] = useState([false, null]);       // Controla uso de Quebranta hombres
 
   // Calcula daño basado en la fórmula proporcionada
-  const calculateDamage = (attacker, defender, isCritical) => {
-    const baseDamage = Math.round(attacker.attack * (1 - defender.defense / (defender.defense + 100)));
+  const calculateDamage = (attacker, defenderDefense, isCritical) => {
+    const baseDamage = Math.round(attacker.attack * (1 - defenderDefense / (defenderDefense + 100)));
     return isCritical ? Math.round(baseDamage * 1.7) : baseDamage;
   };
   
@@ -94,7 +94,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
         actions.style.display = 'flex';
       }, (ANIMATION_TIME / 2) * 1000)
       /* Ejecutar accion */
-      const initialDamage = calculateDamage(attackerPiece, defenderPiece);
+      const initialDamage = calculateDamage(attackerPiece, defenderDefense);
       setDefenderHealth((prev) => {
         const new_life = Math.max(prev - initialDamage, 0);
         updatePieceStatus(backendURL, request_config, defenderPiece.status_id, { 'actual_life': new_life });
@@ -131,13 +131,16 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
   // Manejo del ataque
   const handleAttack = () => {
     const actions = document.getElementsByClassName('actions')[0];
+    let defensePiece;
     actions.style.display = 'none';
   
     let piece, hitted_piece;
     if (turn === 'attacker') {
+      defensePiece = defenderDefense;
       piece = attackerPiece;
       hitted_piece = defenderPiece;
     } else {
+      defensePiece = attackerDefense;
       piece = defenderPiece;
       hitted_piece = attackerPiece;
     }
@@ -180,7 +183,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
           actions.style.display = 'flex';
         }, ANIMATION_TIME * 1000);
 
-        const damage = calculateDamage(piece, hitted_piece, isCritical);
+        const damage = calculateDamage(piece, defensePiece, isCritical);
         if (turn === 'attacker') {
           setDefenderHealth((prev) => {
             const new_life = Math.max(prev - damage, 0);
@@ -212,14 +215,14 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
   // Manejo de Resiliencia
   const handleResilience = () => {
     if (turn === 'attacker' && !attackerResilienceUsed[0]) {
-      const new_defense = Math.ceil(attackerDefense * 1.15); // Aumenta defensa 15%
+      const new_defense = Math.ceil(attackerDefense * 1.30); // Aumenta defensa 30%
       updatePieceStatus(backendURL, request_config, attackerPiece.status_id, { 'actual_defense': new_defense });
       setAttackerDefense(new_defense);
       setAttackerResilienceUsed([true, turnCount]);            // Habilidad es activada, y guarda el turno de activación.
       showMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} usó Resiliencia y aumentó su defensa 🛡️`);
       setTurn('defender');
     } else if (turn === 'defender' && !defenderResilienceUsed[0]) {
-      const new_defense = Math.ceil(defenderDefense * 1.15); // Aumenta defensa 15%
+      const new_defense = Math.ceil(defenderDefense * 1.30); // Aumenta defensa 30%
       updatePieceStatus(backendURL, request_config, defenderPiece.status_id, { 'actual_defense': new_defense });
       setDefenderDefense(new_defense);
       setDefenderResilienceUsed([true, turnCount]);            // Habilidad es activada, y guarda el turno de activación.
@@ -232,14 +235,14 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
   // Manejo de Quebranta hombres
   const handleBreaker = () => {
     if (turn === 'attacker' && !attackerBreakerUsed[0]) {
-      const new_defense = Math.floor(defenderDefense * 0.85); // Reduce defensa del defensor 15%
+      const new_defense = Math.floor(defenderDefense * 0.80); // Reduce defensa del defensor 20%
       updatePieceStatus(backendURL, request_config, defenderPiece.status_id, { 'actual_defense': new_defense });
       setDefenderDefense(new_defense);
       setAttackerBreakerUsed([true, turnCount]);               // Habilidad es activada, y guarda el turno de activación.
       showMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} usó Quebranta hombres y redujo la defensa del enemigo 🪓`);
       setTurn('defender');
     } else if (turn === 'defender' && !defenderBreakerUsed[0]) {
-      const new_defense = Math.floor(attackerDefense * 0.85); // Reduce defensa del atacante 15%
+      const new_defense = Math.floor(attackerDefense * 0.80); // Reduce defensa del atacante 20%
       updatePieceStatus(backendURL, request_config, attackerPiece.status_id, { 'actual_defense': new_defense });
       setAttackerDefense(new_defense);
       setDefenderBreakerUsed([true, turnCount]);               // Habilidad es activada, y guarda el turno de activación.
