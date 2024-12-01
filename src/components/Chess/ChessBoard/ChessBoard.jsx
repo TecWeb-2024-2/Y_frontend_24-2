@@ -255,12 +255,14 @@ const ChessBoard = () => {
     return board[row][col];
   };
 
-  const [combatModal, setCombatModal] = useState(null);
+
+  let combatModal = null;
   const startCombat = (attackerPiece, defenderPiece) => {
     return new Promise(async (resolve) => {
       const handleClose = async (winner) => {
         console.log(`${combatModal}`);
         try {
+          console.log("CombatModal a eliminar:", combatModal);
           const response = await axios.delete(`${backendURL}/combats/${combatModal.id}`, request_config);
           if (response.status === 204) {
             console.log("Combate eliminado correctamente");
@@ -271,7 +273,7 @@ const ChessBoard = () => {
               winner,
             });
             
-            setCombatModal(null);
+            combatModal = null;
           }
         }
         catch(error) {
@@ -291,7 +293,6 @@ const ChessBoard = () => {
         }, request_config);
         if (response.status === 201) {
           console.log("Combate creado:", response.data);
-          setCombatModal(response.data);
           console.log(`${combatModal}`);
 
           // Notifica el inicio del combate al backend
@@ -301,6 +302,9 @@ const ChessBoard = () => {
             attacker: attackerPiece,
             defender: defenderPiece,
           });
+
+          combatModal = response.data;
+          console.log("Combat modal:", combatModal);
         }
       }
       catch(error) {
@@ -643,14 +647,14 @@ const ChessBoard = () => {
       console.log("Combat started:", combatId);
       setAttacker(attacker);
       setDefender(defender);
-      setCombatModal({ id: combatId, attacker, defender });
+      combatModal = { id: combatId, attacker, defender };
       setCombatModalVisible(true); // Abre el modal
     };
   
     const handleEndCombat = ({ combatId, winner }) => {
       console.log("Combat ended:", combatId, "Winner:", winner);
       setCombatModalVisible(false); // Cierra el modal
-      setCombatModal(null);
+      combatModal = null;
     };
 
     // Suscribirse a los mensajes WebSocket
@@ -727,6 +731,9 @@ const ChessBoard = () => {
             attackerPiece={attacker} 
             defenderPiece={defender}
             onClose={onCombatClose}
+            player1ID={player1ID}
+            player2ID={player2ID}
+            currentPlayerID={current_player_id}
           />
         )}
         {/* Mostrar GameEndModal si el juego ha terminado */}

@@ -3,10 +3,11 @@ import Piece from '../ChessPiece/ChessPiece';
 import { getPieceStatus, updatePieceStatus } from '../utilsPieceStatus';
 import './ChessCombatModal.css';
 import { PathsContext } from '../../../App';
+import webSocketService from '../../../services/WebSocketService';
 
 const ANIMATION_TIME = 0.6 // Tiempo en segundos
 
-const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
+const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2ID, currentPlayerID }) => {
   /* 
   * UTILIDAD BACKEND
   */
@@ -91,13 +92,20 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
       setTimeout(() => {
         hitted_piece_element.classList.remove(`${defenderPiece.type}_${defenderPiece.color}_hit_animation`, 'hit_animation');
         // ACtivar acciones
-        actions.style.display = 'flex';
+        if ((attackerPiece.color == 'white' && currentPlayerID == player1ID) || (attackerPiece.color == 'black' && currentPlayerID == player2ID)) {
+          actions.style.display = 'flex';
+        }
       }, (ANIMATION_TIME / 2) * 1000)
       /* Ejecutar accion */
       const initialDamage = calculateDamage(attackerPiece, defenderDefense);
       setDefenderHealth((prev) => {
         const new_life = Math.max(prev - initialDamage, 0);
         updatePieceStatus(backendURL, request_config, defenderPiece.status_id, { 'actual_life': new_life });
+        webSocketService.send('updatePieceStatus', {
+          target: 'defender',
+          life: new_life,
+          defense: defenderDefense,
+        });
         return new_life;
       }); // Aplica daño al defensor
       setMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} causó ${initialDamage} de daño con un golpe inicial ⚡`);
@@ -283,6 +291,43 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
         setAttackerDefense(attackerPiece.defense);
       }
     }
+
+    // Recibir actualizaciones de estado de ws
+    const handleWebSocketMessage = (message) => {
+      try {
+        // Verificar si el mensaje es un string que necesita ser parseado
+        const parsedMessage = typeof message === 'string' ? JSON.parse(message) : message;
+        console.log('Mensaje recibido:', parsedMessage);
+        const { type, target, life, defense } = parsedMessage;    
+        console.log(`datos del mensaje recibido por el backend en el frontend:`);
+        console.log(type, target, life, defense);
+
+        switch (type) {
+          case 'updatePieceStatus':
+            console.log(`updatePieceStatus case`)
+            if (target == 'attacker') {
+              setAttackerDefense(defense);
+              setAttackerHealth(life);
+            }
+            else if (target == 'defender') {
+              setDefenderDefense(defense);
+              setDefenderHealth(life);
+            }
+            break;
+          default:
+            console.warn(`Evento no reconocido: ${type}`);
+        }
+      } catch (error) {
+        console.error('Error al procesar el mensaje:', error);
+      }
+    };    
+  
+    // Suscribirse a los mensajes WebSocket
+    webSocketService.addListener('updatePieceStatus', handleWebSocketMessage);
+
+    return () => {
+        webSocketService.removeListener('updatePieceStatus', handleWebSocketMessage);
+    };
   }, [turnCount]);
 
   // Función para escribir un mensaje en pantalla.
