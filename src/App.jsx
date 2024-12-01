@@ -19,8 +19,8 @@ const loginPath = '/login';
 const registerPath = '/register';
 const gamePath = '/games/:id';
 const roomPath = '/rooms/:id';
-// const backendURL = 'https://y-backend-24-2.onrender.com';
-const backendURL = 'http://localhost:3000';
+const backendURL = 'https://y-backend-24-2.onrender.com';
+// const backendURL = 'http://localhost:3000';
 
 function App() {
   const [userConnected, setUserConnected] = useState(false);
