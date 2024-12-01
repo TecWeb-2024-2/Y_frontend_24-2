@@ -1,7 +1,7 @@
 import { playSelectionSound, playCaptureSound } from '../../../utils/soundPieces';
 import { messageAlertAndMovement } from './utils';
 import React, { useState, useEffect, useContext } from 'react';
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useAsyncError, useNavigate } from "react-router-dom";
 import CombatModal from '../ChessCombatModal/ChessCombatModal';
 import ChessSquare from '../ChessSquare/ChessSquare';
 import Piece from '../ChessPiece/ChessPiece';
@@ -11,6 +11,7 @@ import './ChessBoard.css';
 import axios from 'axios';
 import { PathsContext } from '../../../App';
 import { useParams } from 'react-router-dom';
+import webSocketService from '../../../services/WebSocketService';
 
 
 const ChessBoard = () => {
@@ -51,6 +52,8 @@ const ChessBoard = () => {
    };
    return piecesAtribute;
  }) 
+ const [player1ID, setPlayer1ID] = useState(null);
+ const [player2ID, setPlayer2ID] = useState(null);
 
   // Estado para manejar las piezas en el tablero.
   const [board, setBoard] = useState(() => {
@@ -85,7 +88,10 @@ const ChessBoard = () => {
             const room_response = await axios.get(`${backendURL}/rooms/${session_response.data.room_id}`, request_config);
             if (room_response.status === 200) {
               console.log("Room obtained");
-              if (current_player_id != room_response.data.player1_id) {
+              const room = room_response.data;
+              setPlayer1ID(room.player1_id);
+              setPlayer2ID(room.player2_id);
+              if (current_player_id != room.player1_id) {
                 console.log("Player not allowed to create pieces");
                 return;
               }
@@ -140,9 +146,59 @@ const ChessBoard = () => {
 
       initializePiece();
     });
+    
     return initialBoard;
   });
 
+  useEffect(() => {
+    if (board[0][0].id == null) {
+      async function setDBPieces() {
+        try {
+          const response = await axios.get(`${backendURL}/sessions/${id}/pieces`, request_config);
+          if (response.status === 200) {
+            const pieces = response.data;
+            console.log("piezas encontradas:", pieces);
+            // Asignar datos por cada pieza
+            pieces.forEach(async (piece) => {
+              // Asignar id
+              board[piece.row][piece.column].id = piece.id;
+              // Obtener y asignar status
+              const status_response = await axios.get(`${backendURL}/pieces/${piece.id}/status`, request_config);
+              if (status_response.status === 200) {
+                console.log("Status obtenido:", status_response.data);
+                board[piece.row][piece.column].status_id = status_response.data.id;
+              }
+            });
+          }
+        }
+        catch(error) {
+          console.log(error);
+        }
+      }
+
+      // async function setPlayers() {
+      //   try {
+      //     const response = await axios.get(`${backendURL}/sessions/${id}`, request_config);
+      //     if (response.status === 200) {
+      //       const room_response = await axios.get(`${backendURL}/rooms/${response.data.room_id}`, request_config);
+      //       if (room_response === 200) {
+      //         const room = room_response.data;
+      //         setPlayer1ID(room.player1_id);
+      //         setPlayer2ID(room.player2_id);
+      //       }
+      //     }
+      //   }
+      //   catch(error) {
+      //     console.log(error);
+      //   }
+      // }
+      
+      // setPlayers();
+      setDBPieces();
+    }
+  }, [])
+
+  /* ESTADOS FLUJO DEL JUEGO. */
   const [combatModalVisible, setCombatModalVisible] = useState(false); // Estado para manejar el modal
   const [combatSummary, setCombatSummary] = useState(null);            // Estado para retroalimentación finalización partida
   const [gameOver, setGameOver] = useState(false);                     // Controla si el modal de retroalimentación está visible
@@ -156,6 +212,9 @@ const ChessBoard = () => {
   const [validMoves, setValidMoves] = useState([]);                    // Casillas válidas para el movimiento
   const [message, setMessage] = useState(null);                        // Estado para el mensaje de alerta
   const [selectedPiece, setSelectedPiece] = useState(null);            // Variable de estado para guardar la pieza seleccionada
+
+  /* ESTADOS DATA BACKEND */
+  const [sessionData, setSessionData] = useState(null);  // Estado para manejar data de Sessión.
 
 
   /*
@@ -178,12 +237,12 @@ const ChessBoard = () => {
 
   // Si es turno de las blancas
   const isWhiteTurn= () => {
-    return movements % 2 == 0;
+    return movements % 2 == 0 && current_player_id == player1ID;
   }
 
   // Si es turno de las negras
   const isBlackTurn = () => {
-    return movements % 2 != 0;
+    return movements % 2 != 0 && current_player_id == player2ID;
   }
 
   // Saber si una casilla está vacía
@@ -242,28 +301,46 @@ const ChessBoard = () => {
   
 
   // Mover una pieza en el tablero
+  // Mover una pieza en el tablero
   const movePiece = (fromRow, fromCol, toRow, toCol) => {
     async function updatePiecePosition() {
-      axios.put(`${backendURL}/pieces/${board[fromRow][fromCol].id}`, {
-        'row': toRow,
-        'column': toCol
-      }, request_config)
-        .then( response => {
-          if (response.status === 200) {
-            console.log(`Pieza actualizada: ${JSON.stringify(response.data)}`);
-          }
-        })
-        .catch(error => {
-          console.log(error);
-        })
+      try {
+        const response = await axios.put(
+          `${backendURL}/pieces/${board[fromRow][fromCol].id}`,
+          {
+            'row': toRow,
+            'column': toCol,
+          },
+          request_config
+        );
+        if (response.status === 200) {
+          console.log(`Pieza actualizada: ${JSON.stringify(response.data)}`);
+          console.log(`Comenzando notificación al otro cliente: `)
+          // Notificar a otros clientes del movimiento
+          webSocketService.send('updateBoard', {
+            fromRow,
+            fromCol,
+            toRow,
+            toCol,
+          });
+        }
+      } catch (error) {
+        console.log('Error en movePiece haciendo el put de actualizar posicion de pieza')
+        console.log(error);
+      }
     }
+  
     updatePiecePosition();
+    
     setBoard((prevBoard) => {
-      const newBoard = prevBoard.map((row) => [...row]);   // Crear copia profunda del tablero
-      newBoard[toRow][toCol] = newBoard[fromRow][fromCol]; // Mover la pieza
-      newBoard[fromRow][fromCol] = null;                   // Vaciar la casilla de origen
+      const newBoard = prevBoard.map((row) => [...row]); // Copiar tablero
+      newBoard[toRow][toCol] = newBoard[fromRow][fromCol]; // Mover pieza
+      newBoard[fromRow][fromCol] = null; // Vaciar casilla de origen
       return newBoard;
     });
+    console.log(`cambiando de turno`)
+    // setMovements((prev) => prev + 1); // Incrementar turno
+    
   };
 
   const getValidMoves = (piece, row, col) => {
@@ -515,8 +592,44 @@ const ChessBoard = () => {
         setGameOver(true); // Mostrar el modal
       }
     };
-  
     checkGameOver();
+
+    const handleWebSocketMessage = (message) => {
+      try {
+    // Verificar si el mensaje es un string que necesita ser parseado
+    const parsedMessage = typeof message === 'string' ? JSON.parse(message) : message;
+    console.log('Mensaje recibido:', parsedMessage);
+    const { type, fromRow, fromCol, toRow, toCol } = parsedMessage;    
+    console.log(`datos del mensaje recibido por el backend en el frontend:`);
+    console.log(type, fromRow, fromCol, toRow, toCol);
+
+    switch (type) {
+      case 'updateBoard':
+        console.log(`updateBoard case`)
+        setBoard((prevBoard) => {
+          const newBoard = prevBoard.map((row) => [...row]); // Copiar el tablero
+          newBoard[toRow][toCol] = newBoard[fromRow][fromCol]; // Mover pieza
+          newBoard[fromRow][fromCol] = null; // Vaciar casilla original
+          return newBoard;
+        });
+        console.log("Movement before update:", movements);
+        setMovements((prev) => prev + 1); // Actualizar turno
+        console.log("Movement after update:", movements);
+        break;
+      default:
+        console.warn(`Evento no reconocido: ${type}`);
+    }
+  } catch (error) {
+    console.error('Error al procesar el mensaje:', error);
+  }
+    };    
+  
+    // Suscribirse a los mensajes WebSocket
+    webSocketService.addListener('updateBoard', handleWebSocketMessage);
+
+    return () => {
+        webSocketService.removeListener('updateBoard', handleWebSocketMessage);
+    };
   }, [board]);
   
   
@@ -592,6 +705,7 @@ const ChessBoard = () => {
             onExit={() => {
               setGameOver(false);
               setCombatSummary(null);
+              deleteRoom(backendURL, id, request_config, sessionData, setSessionData);
               navigate(mainPagePath);
             }}
           />
@@ -604,3 +718,31 @@ const ChessBoard = () => {
 };
 
 export default ChessBoard;
+
+// Función de prueba.
+async function deleteRoom(backendURL, id_session, request_config, sessionData, setSessionData) {
+  let responseSessionData;
+  
+  try {
+    const responseSession = await axios.get(
+      `${backendURL}/sessions/${id_session}`,
+      request_config
+    );
+    if (responseSession.status === 200) {
+      responseSessionData = responseSession.data
+      setSessionData(responseSessionData);
+    }
+  } catch (error) {
+    console.log("Error al obtener sessión:", error);
+  }
+
+  axios.delete(`${backendURL}/rooms/${responseSessionData.room_id}`, request_config)
+    .then( response => {
+      if (response.status === 204) {
+        console.log(`Sesión eliminada`);
+      }
+    })
+    .catch(error => {
+      console.log("Ha ocurrido un error en la eliminación de Room", error);
+    })
+}

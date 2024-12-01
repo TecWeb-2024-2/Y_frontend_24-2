@@ -261,6 +261,7 @@ export const messageAlertAndMovement = (backendURL, targetPiece, selectedPiece, 
     }
     setSelectedSquare(null);                                        // Limpiar la casilla seleccionada
     setSelectedPiece(null);                                         // Limpiar la pieza seleccionada
+    console.log("Actualizando movimiento en utils. Movimientos antes de update:", movements);
     setMovements((prevMovements) => prevMovements + 1);             // Actualizar turno
     setValidMoves([]);                                              // Limpiar el resaltado después del movimiento
   }

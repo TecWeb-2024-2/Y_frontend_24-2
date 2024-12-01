@@ -48,7 +48,45 @@ class WebSocketService {
                 console.log('initiator:', initiator);
 
                 if (gameId) {
-                    window.location.href = `/games/${gameId}`;
+                    // Crear el fondo semitransparente
+                    const overlay = document.createElement('div');
+                    overlay.style.position = 'fixed';
+                    overlay.style.top = '0';
+                    overlay.style.left = '0';
+                    overlay.style.width = '100%';
+                    overlay.style.height = '100%';
+                    overlay.style.backgroundColor = 'rgba(255, 255, 255, 0.7)'; // Blanco con opacidad
+                    overlay.style.zIndex = '999'; // Asegura que esté por encima de otros elementos
+            
+                    // Crear el mensaje de carga
+                    const loadingMessage = document.createElement('div');
+                    loadingMessage.textContent = 'Cargando partida...';
+                    loadingMessage.style.position = 'fixed';
+                    loadingMessage.style.top = '50%';
+                    loadingMessage.style.left = '50%';
+                    loadingMessage.style.transform = 'translate(-50%, -50%)';
+                    loadingMessage.style.fontSize = '3rem';
+                    loadingMessage.style.fontWeight = 'bold';
+                    loadingMessage.style.color = '#333'; // Color del texto (oscuro)
+                    loadingMessage.style.backgroundColor = '#fff'; // Fondo blanco para el cuadro
+                    loadingMessage.style.padding = '20px';
+                    loadingMessage.style.borderRadius = '10px'; // Bordes redondeados
+                    loadingMessage.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.1)'; // Sombra suave
+                    loadingMessage.style.zIndex = '1000'; // Asegura que el mensaje esté encima del fondo
+            
+                    // Agregar el fondo y el mensaje a la pantalla
+                    document.body.appendChild(overlay);
+                    document.body.appendChild(loadingMessage);
+            
+                    // Agregar un retraso de 3 segundos antes de redirigir
+                    setTimeout(() => {
+                        // Eliminar el mensaje de carga y el fondo
+                        document.body.removeChild(loadingMessage);
+                        document.body.removeChild(overlay);
+                        
+                        // Redirigir al juego
+                        window.location.href = `/games/${gameId}`;
+                    }, 3000); // 3000 milisegundos = 3 segundos
                 }
 
               }
