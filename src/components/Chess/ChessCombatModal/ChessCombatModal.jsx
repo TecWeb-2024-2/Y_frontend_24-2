@@ -108,6 +108,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
           webSocketService.send('updatePieceStatus', {
             target: 'defender',
             next_turn: 'attacker',
+            turn_count: turnCount,
             life: new_life,
             defense: defenderDefense,
           });
@@ -217,6 +218,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
             webSocketService.send('updatePieceStatus', {
               target: 'defender',
               next_turn: 'defender',
+              turn_count: turnCount + 1,
               life: new_life,
               defense: defenderDefense,
             });
@@ -233,6 +235,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
             webSocketService.send('updatePieceStatus', {
               target: 'attacker',
               next_turn: 'attacker',
+              turn_count: turnCount + 1,
               life: new_life,
               defense: attackerDefense,
             });
@@ -273,6 +276,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
       webSocketService.send('updatePieceStatus', {
         target: 'attacker',
         next_turn: 'defender',
+        turn_count: turnCount + 1,
         life: attackerHealth,
         defense: new_defense,
       });
@@ -286,6 +290,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
       webSocketService.send('updatePieceStatus', {
         target: 'defender',
         next_turn: 'attacker',
+        turn_count: turnCount + 1,
         life: defenderHealth,
         defense: new_defense,
       });
@@ -324,6 +329,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
       webSocketService.send('updatePieceStatus', {
         target: 'defender',
         next_turn: 'defender',
+        turn_count: turnCount + 1,
         life: defenderHealth,
         defense: new_defense,
       });
@@ -337,6 +343,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
       webSocketService.send('updatePieceStatus', {
         target: 'attacker',
         next_turn: 'attacker',
+        turn_count: turnCount + 1,
         life: attackerHealth,
         defense: new_defense,
       });
@@ -365,6 +372,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
       webSocketService.send('updatePieceStatus', {
         target: 'attacker',
         next_turn: 'attacker',
+        turn_count: turnCount + 1,
         life: attackerHealth,
         defense: attackerPiece.defense,
       });
@@ -376,6 +384,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
       webSocketService.send('updatePieceStatus', {
         target: 'defender',
         next_turn: 'defender',
+        turn_count: turnCount + 1,
         life: defenderHealth,
         defense: defenderPiece.defense,
       });
@@ -389,6 +398,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
         webSocketService.send('updatePieceStatus', {
           target: 'defender',
           next_turn: 'defender',
+          turn_count: turnCount + 1,
           life: defenderHealth,
           defense: defenderPiece.defense,
         });
@@ -403,6 +413,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
         webSocketService.send('updatePieceStatus', {
           target: 'attacker',
           next_turn: 'attacker',
+          turn_count: turnCount + 1,
           life: attackerHealth,
           defense: attackerPiece.defense,
         });
@@ -416,9 +427,9 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
         // Verificar si el mensaje es un string que necesita ser parseado
         const parsedMessage = typeof message === 'string' ? JSON.parse(message) : message;
         console.log('Mensaje recibido:', parsedMessage);
-        const { type, target, next_target, life, defense } = parsedMessage;    
+        const { type, target, next_target, turn_count, life, defense } = parsedMessage;    
         console.log(`datos del mensaje recibido por el backend en el frontend:`);
-        console.log(type, target, next_target, life, defense);
+        console.log(type, target, next_target, turn_count, life, defense);
 
         switch (type) {
           case 'updatePieceStatus':
@@ -440,9 +451,8 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
               // }
             }
             setTurn(next_target);
-            if (firstTurn) setFirstTurn(false);
-            else setTurnCount((prev) => prev + 1);
-            console.log("TurnCount:", turnCount);
+            setTurnCount(turn_count);
+            console.log("TurnCount:", turn_count);
             // const actions = document.getElementsByClassName('actions')[0];
             // actions.style.display = 'flex';
             break;
