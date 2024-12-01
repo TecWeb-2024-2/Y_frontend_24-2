@@ -44,7 +44,7 @@ function App() {
   // Nueva lógica para conectar WebSocket
   useEffect(() => {
     // const backendWebSocketURL = "ws://localhost:3000";
-    const backendWebSocketURL = "ws://y-backend-24-2.onrender.com";
+    const backendWebSocketURL = "wss://y-backend-24-2.onrender.com";
     
     if (!webSocketService.socket || webSocketService.socket.readyState === WebSocket.CLOSED) {
       webSocketService.connect(backendWebSocketURL);
