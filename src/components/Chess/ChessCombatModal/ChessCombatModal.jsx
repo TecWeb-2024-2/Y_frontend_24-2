@@ -99,7 +99,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
         // }
       }, (ANIMATION_TIME / 2) * 1000)
       /* Ejecutar accion */
-      // if (isP1Attacker || isP2Attacker) {
+      if (isP1Attacker || isP2Attacker) {
         const initialDamage = calculateDamage(attackerPiece, defenderDefense);
         setDefenderHealth((prev) => {
           const new_life = Math.max(prev - initialDamage, 0);
@@ -113,7 +113,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
           return new_life;
         }); // Aplica daño al defensor
         setMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} causó ${initialDamage} de daño con un golpe inicial ⚡`);
-      // }
+      }
     }, ANIMATION_TIME * 1000)
   }, [loading]);
 
@@ -202,9 +202,9 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
         // Remover después de ANIMATION_TIME segundos
         setTimeout(() => {
           hitted_piece_element.classList.remove(`${hitted_piece.type}_${hitted_piece.color}_hit_animation`, 'hit_animation');
-          if (!keepActionsHidden) {
+          // if (!keepActionsHidden) {
             actions.style.display = 'flex';
-          }
+          // }
         }, ANIMATION_TIME * 1000);
 
         const damage = calculateDamage(piece, defensePiece, isCritical);
@@ -352,7 +352,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
 
   // Resetea los efectos de las habilidades temporales.
   useEffect(() => {
-    if (!isP1Attacker || !isP2Attacker) return;
+    // if (!isP1Attacker || !isP2Attacker) return;
 
     if (turnCount - attackerResilienceUsed[1] > 4) {
       // Si el Quebranta Hombres del defensor está activa, y fue activada turnos después.
