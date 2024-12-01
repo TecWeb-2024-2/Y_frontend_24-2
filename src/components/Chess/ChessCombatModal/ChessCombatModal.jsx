@@ -4,6 +4,8 @@ import { getPieceStatus, updatePieceStatus } from '../utilsPieceStatus';
 import './ChessCombatModal.css';
 import { PathsContext } from '../../../App';
 
+const ANIMATION_TIME = 0.6 // Tiempo en segundos
+
 const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
   /* 
   * UTILIDAD BACKEND
@@ -73,16 +75,24 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
     // Ejecutar animación
     const piece_element = document.getElementById(`${attackerPiece.type}_${attackerPiece.color}`);
     const hitted_piece_element = document.getElementById(`${defenderPiece.type}_${defenderPiece.color}`);
+
+    // Ejecutar animación de ataque
     piece_element.classList.add(`${attackerPiece.type}_${attackerPiece.color}_attack_animation`);
+    // Ejecutar animación de hit después de (ANIMATION_TIME / 2) segundos
     setTimeout(() => {
       hitted_piece_element.classList.add(`${defenderPiece.type}_${defenderPiece.color}_hit_animation`, 'hit_animation');
-    }, 500)
+    }, (ANIMATION_TIME / 2) * 1000)
+
+    // Procesar ataque después de ANIMATION_TIME segundos
     setTimeout(() => {
+      // Remover animación de ataque
       piece_element.classList.remove(`${attackerPiece.type}_${attackerPiece.color}_attack_animation`);
+      // Remover animación de hit después de (ANIMATION_TIME / 2) segundos
       setTimeout(() => {
         hitted_piece_element.classList.remove(`${defenderPiece.type}_${defenderPiece.color}_hit_animation`, 'hit_animation');
+        // ACtivar acciones
         actions.style.display = 'flex';
-      }, 500)
+      }, (ANIMATION_TIME / 2) * 1000)
       /* Ejecutar accion */
       const initialDamage = calculateDamage(attackerPiece, defenderPiece);
       setDefenderHealth((prev) => {
@@ -91,7 +101,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
         return new_life;
       }); // Aplica daño al defensor
       setMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} causó ${initialDamage} de daño con un golpe inicial ⚡`);
-    }, 1000)
+    }, ANIMATION_TIME * 1000)
   }, [loading]);
 
   // Verifica si hay un ganador y cierra el modal con el resultado
@@ -135,19 +145,20 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
     const piece_element = document.getElementById(`${piece.type}_${piece.color}`);
     const hitted_piece_element = document.getElementById(`${hitted_piece.type}_${hitted_piece.color}`);
   
-    // Animación ataque
-    piece_element.classList.add(`${piece.type}_${piece.color}_attack_animation`);
-    // Remover después de 1 segundo
-    setTimeout(() => {
-      piece_element.classList.remove(`${piece.type}_${piece.color}_attack_animation`);
-    }, 1000);
-
     // Determinar si el ataque falla o es crítico
     const random = Math.random();
     const isMiss = random < 0.3; // 30% probabilidad de fallar
     const isCritical = random >= 0.7; // 30% probabilidad de crítico
 
-    // Procesar ataque después de 0.5 segundos
+    // Animación ataque
+    const attack_animation = isCritical ? 'crit_animation' : 'attack_animation';
+    piece_element.classList.add(`${piece.type}_${piece.color}_${attack_animation}`);
+    // Remover después de ANIMATION_TIME segundo
+    setTimeout(() => {
+      piece_element.classList.remove(`${piece.type}_${piece.color}_${attack_animation}`);
+    }, ANIMATION_TIME * 1000);
+
+    // Procesar ataque después de (ANIMATION_TIME / 2) segundos
     setTimeout(() => {
       if (isMiss) {
         if (turn === 'attacker') {
@@ -157,15 +168,17 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
           showMessage(`${piece.typeShow} ${piece.colorShow} falló su ataque ❌`);
           setTurn('attacker');
         }
-        actions.style.display = 'flex';
+        setTimeout(() => {
+          actions.style.display = 'flex';
+        }, (ANIMATION_TIME / 2) * 1000)
       } else {
         // Animación hit
         hitted_piece_element.classList.add(`${hitted_piece.type}_${hitted_piece.color}_hit_animation`, 'hit_animation');
-        // Remover después de 1 segundo
+        // Remover después de ANIMATION_TIME segundos
         setTimeout(() => {
           hitted_piece_element.classList.remove(`${hitted_piece.type}_${hitted_piece.color}_hit_animation`, 'hit_animation');
           actions.style.display = 'flex';
-        }, 1000);
+        }, ANIMATION_TIME * 1000);
 
         const damage = calculateDamage(piece, hitted_piece, isCritical);
         if (turn === 'attacker') {
@@ -192,7 +205,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
       }
   
       setTurnCount((prev) => prev + 1);
-    }, 500)
+    }, (ANIMATION_TIME / 2) * 1000)
   };
   
 
