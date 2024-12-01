@@ -76,12 +76,13 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
     piece_element.classList.add(`${attackerPiece.type}_${attackerPiece.color}_attack_animation`);
     setTimeout(() => {
       hitted_piece_element.classList.add(`${defenderPiece.type}_${defenderPiece.color}_hit_animation`, 'hit_animation');
-    })
+    }, 500)
     setTimeout(() => {
       piece_element.classList.remove(`${attackerPiece.type}_${attackerPiece.color}_attack_animation`);
       setTimeout(() => {
         hitted_piece_element.classList.remove(`${defenderPiece.type}_${defenderPiece.color}_hit_animation`, 'hit_animation');
-      })
+        actions.style.display = 'flex';
+      }, 500)
       /* Ejecutar accion */
       const initialDamage = calculateDamage(attackerPiece, defenderPiece);
       setDefenderHealth((prev) => {
@@ -90,7 +91,6 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
         return new_life;
       }); // Aplica daño al defensor
       setMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} causó ${initialDamage} de daño con un golpe inicial ⚡`);
-      actions.style.display = 'flex';
     }, 1000)
   }, [loading]);
 
@@ -135,24 +135,20 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
     const piece_element = document.getElementById(`${piece.type}_${piece.color}`);
     const hitted_piece_element = document.getElementById(`${hitted_piece.type}_${hitted_piece.color}`);
   
-    // Animaciones
+    // Animación ataque
     piece_element.classList.add(`${piece.type}_${piece.color}_attack_animation`);
-    setTimeout(() => {
-      hitted_piece_element.classList.add(`${hitted_piece.type}_${hitted_piece.color}_hit_animation`, 'hit_animation');
-    }, 500);
-  
-    // Procesar ataque
+    // Remover después de 1 segundo
     setTimeout(() => {
       piece_element.classList.remove(`${piece.type}_${piece.color}_attack_animation`);
-      setTimeout(() => {
-        hitted_piece_element.classList.remove(`${hitted_piece.type}_${hitted_piece.color}_hit_animation`, 'hit_animation');
-      });
-  
-      // Determinar si el ataque falla o es crítico
-      const random = Math.random();
-      const isMiss = random < 0.3; // 30% probabilidad de fallar
-      const isCritical = random >= 0.7; // 30% probabilidad de crítico
-  
+    }, 1000);
+
+    // Determinar si el ataque falla o es crítico
+    const random = Math.random();
+    const isMiss = random < 0.3; // 30% probabilidad de fallar
+    const isCritical = random >= 0.7; // 30% probabilidad de crítico
+
+    // Procesar ataque después de 0.5 segundos
+    setTimeout(() => {
       if (isMiss) {
         if (turn === 'attacker') {
           showMessage(`${piece.typeShow} ${piece.colorShow} falló su ataque ❌`);
@@ -161,7 +157,16 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
           showMessage(`${piece.typeShow} ${piece.colorShow} falló su ataque ❌`);
           setTurn('attacker');
         }
+        actions.style.display = 'flex';
       } else {
+        // Animación hit
+        hitted_piece_element.classList.add(`${hitted_piece.type}_${hitted_piece.color}_hit_animation`, 'hit_animation');
+        // Remover después de 1 segundo
+        setTimeout(() => {
+          hitted_piece_element.classList.remove(`${hitted_piece.type}_${hitted_piece.color}_hit_animation`, 'hit_animation');
+          actions.style.display = 'flex';
+        }, 1000);
+
         const damage = calculateDamage(piece, hitted_piece, isCritical);
         if (turn === 'attacker') {
           setDefenderHealth((prev) => {
@@ -187,8 +192,7 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose }) => {
       }
   
       setTurnCount((prev) => prev + 1);
-      actions.style.display = 'flex';
-    }, 1000);
+    }, 500)
   };
   
 
