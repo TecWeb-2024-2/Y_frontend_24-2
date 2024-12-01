@@ -11,6 +11,7 @@ import './ChessBoard.css';
 import axios from 'axios';
 import { PathsContext } from '../../../App';
 import { useParams } from 'react-router-dom';
+import webSocketService from '../../../services/WebSocketService';
 
 
 const ChessBoard = () => {
@@ -242,28 +243,46 @@ const ChessBoard = () => {
   
 
   // Mover una pieza en el tablero
+  // Mover una pieza en el tablero
   const movePiece = (fromRow, fromCol, toRow, toCol) => {
     async function updatePiecePosition() {
-      axios.put(`${backendURL}/pieces/${board[fromRow][fromCol].id}`, {
-        'row': toRow,
-        'column': toCol
-      }, request_config)
-        .then( response => {
-          if (response.status === 200) {
-            console.log(`Pieza actualizada: ${JSON.stringify(response.data)}`);
-          }
-        })
-        .catch(error => {
-          console.log(error);
-        })
+      try {
+        const response = await axios.put(
+          `${backendURL}/pieces/${board[fromRow][fromCol].id}`,
+          {
+            'row': toRow,
+            'column': toCol,
+          },
+          request_config
+        );
+        if (response.status === 200) {
+          console.log(`Pieza actualizada: ${JSON.stringify(response.data)}`);
+          console.log(`Comenzando notificación al otro cliente: `)
+          // Notificar a otros clientes del movimiento
+          webSocketService.send('updateBoard', {
+            fromRow,
+            fromCol,
+            toRow,
+            toCol,
+          });
+        }
+      } catch (error) {
+        console.log('Error en movePiece haciendo el put de actualizar posicion de pieza')
+        console.log(error);
+      }
     }
+  
     updatePiecePosition();
+    
     setBoard((prevBoard) => {
-      const newBoard = prevBoard.map((row) => [...row]);   // Crear copia profunda del tablero
-      newBoard[toRow][toCol] = newBoard[fromRow][fromCol]; // Mover la pieza
-      newBoard[fromRow][fromCol] = null;                   // Vaciar la casilla de origen
+      const newBoard = prevBoard.map((row) => [...row]); // Copiar tablero
+      newBoard[toRow][toCol] = newBoard[fromRow][fromCol]; // Mover pieza
+      newBoard[fromRow][fromCol] = null; // Vaciar casilla de origen
       return newBoard;
     });
+    console.log(`cambiando de turno`)
+    setMovements((prev) => prev + 1); // Incrementar turno
+    
   };
 
   const getValidMoves = (piece, row, col) => {
@@ -515,8 +534,42 @@ const ChessBoard = () => {
         setGameOver(true); // Mostrar el modal
       }
     };
-  
     checkGameOver();
+
+    const handleWebSocketMessage = (message) => {
+      try {
+    // Verificar si el mensaje es un string que necesita ser parseado
+    const parsedMessage = typeof message === 'string' ? JSON.parse(message) : message;
+    console.log('Mensaje recibido:', parsedMessage);
+    const { type, fromRow, fromCol, toRow, toCol } = parsedMessage;    
+    console.log(`datos del mensaje recibido por el backend en el frontend:`);
+    console.log(type, fromRow, fromCol, toRow, toCol);
+
+    switch (type) {
+      case 'updateBoard':
+        console.log(`updateBoard case`)
+        setBoard((prevBoard) => {
+          const newBoard = prevBoard.map((row) => [...row]); // Copiar el tablero
+          newBoard[toRow][toCol] = newBoard[fromRow][fromCol]; // Mover pieza
+          newBoard[fromRow][fromCol] = null; // Vaciar casilla original
+          return newBoard;
+        });
+        setMovements((prev) => prev + 1); // Actualizar turno
+        break;
+      default:
+        console.warn(`Evento no reconocido: ${type}`);
+    }
+  } catch (error) {
+    console.error('Error al procesar el mensaje:', error);
+  }
+    };    
+  
+    // Suscribirse a los mensajes WebSocket
+    webSocketService.addListener('updateBoard', handleWebSocketMessage);
+
+    return () => {
+        webSocketService.removeListener('updateBoard', handleWebSocketMessage);
+    };
   }, [board]);
   
   
