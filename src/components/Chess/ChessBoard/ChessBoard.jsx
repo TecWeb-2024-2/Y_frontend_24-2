@@ -52,6 +52,8 @@ const ChessBoard = () => {
    };
    return piecesAtribute;
  }) 
+ const [player1ID, setPlayer1ID] = useState(null);
+ const [player2ID, setPlayer2ID] = useState(null);
 
   // Estado para manejar las piezas en el tablero.
   const [board, setBoard] = useState(() => {
@@ -86,7 +88,10 @@ const ChessBoard = () => {
             const room_response = await axios.get(`${backendURL}/rooms/${session_response.data.room_id}`, request_config);
             if (room_response.status === 200) {
               console.log("Room obtained");
-              if (current_player_id != room_response.data.player1_id) {
+              const room = room_response.data;
+              setPlayer1ID(room.player1_id);
+              setPlayer2ID(room.player2_id);
+              if (current_player_id != room.player1_id) {
                 console.log("Player not allowed to create pieces");
                 return;
               }
@@ -170,8 +175,26 @@ const ChessBoard = () => {
           console.log(error);
         }
       }
+
+      // async function setPlayers() {
+      //   try {
+      //     const response = await axios.get(`${backendURL}/sessions/${id}`, request_config);
+      //     if (response.status === 200) {
+      //       const room_response = await axios.get(`${backendURL}/rooms/${response.data.room_id}`, request_config);
+      //       if (room_response === 200) {
+      //         const room = room_response.data;
+      //         setPlayer1ID(room.player1_id);
+      //         setPlayer2ID(room.player2_id);
+      //       }
+      //     }
+      //   }
+      //   catch(error) {
+      //     console.log(error);
+      //   }
+      // }
       
-      setDBPieces()
+      // setPlayers();
+      setDBPieces();
     }
   }, [])
 
@@ -214,12 +237,12 @@ const ChessBoard = () => {
 
   // Si es turno de las blancas
   const isWhiteTurn= () => {
-    return movements % 2 == 0;
+    return movements % 2 == 0 && current_player_id == player1ID;
   }
 
   // Si es turno de las negras
   const isBlackTurn = () => {
-    return movements % 2 != 0;
+    return movements % 2 != 0 && current_player_id == player2ID;
   }
 
   // Saber si una casilla está vacía
@@ -316,7 +339,7 @@ const ChessBoard = () => {
       return newBoard;
     });
     console.log(`cambiando de turno`)
-    setMovements((prev) => prev + 1); // Incrementar turno
+    // setMovements((prev) => prev + 1); // Incrementar turno
     
   };
 
@@ -589,7 +612,9 @@ const ChessBoard = () => {
           newBoard[fromRow][fromCol] = null; // Vaciar casilla original
           return newBoard;
         });
+        console.log("Movement before update:", movements);
         setMovements((prev) => prev + 1); // Actualizar turno
+        console.log("Movement after update:", movements);
         break;
       default:
         console.warn(`Evento no reconocido: ${type}`);
