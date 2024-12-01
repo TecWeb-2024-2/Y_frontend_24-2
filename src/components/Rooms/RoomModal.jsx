@@ -40,7 +40,8 @@ const RoomModal = ({ isOpen, closeModal }) => {
   }
 
   useEffect(() => {
-    const backendWebSocketURL = "ws://localhost:3000";
+    // const backendWebSocketURL = "ws://localhost:3000";
+    const backendWebSocketURL = "ws://y-backend-24-2.onrender.com";
 
     // Conectar al WebSocket si no está conectado
     if (!webSocketService.socket || webSocketService.socket.readyState !== WebSocket.OPEN) {
