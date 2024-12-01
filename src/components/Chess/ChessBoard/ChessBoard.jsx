@@ -259,11 +259,17 @@ const ChessBoard = () => {
   const startCombat = (attackerPiece, defenderPiece) => {
     return new Promise(async (resolve) => {
       const handleClose = async (winner) => {
-
+        console.log(`${combatModal}`);
         try {
           const response = await axios.delete(`${backendURL}/combats/${combatModal.id}`, request_config);
           if (response.status === 204) {
             console.log("Combate eliminado correctamente");
+            // Notifica el fin del combate al backend
+            console.log(`Notificando fin de combate al backend`);
+            webSocketService.send('endCombat', {
+              combatId: combatModal.id,
+              winner,
+            });
             setCombatModal(null);
           }
         }
@@ -285,16 +291,24 @@ const ChessBoard = () => {
         if (response.status === 201) {
           console.log("Combate creado:", response.data);
           setCombatModal(response.data);
+          console.log(`${combatModal}`);
+
+          // Notifica el inicio del combate al backend
+          console.log(`Notificando inicio de combate al backend`);
+          webSocketService.send('startCombat', {
+            combatId: response.data.id,
+            attacker: attackerPiece,
+            defender: defenderPiece,
+          });
         }
       }
       catch(error) {
-        console.log("Error creating combar modal:", error);
+        console.log("Error creating combat modal:", error);
       }
 
       setAttacker(attackerPiece);
       setDefender(defenderPiece);
       setCombatModalVisible(true);
-  
       setOnCombatClose(() => handleClose);
     });
   };
@@ -595,40 +609,58 @@ const ChessBoard = () => {
     checkGameOver();
 
     const handleWebSocketMessage = (message) => {
-      try {
-    // Verificar si el mensaje es un string que necesita ser parseado
-    const parsedMessage = typeof message === 'string' ? JSON.parse(message) : message;
-    console.log('Mensaje recibido:', parsedMessage);
-    const { type, fromRow, fromCol, toRow, toCol } = parsedMessage;    
-    console.log(`datos del mensaje recibido por el backend en el frontend:`);
-    console.log(type, fromRow, fromCol, toRow, toCol);
+    try {
+      // Verificar si el mensaje es un string que necesita ser parseado
+      const parsedMessage = typeof message === 'string' ? JSON.parse(message) : message;
+      console.log('Mensaje recibido:', parsedMessage);
+      const { type, fromRow, fromCol, toRow, toCol } = parsedMessage;    
+      console.log(`datos del mensaje recibido por el backend en el frontend:`);
+      console.log(type, fromRow, fromCol, toRow, toCol);
 
-    switch (type) {
-      case 'updateBoard':
-        console.log(`updateBoard case`)
-        setBoard((prevBoard) => {
-          const newBoard = prevBoard.map((row) => [...row]); // Copiar el tablero
-          newBoard[toRow][toCol] = newBoard[fromRow][fromCol]; // Mover pieza
-          newBoard[fromRow][fromCol] = null; // Vaciar casilla original
-          return newBoard;
-        });
-        console.log("Movement before update:", movements);
-        setMovements((prev) => prev + 1); // Actualizar turno
-        console.log("Movement after update:", movements);
-        break;
-      default:
-        console.warn(`Evento no reconocido: ${type}`);
+      switch (type) {
+        case 'updateBoard':
+          console.log(`updateBoard case`)
+          setBoard((prevBoard) => {
+            const newBoard = prevBoard.map((row) => [...row]); // Copiar el tablero
+            newBoard[toRow][toCol] = newBoard[fromRow][fromCol]; // Mover pieza
+            newBoard[fromRow][fromCol] = null; // Vaciar casilla original
+            return newBoard;
+          });
+          console.log("Movement before update:", movements);
+          setMovements((prev) => prev + 1); // Actualizar turno
+          console.log("Movement after update:", movements);
+          break;
+        default:
+          console.warn(`Evento no reconocido: ${type}`);
+      }
+    } catch (error) {
+      console.error('Error al procesar el mensaje:', error);
     }
-  } catch (error) {
-    console.error('Error al procesar el mensaje:', error);
-  }
     };    
+
+    const handleStartCombat = ({ combatId, attacker, defender }) => {
+      console.log("Combat started:", combatId);
+      setAttacker(attacker);
+      setDefender(defender);
+      setCombatModal({ id: combatId, attacker, defender });
+      setCombatModalVisible(true); // Abre el modal
+    };
   
+    const handleEndCombat = ({ combatId, winner }) => {
+      console.log("Combat ended:", combatId, "Winner:", winner);
+      setCombatModalVisible(false); // Cierra el modal
+      setCombatModal(null);
+    };
+
     // Suscribirse a los mensajes WebSocket
     webSocketService.addListener('updateBoard', handleWebSocketMessage);
+    webSocketService.addListener('startCombat', handleStartCombat);
+    webSocketService.addListener('endCombat', handleEndCombat);
 
     return () => {
         webSocketService.removeListener('updateBoard', handleWebSocketMessage);
+        webSocketService.removeListener('startCombat', handleStartCombat);
+        webSocketService.removeListener('endCombat', handleEndCombat);
     };
   }, [board]);
   
