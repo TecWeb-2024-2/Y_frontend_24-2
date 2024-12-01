@@ -94,12 +94,12 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
       setTimeout(() => {
         hitted_piece_element.classList.remove(`${defenderPiece.type}_${defenderPiece.color}_hit_animation`, 'hit_animation');
         // ACtivar acciones
-        if (isP1Attacker || isP2Attacker) {
+        // if (isP1Attacker || isP2Attacker) {
           actions.style.display = 'flex';
-        }
+        // }
       }, (ANIMATION_TIME / 2) * 1000)
       /* Ejecutar accion */
-      if (isP1Attacker || isP2Attacker) {
+      // if (isP1Attacker || isP2Attacker) {
         const initialDamage = calculateDamage(attackerPiece, defenderDefense);
         setDefenderHealth((prev) => {
           const new_life = Math.max(prev - initialDamage, 0);
@@ -112,8 +112,8 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
           });
           return new_life;
         }); // Aplica daño al defensor
-      }
-      setMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} causó ${initialDamage} de daño con un golpe inicial ⚡`);
+        setMessage(`${attackerPiece.typeShow} ${attackerPiece.colorShow} causó ${initialDamage} de daño con un golpe inicial ⚡`);
+      // }
     }, ANIMATION_TIME * 1000)
   }, [loading]);
 
@@ -192,9 +192,9 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
           setTurn('attacker');
         }
         setTimeout(() => {
-          if (!keepActionsHidden) {
+          // if (!keepActionsHidden) {
             actions.style.display = 'flex';
-          }
+          // }
         }, (ANIMATION_TIME / 2) * 1000)
       } else {
         // Animación hit
@@ -293,9 +293,9 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
       setTurn('attacker');
     }
 
-    if (!keepActionsHidden) {
+    // if (!keepActionsHidden) {
       actions.style.display = 'flex';
-    }
+    // }
     setTurnCount((prev) => prev + 1);
   };
 
@@ -344,9 +344,9 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
       setTurn('attacker');
     }
 
-    if (!keepActionsHidden) {
+    // if (!keepActionsHidden) {
       actions.style.display = 'flex';
-    }
+    // }
     setTurnCount((prev) => prev + 1);
   };
 
@@ -424,22 +424,24 @@ const CombatModal = ({ attackerPiece, defenderPiece, onClose, player1ID, player2
             if (target == 'attacker') {
               setAttackerDefense(defense);
               setAttackerHealth(life);
-              if (isP1Attacker || isP2Attacker) {
-                const actions = document.getElementsByClassName('actions')[0];
-                actions.style.display = 'flex';
-              }
+              // if (isP1Attacker || isP2Attacker) {
+              //   const actions = document.getElementsByClassName('actions')[0];
+              //   actions.style.display = 'flex';
+              // }
             }
             else if (target == 'defender') {
               setDefenderDefense(defense);
               setDefenderHealth(life);
-              if (!isP1Attacker || !isP2Attacker) {
-                const actions = document.getElementsByClassName('actions')[0];
-                actions.style.display = 'flex';
-              }
+              // if (!isP1Attacker || !isP2Attacker) {
+              //   const actions = document.getElementsByClassName('actions')[0];
+              //   actions.style.display = 'flex';
+              // }
             }
             setTurn(next_target);
-            setTurnCount((prev) => prev + 1);
+            // setTurnCount((prev) => prev + 1);
             console.log("TurnCount:", turnCount);
+            // const actions = document.getElementsByClassName('actions')[0];
+            // actions.style.display = 'flex';
             break;
           default:
             console.warn(`Evento no reconocido: ${type}`);
