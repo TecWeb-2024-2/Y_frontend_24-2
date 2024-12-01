@@ -1,7 +1,7 @@
 import { playSelectionSound, playCaptureSound } from '../../../utils/soundPieces';
 import { messageAlertAndMovement } from './utils';
 import React, { useState, useEffect, useContext } from 'react';
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useAsyncError, useNavigate } from "react-router-dom";
 import CombatModal from '../ChessCombatModal/ChessCombatModal';
 import ChessSquare from '../ChessSquare/ChessSquare';
 import Piece from '../ChessPiece/ChessPiece';
@@ -175,6 +175,7 @@ const ChessBoard = () => {
     }
   }, [])
 
+  /* ESTADOS FLUJO DEL JUEGO. */
   const [combatModalVisible, setCombatModalVisible] = useState(false); // Estado para manejar el modal
   const [combatSummary, setCombatSummary] = useState(null);            // Estado para retroalimentación finalización partida
   const [gameOver, setGameOver] = useState(false);                     // Controla si el modal de retroalimentación está visible
@@ -188,6 +189,9 @@ const ChessBoard = () => {
   const [validMoves, setValidMoves] = useState([]);                    // Casillas válidas para el movimiento
   const [message, setMessage] = useState(null);                        // Estado para el mensaje de alerta
   const [selectedPiece, setSelectedPiece] = useState(null);            // Variable de estado para guardar la pieza seleccionada
+
+  /* ESTADOS DATA BACKEND */
+  const [sessionData, setSessionData] = useState(null);  // Estado para manejar data de Sessión.
 
 
   /*
@@ -676,6 +680,7 @@ const ChessBoard = () => {
             onExit={() => {
               setGameOver(false);
               setCombatSummary(null);
+              deleteRoom(backendURL, id, request_config, sessionData, setSessionData);
               navigate(mainPagePath);
             }}
           />
@@ -688,3 +693,31 @@ const ChessBoard = () => {
 };
 
 export default ChessBoard;
+
+// Función de prueba.
+async function deleteRoom(backendURL, id_session, request_config, sessionData, setSessionData) {
+  let responseSessionData;
+  
+  try {
+    const responseSession = await axios.get(
+      `${backendURL}/sessions/${id_session}`,
+      request_config
+    );
+    if (responseSession.status === 200) {
+      responseSessionData = responseSession.data
+      setSessionData(responseSessionData);
+    }
+  } catch (error) {
+    console.log("Error al obtener sessión:", error);
+  }
+
+  axios.delete(`${backendURL}/rooms/${responseSessionData.room_id}`, request_config)
+    .then( response => {
+      if (response.status === 204) {
+        console.log(`Sesión eliminada`);
+      }
+    })
+    .catch(error => {
+      console.log("Ha ocurrido un error en la eliminación de Room", error);
+    })
+}
