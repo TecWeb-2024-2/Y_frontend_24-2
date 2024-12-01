@@ -34,6 +34,8 @@ const ChessBoard = () => {
     }
   };
 
+  const current_player_id = localStorage.getItem('player_id');
+
   /*
   * ESTADOS
   */
@@ -78,6 +80,21 @@ const ChessBoard = () => {
       /* Crear pieza en base de datos */
       async function initializePiece() {
         try {
+          console.log("Checking for player");
+          const session_response = await axios.get(`${backendURL}/sessions/${id}`, request_config);
+          if (session_response.status === 200) {
+            const room_response = await axios.get(`${backendURL}/rooms/${session_response.data.room_id}`, request_config);
+            if (room_response.status === 200) {
+              console.log("Room obtained");
+              if (current_player_id != room_response.data.player1_id) {
+                console.log("Player not allowed to create pieces");
+                return;
+              }
+            }
+          }
+
+          console.log("Creating pieces");
+          // Ejecutar si jugador actual es player1
           axios.post(`${backendURL}/pieces`, {
             'session_id': id,
             'name': pieces[piece].type.replace('í', 'i').replace('ó', 'o'),
