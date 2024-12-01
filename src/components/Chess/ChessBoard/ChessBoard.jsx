@@ -196,13 +196,41 @@ const ChessBoard = () => {
     return board[row][col];
   };
 
+  const [combatModal, setCombatModal] = useState(null);
   const startCombat = (attackerPiece, defenderPiece) => {
-    return new Promise((resolve) => {
-      const handleClose = (winner) => {
+    return new Promise(async (resolve) => {
+      const handleClose = async (winner) => {
+
+        try {
+          const response = await axios.delete(`${backendURL}/combats/${combatModal.id}`, request_config);
+          if (response.status === 204) {
+            console.log("Combate eliminado correctamente");
+            setCombatModal(null);
+          }
+        }
+        catch(error) {
+          console.log("Error deleting combat modal", error);
+        }
+
         setCombatModalVisible(false); // Cierra el modal
         console.log(`Ganador ${winner.type} ${winner.color}`)
         resolve(winner);              // Resuelve la promesa con el ganador
       };
+
+      try {
+        const response = await axios.post(`${backendURL}/combats`, {
+          'session_id': id,
+          'piece1_id': attackerPiece.id,
+          'piece2_id': defenderPiece.id
+        }, request_config);
+        if (response.status === 201) {
+          console.log("Combate creado:", response.data);
+          setCombatModal(response.data);
+        }
+      }
+      catch(error) {
+        console.log("Error creating combar modal:", error);
+      }
 
       setAttacker(attackerPiece);
       setDefender(defenderPiece);
