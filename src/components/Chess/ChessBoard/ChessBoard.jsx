@@ -255,16 +255,25 @@ const ChessBoard = () => {
     return board[row][col];
   };
 
-  const [combatModal, setCombatModal] = useState(null);
+
+  let combatModal = null;
   const startCombat = (attackerPiece, defenderPiece) => {
     return new Promise(async (resolve) => {
       const handleClose = async (winner) => {
-
+        console.log(`${combatModal}`);
         try {
+          console.log("CombatModal a eliminar:", combatModal);
           const response = await axios.delete(`${backendURL}/combats/${combatModal.id}`, request_config);
           if (response.status === 204) {
             console.log("Combate eliminado correctamente");
-            setCombatModal(null);
+            // Notifica el fin del combate al backend
+            console.log(`Notificando fin de combate al backend`);
+            webSocketService.send('endCombat', {
+              combatId: combatModal.id,
+              winner,
+            });
+            
+            combatModal = null;
           }
         }
         catch(error) {
@@ -284,17 +293,27 @@ const ChessBoard = () => {
         }, request_config);
         if (response.status === 201) {
           console.log("Combate creado:", response.data);
-          setCombatModal(response.data);
+          console.log(`${combatModal}`);
+
+          // Notifica el inicio del combate al backend
+          console.log(`Notificando inicio de combate al backend`);
+          webSocketService.send('startCombat', {
+            combatId: response.data.id,
+            attacker: attackerPiece,
+            defender: defenderPiece,
+          });
+
+          combatModal = response.data;
+          console.log("Combat modal:", combatModal);
         }
       }
       catch(error) {
-        console.log("Error creating combar modal:", error);
+        console.log("Error creating combat modal:", error);
       }
 
       setAttacker(attackerPiece);
       setDefender(defenderPiece);
       setCombatModalVisible(true);
-  
       setOnCombatClose(() => handleClose);
     });
   };
@@ -578,57 +597,101 @@ const ChessBoard = () => {
       // Finalizar la partida si no hay piezas de un color
       if (!whitePiecesRemaining) {
         setCombatSummary({
-          winner: 'Jugador negro',
-          loser: 'Jugador blanco',
-          stats: { totalDamage: 100, turns: 20, abilitiesUsed: ['Ataque básico', 'Resiliencia'] },
+          winner: 'Negras',
+          loser: 'Blancas',
+          stats: { turns: movements },
         });
         setGameOver(true); // Mostrar el modal
+        // Notificar a otros clientes del termino
+        console.log(`Avisando al backend del termino del game...`)
+        webSocketService.send('endGame', {
+          winner: 'Negras',
+          loser: 'Blancas',
+          stats: { turns: movements},
+        });
       } else if (!blackPiecesRemaining) {
         setCombatSummary({
-          winner: 'Jugador blanco',
-          loser: 'Jugador negro',
-          stats: { totalDamage: 80, turns: 18, abilitiesUsed: ['Quebranta hombres'] },
+          winner: 'Blancas',
+          loser: 'Negras',
+          stats: { turns: movements},
         });
         setGameOver(true); // Mostrar el modal
+         // Notificar a otros clientes del termino
+         console.log(`Avisando al backend del termino del game...`)
+         webSocketService.send('endGame', {
+          winner: 'Blancas',
+          loser: 'Negras',
+          stats: { turns: movements},
+        });
       }
     };
     checkGameOver();
 
     const handleWebSocketMessage = (message) => {
-      try {
-    // Verificar si el mensaje es un string que necesita ser parseado
-    const parsedMessage = typeof message === 'string' ? JSON.parse(message) : message;
-    console.log('Mensaje recibido:', parsedMessage);
-    const { type, fromRow, fromCol, toRow, toCol } = parsedMessage;    
-    console.log(`datos del mensaje recibido por el backend en el frontend:`);
-    console.log(type, fromRow, fromCol, toRow, toCol);
+    try {
+      // Verificar si el mensaje es un string que necesita ser parseado
+      const parsedMessage = typeof message === 'string' ? JSON.parse(message) : message;
+      console.log('Mensaje recibido:', parsedMessage);
+      const { type, fromRow, fromCol, toRow, toCol } = parsedMessage;    
+      console.log(`datos del mensaje recibido por el backend en el frontend:`);
+      console.log(type, fromRow, fromCol, toRow, toCol);
 
-    switch (type) {
-      case 'updateBoard':
-        console.log(`updateBoard case`)
-        setBoard((prevBoard) => {
-          const newBoard = prevBoard.map((row) => [...row]); // Copiar el tablero
-          newBoard[toRow][toCol] = newBoard[fromRow][fromCol]; // Mover pieza
-          newBoard[fromRow][fromCol] = null; // Vaciar casilla original
-          return newBoard;
-        });
-        console.log("Movement before update:", movements);
-        setMovements((prev) => prev + 1); // Actualizar turno
-        console.log("Movement after update:", movements);
-        break;
-      default:
-        console.warn(`Evento no reconocido: ${type}`);
+      switch (type) {
+        case 'updateBoard':
+          console.log(`updateBoard case`)
+          setBoard((prevBoard) => {
+            const newBoard = prevBoard.map((row) => [...row]); // Copiar el tablero
+            newBoard[toRow][toCol] = newBoard[fromRow][fromCol]; // Mover pieza
+            newBoard[fromRow][fromCol] = null; // Vaciar casilla original
+            return newBoard;
+          });
+          console.log("Movement before update:", movements);
+          setMovements((prev) => prev + 1); // Actualizar turno
+          console.log("Movement after update:", movements);
+          break;
+        default:
+          console.warn(`Evento no reconocido: ${type}`);
+      }
+    } catch (error) {
+      console.error('Error al procesar el mensaje:', error);
     }
-  } catch (error) {
-    console.error('Error al procesar el mensaje:', error);
-  }
     };    
+
+    const handleStartCombat = ({ combatId, attacker, defender }) => {
+      console.log("Combat started:", combatId);
+      setAttacker(attacker);
+      setDefender(defender);
+      combatModal = { id: combatId, attacker, defender };
+      setCombatModalVisible(true); // Abre el modal
+    };
   
+    const handleEndCombat = ({ combatId, winner }) => {
+      console.log("Combat ended:", combatId, "Winner:", winner);
+      setCombatModalVisible(false); // Cierra el modal
+      combatModal = null;
+    };
+
+    const handleEndGame = ({ winner, loser, stats }) => {
+      console.log(`datos recibidos en el frontend:`, winner, loser, stats);
+      setCombatSummary({
+          winner,
+          loser,
+          stats
+      });
+      setGameOver(true);  // Marcar que el juego ha terminado
+  };
+
     // Suscribirse a los mensajes WebSocket
     webSocketService.addListener('updateBoard', handleWebSocketMessage);
+    webSocketService.addListener('startCombat', handleStartCombat);
+    webSocketService.addListener('endCombat', handleEndCombat);
+    webSocketService.addListener('endGame', handleEndGame);
 
     return () => {
         webSocketService.removeListener('updateBoard', handleWebSocketMessage);
+        webSocketService.removeListener('startCombat', handleStartCombat);
+        webSocketService.removeListener('endCombat', handleEndCombat);
+        webSocketService.removeListener('endGame', handleEndGame);
     };
   }, [board]);
   
@@ -694,6 +757,9 @@ const ChessBoard = () => {
             attackerPiece={attacker} 
             defenderPiece={defender}
             onClose={onCombatClose}
+            player1ID={player1ID}
+            player2ID={player2ID}
+            currentPlayerID={current_player_id}
           />
         )}
         {/* Mostrar GameEndModal si el juego ha terminado */}
