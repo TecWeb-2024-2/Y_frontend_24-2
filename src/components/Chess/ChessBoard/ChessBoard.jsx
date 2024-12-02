@@ -597,16 +597,16 @@ const ChessBoard = () => {
       // Finalizar la partida si no hay piezas de un color
       if (!whitePiecesRemaining) {
         setCombatSummary({
-          winner: 'Jugador negro',
-          loser: 'Jugador blanco',
-          stats: { totalDamage: 100, turns: 20, abilitiesUsed: ['Ataque básico', 'Resiliencia'] },
+          winner: 'Negras',
+          loser: 'Blancas',
+          stats: { turns: movements },
         });
         setGameOver(true); // Mostrar el modal
       } else if (!blackPiecesRemaining) {
         setCombatSummary({
-          winner: 'Jugador blanco',
-          loser: 'Jugador negro',
-          stats: { totalDamage: 80, turns: 18, abilitiesUsed: ['Quebranta hombres'] },
+          winner: 'Blancas',
+          loser: 'Negras',
+          stats: { turns: movements},
         });
         setGameOver(true); // Mostrar el modal
       }
